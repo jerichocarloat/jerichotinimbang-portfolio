@@ -52,7 +52,7 @@
           this.E = Math.max(240, top(grid) - vh * .1);
           for (const b of blocks) {
             const d = b.el.dataset;
-            if (d.rel) { const [dx, dy, r = 0, s = 1, o] = d.rel.split(',').map(Number); Object.assign(b, { dx, dy, r, s, o: Number.isFinite(o) ? o : null }); continue; }
+            if (d.rel) { const [dx, dy, r = 0, s = 1, o] = d.rel.split(',').map(Number); Object.assign(b, { dx, dy, r, s, o: Number.isFinite(o) ? o : null, rel: true }); continue; }
             let [hx, hyp, r = 0] = ((small.matches && d.flyS) || d.fly).split(',').map(Number);
             /* between phone and desktop the cards are large relative to the hero, so push them outwards */
             if (!small.matches && bw < 1100) { const k = 1 + (1100 - bw) / 760; hx = 50 + (hx - 50) * k; hyp = 50 + (hyp - 50) * (1 + (k - 1) * .6); }
@@ -61,22 +61,32 @@
             b.dy = hy + h.height * hyp / 100 - (rc.top + scrollY + rc.height / 2);
             b.r = r; b.s = 1; b.o = null;
           }
-          for (const b of blocks) b.t = parseFloat(b.el.dataset.tilt || '0');
-          {
-          }
+          blocks.forEach((b, i) => { b.t = parseFloat(b.el.dataset.tilt || '0'); b.d = .5 + (i * 7 % 5) * .3; });
         },
         dirty() { this.p = -1; },
+        mx: 0, my: 0, tx: 0, ty: 0,
         frame(y) {
-          const p = clamp(y / this.E); if (p === this.p) return; this.p = p; const q = 1 - p;
+          const p = clamp(y / this.E);
+          /* the cards also lean a little towards the pointer while they are up in the hero */
+          this.mx += (this.tx - this.mx) * .08; this.my += (this.ty - this.my) * .08;
+          const moving = Math.abs(this.tx - this.mx) > .002 || Math.abs(this.ty - this.my) > .002;
+          if (p === this.p && !moving) return false;
+          this.p = p; const q = 1 - p;
           for (const b of blocks) {
             const rest = q < .0005;
             if (rest !== b.rest) { b.rest = rest; b.el.classList.toggle('rest', rest); }
-            b.el.style.transform = rest ? '' : `translate3d(${(b.dx * q).toFixed(1)}px,${(b.dy * q).toFixed(1)}px,0) rotate(${(b.t + (b.r - b.t) * q).toFixed(2)}deg) scale(${(1 + (b.s - 1) * q).toFixed(3)})`;
+            const ox = b.rel ? 0 : this.mx * 34 * b.d * q, oy = b.rel ? 0 : this.my * 26 * b.d * q;
+            b.el.style.transform = rest ? '' : `translate3d(${(b.dx * q + ox).toFixed(1)}px,${(b.dy * q + oy).toFixed(1)}px,0) rotate(${(b.t + (b.r - b.t) * q + this.mx * 2 * b.d * q).toFixed(2)}deg) scale(${(1 + (b.s - 1) * q).toFixed(3)})`;
             if (b.o != null) b.el.style.opacity = (b.o + (1 - b.o) * p).toFixed(3);
           }
+          return moving && p < 1;
         },
       };
       fx.push(fly);
+      addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' || fly.p >= 1) return;
+        fly.tx = e.clientX / innerWidth - .5; fly.ty = e.clientY / innerHeight - .5; request();
+      }, { passive: true });
     }
 
     /* rise: an element travels up by N px while it scrolls into view (optionally spring-smoothed) */

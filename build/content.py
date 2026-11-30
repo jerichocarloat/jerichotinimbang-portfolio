@@ -72,13 +72,23 @@ ABOUT = [
     "I know the principles of art and design, and I keep adding to them. Photography taught me light and composition. Colour grading video taught me how colour sets a mood. Both made me a stronger designer.",
     "Computer engineering taught me to write the query and check whether the work did its job. Together that lets me take a brand from a blank page to a working site and a campaign with a number on it.",
 ]
-# monogram, tile colour, text colour, title, text
+# icon, title, text
 NOTES = [
-    ("HU", "#0449ff", "#fff", "Budapest, Hungary", "Remote or hybrid. Hungarian residence permit to 2030, no sponsorship needed."),
-    ("BSc", "#8a56ff", "#fff", "Computer Engineering", "San Sebastian College Recoletos de Cavite, 2020 to 2024."),
-    ("EN", "#1fbf5f", "#fff", "English and Filipino", "I have worked Sydney hours from Budapest, and Manila hours before that."),
-    ("AI", "#ff0033", "#fff", "AI is one of my tools", "I use it to research, draft and code faster. What makes the work good is still knowing how design and marketing work, and that part is me."),
+    ("hu", "Budapest, Hungary", "Remote or hybrid. Hungarian residence permit to 2030, no sponsorship needed."),
+    ("chip", "Computer Engineering", "BSc, San Sebastian College Recoletos de Cavite, 2020 to 2024."),
+    ("talk", "English and Filipino", "I have worked Sydney hours from Budapest, and Manila hours before that."),
+    ("tool", "AI is one of my tools", "I use it to research, draft and code faster. What makes the work good is still knowing how design and marketing work, and that part is me."),
 ]
+# grid slot, creative number, caption, resting tilt, hero position (desktop), hero position (phone)
+GRID_ART = [
+    ("g-a1", 30, "Gregory, festival line-up poster", -4, "5,40,-12", "104,36,10"),
+    ("g-a2", 31, "Lemon, quote post", 3, "50,-3,6", "50,116,6"),
+    ("g-a3", 23, "Summer, gradient type", -3, "97,72,12", "-6,40,-10"),
+]
+SOURCE_COLOURS = {"Maya Business": "#12a150", "33 Bondi": "#0043ff", "Freelance": "#8a56ff"}
+# closing section: creative number, left, top, tilt, parallax distance
+CTA_ART = [(30, "-3%", "12%", -12, 160), (2, "88%", "6%", 10, 220), (18, "91%", "58%", -8, 120), (31, "-2%", "62%", 9, 200)]
+CTA_WORDS = ["Brand strategy", "Identity", "Web design and build", "Paid media", "CRM and lifecycle", "Analytics"]
 
 # ---------- home: the full stack (name, glyph, colour, glyph colour, visual, items) ----------
 PILLARS = [
@@ -171,21 +181,22 @@ ROWS = [
 
 MADE = "Brand books, campaign posts, packaging, ads and websites. Everything in these rows came out of my own files."
 CAMERA = "I post photo and video to practise cinematography and colour grading. It is why I know which colours to reach for in everything else I make."
-# file, caption, width, height, tall
+# file, caption, width, height
 IG = [
-    ("ig-05", "From the tram, Budapest", 720, 960, True),
-    ("ig-01", "Things I saw along the way", 939, 706, False),
-    ("ig-02", "Just another day in Budapest", 720, 540, False),
-    ("ig-03", "Hungarian National Museum", 1080, 720, False),
-    ("ig-04", "Eger", 1080, 810, False),
+    ("ig-05", "From the tram, Budapest", 720, 960),
+    ("ig-02", "Just another day in Budapest", 720, 540),
+    ("ig-01", "Things I saw along the way", 939, 706),
+    ("ig-03", "Hungarian National Museum", 1080, 720),
+    ("ig-06", "The view was nice", 530, 397),
+    ("ig-04", "Eger", 1080, 810),
 ]
 
 # ---------- home: more case studies ----------
 FEATURES = [
-    {"name": "Maya Business", "kind": "In-house &middot; 2024 to 2025", "big": "&#8369;219M", "href": "work-maya.html", "cls": "tall", "icon": ("mono", "M", "#1fbf5f", "#fff"),
+    {"name": "Maya Business", "kind": "In-house &middot; 2024 to 2025", "big": "&#8369;219M", "href": "work-maya.html", "cls": "tall", "icon": ("wordmark", "maya", "#000000", "Maya"),
      "txt": "About $3.9M in sales value recovered after I traced a failure to a supplier and led the switch. Three more results inside, with the journey and the SQL.",
      "vis": ("img", "creative/c02.webp", "Maya Business rewards campaign", ["Day 0 &middot; Push", "Day 3 &middot; SMS", "Day 7 &middot; Email", "Converts"])},
-    {"name": "33 Bondi", "kind": "Agency &middot; 2025 to 2026", "big": "&minus;48%", "href": "work-33-bondi.html", "cls": "", "icon": ("mono", "33", "#ff7a00", "#fff"),
+    {"name": "33 Bondi", "kind": "Agency &middot; 2025 to 2026", "big": "&minus;48%", "href": "work-33-bondi.html", "cls": "", "icon": ("wordmark", "33bondi", "#ffffff", "33 Bondi"),
      "txt": "Cost per lead for furniture brand Obodo, on the same budget. Three Australian clients inside.",
      "vis": ("bars", [("Cost per lead, Obodo", "$436", "$227", 100, 52)])},
     {"name": "Wise", "kind": "Self-initiated teardown", "big": "7M", "href": "teardown-wise.html", "cls": "fill", "icon": ("logo", "wise", "#9fe870", "#163300"),

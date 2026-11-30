@@ -110,6 +110,16 @@ def logo(name: str) -> str:
     return f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{LOGOS[name]["path"]}"/></svg>'
 
 
+
+# Small illustrated icons for the fact cards, drawn for this site.
+PICS = {
+    "hu": '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="13.4" fill="#ce2939"/><rect y="13.3" width="40" height="13.4" fill="#fff"/><rect y="26.6" width="40" height="13.4" fill="#477050"/><path d="M20 32s8.500-7.200 8.500-13.500a8.500 8.500 0 1 0-17 0C11.500 24.800 20 32 20 32z" fill="#1a1a1a"/><circle cx="20" cy="18.500" r="3.400" fill="#fff"/></svg>',
+    "chip": '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#8a56ff"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M15 6v5M20 6v5M25 6v5M15 29v5M20 29v5M25 29v5M6 15h5M6 20h5M6 25h5M29 15h5M29 20h5M29 25h5"/></g><rect x="11" y="11" width="18" height="18" rx="4" fill="#fff"/><rect x="16" y="16" width="8" height="8" rx="2" fill="#ffc233"/></svg>',
+    "talk": '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#0449ff"/><path d="M8 8h24a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H20l-7.500 6.500V28H8a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" fill="#fff"/><circle cx="20" cy="18" r="4" fill="#ffc233"/><g stroke="#ffc233" stroke-width="1.8" stroke-linecap="round"><path d="M20 10.800v1.600M20 23.600v1.600M12.800 18h1.600M25.600 18h1.600M14.900 12.900l1.100 1.100M24 22l1.100 1.100M14.900 23.100l1.100-1.100M24 14l1.100-1.100"/></g></svg>',
+    "tool": '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#ff0033"/><path d="M10.500 29.500l2-7.500L26 8.500l5.500 5.500L18 27.500z" fill="#fff"/><path d="M10.500 29.500l2-7.500 5.500 5.500z" fill="#1a1a1a"/><path d="M29.500 22l1.400 3.600 3.600 1.400-3.600 1.400-1.400 3.600-1.400-3.600-3.600-1.400 3.600-1.400z" fill="#ffc233"/><path d="M10 6l1 2.500 2.500 1-2.500 1L10 13l-1-2.500-2.500-1 2.500-1z" fill="#ffc233"/></svg>',
+}
+
+
 def phone_frame(img: str, alt: str, bar: str = "#fff", eager: bool = False) -> str:
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return (
@@ -369,22 +379,26 @@ def home() -> str:
         f'<div class="blk g-head blk-head" data-rel="0,-90,0,1.2,0">{C.GRID_HEAD}</div>',
         f'<button type="button" class="blk g-deck deck" style="--tilt:-1.5deg" data-tilt="-1.5" aria-label="Brand work. Click to see the next piece."{fly("86,90,8", "100,122,8")}>{deck}<span class="deck-cap"></span></button>',
         f'<span class="blk g-sticker" aria-hidden="true"{fly("60,74,24", "84,60,24")}>{sticker}</span>',
-        f'<a class="blk g-cerca blk-tile navy" style="--tilt:5deg" data-tilt="5" href="work-cerca-talent.html" aria-label="Cerca Talent case study"{fly("64,9,8", "92,82,8")}><img src="assets/img/work/cerca-icon.svg" alt="" width="100" height="100"><span class="tag">Cerca Talent</span></a>',
+        f'<a class="blk g-cerca blk-tile navy" style="--tilt:5deg" data-tilt="5" href="work-cerca-talent.html" aria-label="Cerca Talent case study"{fly("64,9,8", "92,82,8")}><img src="assets/img/work/cerca-icon.svg" alt="" width="100" height="100"></a>',
         f'<button type="button" class="blk g-phone blk-tall" style="--tilt:2deg" data-tilt="2" data-lb="assets/img/work/mh-site-ph.webp" data-cap="McMurry &amp; Hughes on a phone"{fly("34,5,-6", "8,-2,-6")}>{phone_frame("mh-site-ph.webp", "McMurry & Hughes site on a phone", "#fcfcfa", eager=True)}</button>',
         f'<a class="blk g-ww blk-tile round" style="--tilt:-7deg" data-tilt="-7" href="work-windward.html" aria-label="Windward Recruiting case study"{fly("88,47,38", "52,96,38")}>{MARKS["windward"]}</a>',
         pill("in", "in", "Jericho Tinimbang", "Connect", C.LINKEDIN, "82,20,24", small="122,10,24", area="g-li", tilt=-1.5),
         pill("ig", "ig", "@jerichocarlo.at", "Follow", C.INSTAGRAM, "15,61,-22", small="-22,68,-22", area="g-ig", tilt=1.5),
         f'<a class="blk g-tools blk-tools" style="--tilt:2deg" data-tilt="2" href="#stack" aria-label="Tools I use"{fly("30,93,-8", "28,112,-8")}><span class="tools-lab">Tools I work in</span><span class="tools-grid">{tools}</span></a>',
         f'<a class="blk g-site blk-site" style="--tilt:-1deg" data-tilt="-1" href="work-amber-studios.html" data-rel="0,200,0,1" aria-label="Amber Studios case study"><span class="site-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="site-url">amber studios</span><span class="chip blue">Pitch concept</span></span><span class="site-shot">{im("work/amber-site-d0.webp", "Amber Studios home page concept", 1600, 1000)}</span></a>',
-        f'<a class="blk g-mh blk-tile sharp" style="--tilt:6deg" data-tilt="6" href="work-mcmurry-hughes.html" aria-label="McMurry &amp; Hughes case study"{fly("16,24,-24", "10,84,-24")}>{MARKS["mh"]}<span class="tag">McMurry &amp; Hughes</span></a>',
-        f'<a class="blk g-amber blk-tile light soft" style="--tilt:-5deg" data-tilt="-5" href="work-amber-studios.html" aria-label="Amber Studios case study"{fly("4,90,19", "-8,108,19")}>{MARKS["amber"]}<span class="tag">Amber Studios</span></a>',
+        f'<a class="blk g-mh blk-tile sharp" style="--tilt:6deg" data-tilt="6" href="work-mcmurry-hughes.html" aria-label="McMurry &amp; Hughes case study"{fly("16,24,-24", "10,84,-24")}>{MARKS["mh"]}</a>',
+        f'<a class="blk g-amber blk-tile light soft" style="--tilt:-5deg" data-tilt="-5" href="work-amber-studios.html" aria-label="Amber Studios case study"{fly("4,90,19", "-8,108,19")}>{MARKS["amber"]}</a>',
+    ] + [
+        f'<button type="button" class="blk {area} blk-img" style="--tilt:{tilt}deg" data-tilt="{tilt}" data-lb="assets/img/creative/c{n:02d}.webp" data-cap="{e(cap)}"{fly(spec, small)}>{im(f"creative/c{n:02d}.webp", cap, 480, 480, eager=True)}</button>'
+        for area, n, cap, tilt, spec, small in C.GRID_ART
+    ] + [
         pill("gh", "gh", "github.com/jerichocarloat", "View", C.GITHUB, btn="dark", area="g-gh", tilt=1),
         f'<a class="blk g-cv blk-pill" style="--tilt:-1deg" data-tilt="-1" href="{C.RESUME}" data-rel="0,200,0,1"><span class="ico ml">{I["down"]}</span><span class="grow">R&eacute;sum&eacute;, one page</span><span class="btn sm dark">PDF</span></a>',
     ])
     notes = "".join([
         f'<div class="blk blk-note text w2" data-rel="0,200,0,1"><p class="eyebrow" style="font-size:12px">Who I am</p>{"".join(f"<p>{p}</p>" for p in C.ABOUT)}</div>',
     ] + [
-        f'<div class="blk blk-note" data-rel="0,200,0,1"><span class="ict mono" style="--c:{c};--f:{f}">{m}</span><div class="stack" style="--s:6px"><h3>{t}</h3><p>{d}</p></div></div>' for m, c, f, t, d in C.NOTES
+        f'<div class="blk blk-note" data-rel="0,200,0,1"><span class="pic">{PICS[m]}</span><div class="stack" style="--s:6px"><h3>{t}</h3><p>{d}</p></div></div>' for m, t, d in C.NOTES
     ])
 
     previews = []
@@ -416,7 +430,7 @@ def home() -> str:
         )
 
     dcards = "".join(
-        f'<div class="dcard" style="--x:{x};--y:{y}" data-rise="{rise}" data-spring><div class="dcard-in" style="--rot:{rot}deg"><b class="num">{big}</b><span>{txt}</span><small>{src}</small></div></div>'
+        f'<div class="dcard" style="--x:{x};--y:{y}" data-rise="{rise}" data-spring><div class="dcard-in" style="--rot:{rot}deg"><b class="num">{big}</b><span>{txt}</span><small style="color:{C.SOURCE_COLOURS.get(src, "inherit")}">{src}</small></div></div>'
         for big, txt, src, x, y, rot, rise in C.DCARDS
     )
 
@@ -429,12 +443,14 @@ def home() -> str:
         rows.append(f'<div class="srow {"r" if i % 2 else "l"}">{tiles}</div>')
 
     igt = "".join(
-        f'<a class="igt{" tall" if tall else ""}" href="{C.INSTAGRAM}"{ext}>{im(f"ig/{name}.webp", cap, w, h)}<span class="igt-cap">{cap}</span></a>'
-        for name, cap, w, h, tall in C.IG
+        f'<a class="igt" href="{C.INSTAGRAM}"{ext} aria-label="{e(cap)}, on Instagram">{im(f"ig/{name}.webp", cap, w, h)}</a>'
+        for name, cap, w, h in C.IG
     )
 
     def badge(ic: tuple) -> str:
         kind, val, c, fg = ic
+        if kind == "wordmark":
+            return f'<span class="wm" style="--c:{c}"><img src="assets/img/logos/{val}.svg" alt="{fg}" loading="lazy" decoding="async"></span>'
         inner = logo(val) if kind == "logo" else val
         return f'<span class="ict sm{" mono" if kind == "mono" else ""}" style="--c:{c};--f:{fg}">{inner}</span>'
 
@@ -455,6 +471,10 @@ def home() -> str:
         )
 
     feats = "".join(feat(f) for f in C.FEATURES)
+    cta_art = "".join(
+        f'<span class="cta-card" style="--x:{x};--y:{y};--r:{r}deg" data-rise="{rise}" data-spring>{im(f"creative/c{n:02d}.webp", "", 480, 480)}</span>' for n, x, y, r, rise in C.CTA_ART
+    )
+    band = "".join(f"<span>{w}</span><i></i>" for w in C.CTA_WORDS)
 
     xp = "".join(
         f'<div class="xp-item"><div class="row between" style="--s:6px"><h4>{org}</h4><span class="when num">{when}</span></div><p style="color:var(--fg)">{role}</p><p>{txt}</p></div>'
@@ -467,7 +487,7 @@ def home() -> str:
 <section class="hero" id="top">
   <div class="hero-text">
     <p class="wordmark">Jericho Tinimbang</p>
-    <h1 class="h1"><span class="g">Brand, web, ads &amp; data.</span><br>One marketer.</h1>
+    <h1 class="h1"><span class="g lit"><span style="--c:#ff0033;--n:0">Brand,</span> <span style="--c:#0449ff;--n:1">web,</span> <span style="--c:#1fbf5f;--n:2">ads</span> &amp; <span style="--c:#8a56ff;--n:3">data.</span></span><br>One marketer.</h1>
   </div>
   <div class="hero-cta">
     <a class="btn lg" href="#work">See the work</a>
@@ -520,9 +540,8 @@ def home() -> str:
   <div class="wrap"><div class="panel pad-l center" data-rise="200" id="film">
     <h2 class="h3">And behind the camera too</h2>
     <p class="lead">{C.CAMERA}</p>
-    <div class="igrid">{igt}
-      <a class="igt follow" href="{C.INSTAGRAM}"{ext}><span class="ico ig">{I['ig']}</span><span class="stack" style="--s:2px"><b>@jerichocarlo.at</b><span>Photo and video on Instagram</span></span><span class="btn sm blue">Follow</span></a>
-    </div>
+    <div class="igrid">{igt}</div>
+    <a class="igbar" href="{C.INSTAGRAM}"{ext}><span class="ico ig">{I['ig']}</span><span class="grow"><b>@jerichocarlo.at</b> <span>Photo and video on Instagram</span></span><span class="btn sm blue">Follow</span></a>
   </div></div>
 </section>
 
@@ -546,11 +565,16 @@ def home() -> str:
 </section>
 
 <section class="wrap" id="contact" style="padding-bottom:var(--gap)">
-  <div class="panel pad-l center">
-    <h2 class="h3"><span class="g">Got a brand, a site or a funnel</span><br>that needs one owner?</h2>
-    <p class="lead">Tell me what you are building and where it is stuck.</p>
-    <div class="mail"><span id="mail">{C.EMAIL}</span><button class="btn sm" type="button" data-copy="{C.EMAIL}" data-target="#mail">Copy</button></div>
-    <div class="row" style="justify-content:center"><a class="btn lg dark" href="{C.LINKEDIN}"{ext}>Message me on LinkedIn {I['ne']}</a><a class="btn lg ghost" href="mailto:{C.EMAIL}" style="background:var(--card)">Open email app</a></div>
+  <div class="cta" data-rise="160">
+    <div class="cta-art" aria-hidden="true">{cta_art}</div>
+    <div class="cta-in">
+      <span class="cta-who"><img src="assets/img/avatar.webp" alt="" width="64" height="64" loading="lazy"><span><b>Jericho Tinimbang</b><span>Budapest, CET &#183; open to marketing roles</span></span></span>
+      <h2 class="h2">Give your <span style="color:#ff5c7a">brand,</span> <span style="color:#6f95ff">site</span><br>and <span style="color:#4fdc8c">numbers</span> one owner.</h2>
+      <p class="lead">Tell me what you are building and where it is stuck.</p>
+      <div class="mail"><span id="mail">{C.EMAIL}</span><button class="btn sm" type="button" data-copy="{C.EMAIL}" data-target="#mail">Copy</button></div>
+      <div class="row" style="justify-content:center"><a class="btn lg" href="{C.LINKEDIN}"{ext}>Message me on LinkedIn {I['ne']}</a><a class="btn lg glass" href="{C.RESUME}">Download r&eacute;sum&eacute; {I['down']}</a></div>
+    </div>
+    <div class="cta-band" aria-hidden="true"><div class="cta-track">{band}{band}</div></div>
   </div>
 </section>
 </main>
