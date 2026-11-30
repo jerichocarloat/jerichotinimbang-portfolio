@@ -268,6 +268,8 @@ h1, h2, h3, h4 { font-weight: 400; text-wrap: balance; }
 .facts-inline b { font-weight: 400; font-size: 1.5rem; letter-spacing: -.04em; line-height: 1; }
 .facts-inline span { font-size: 12px; opacity: .6; white-space: nowrap; }
 @media (max-width: 760px) { .pv { position: relative; top: auto; } }
+/* a pinned card must fit the window: bar, screenshot and the facts under it all stay visible */
+@media (min-width: 761px) { .pv-shot { aspect-ratio: auto; height: clamp(240px, calc(100vh - 290px), 680px); max-height: calc((min(100vw, 1168px) - 72px) * .625); } }
 
 /* rounded grey panels */
 .panel { background: var(--panel); border-radius: var(--r-xl); padding: clamp(20px, 3.4vw, 40px); position: relative; will-change: transform; }
