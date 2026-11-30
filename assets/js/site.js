@@ -44,9 +44,14 @@
     if (hero && grid) {
       const blocks = $$('.blk[data-fly], .blk[data-rel]', grid.parentElement).map(el => ({ el }));
       const small = matchMedia('(max-width: 560px)');
+      /* the cards only travel where the profile sits beside the grid; on narrower screens they would fly over the photo and name */
+      const wide = matchMedia('(min-width: 901px)');
       const fly = {
-        p: -1, E: 1,
+        p: -1, E: 1, on: false,
         measure() {
+          this.on = wide.matches;
+          root.classList.toggle('fly-on', this.on);
+          if (!this.on) { for (const b of blocks) { b.el.style.transform = ''; b.el.style.opacity = ''; b.el.classList.add('rest'); b.rest = true; } return; }
           const h = hero.getBoundingClientRect(), hy = h.top + scrollY;
           const bw = Math.min(h.width, 1440), bx = h.left + (h.width - bw) / 2;
           this.E = Math.max(240, top(grid) - vh * .1);
@@ -66,6 +71,7 @@
         dirty() { this.p = -1; },
         mx: 0, my: 0, tx: 0, ty: 0,
         frame(y) {
+          if (!this.on) return false;
           const p = clamp(y / this.E);
           /* the cards also lean a little towards the pointer while they are up in the hero */
           this.mx += (this.tx - this.mx) * .08; this.my += (this.ty - this.my) * .08;
@@ -84,7 +90,7 @@
       };
       fx.push(fly);
       addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse' || fly.p >= 1) return;
+        if (e.pointerType !== 'mouse' || !fly.on || fly.p >= 1) return;
         fly.tx = e.clientX / innerWidth - .5; fly.ty = e.clientY / innerHeight - .5; request();
       }, { passive: true });
     }
@@ -92,9 +98,10 @@
     /* rise: an element travels up by N px while it scrolls into view (optionally spring-smoothed) */
     const rises = $$('[data-rise]').map(el => ({ el, amt: +el.dataset.rise, spring: el.hasAttribute('data-spring'), cur: null }));
     if (rises.length) fx.push({
-      measure() { for (const r of rises) { const b = r.el.getBoundingClientRect(); r.top = b.top + scrollY; r.h = Math.max(1, b.height); r.a = Math.min(r.amt, vh * .45); } },
+      measure() { this.on = vw > 900; for (const r of rises) { const b = r.el.getBoundingClientRect(); r.top = b.top + scrollY; r.h = Math.max(1, b.height); r.a = Math.min(r.amt, vh * .45); if (!this.on) r.el.style.transform = ''; } },
       dirty() { for (const r of rises) r.cur = null; },
       frame(y, dt) {
+        if (!this.on) return false;
         let more = false;
         for (const r of rises) {
           const target = (1 - clamp((y + vh - r.top) / r.h)) * r.a;
@@ -132,7 +139,13 @@
     });
 
     addEventListener('scroll', request, { passive: true });
-    let rw; addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(measure, 150); });
+    const touch = matchMedia('(pointer: coarse)');
+    let rw, lastW = root.clientWidth;
+    addEventListener('resize', () => {
+      if (touch.matches && root.clientWidth === lastW) return;
+      lastW = root.clientWidth; clearTimeout(rw); rw = setTimeout(measure, 150);
+    });
+    addEventListener('orientationchange', () => setTimeout(measure, 300));
     addEventListener('load', measure);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     measure();
