@@ -50,7 +50,42 @@ MARKS = {
     "amber": '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="am-g" x1="14" y1="8" x2="50" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2A93B"/><stop offset="1" stop-color="#C96F15"/></linearGradient></defs><path fill-rule="evenodd" clip-rule="evenodd" d="M9 60V31C9 18.300 19.300 8 32 8s23 10.300 23 23v29h-9.500V31c0-7.500-6-13.500-13.500-13.500S18.500 23.500 18.500 31v29H9Z" fill="url(#am-g)"/><circle cx="32" cy="33" r="7.500" fill="url(#am-g)"/></svg>',
 }
 
-DIMS = {"windward-p": (1600, 1000), "cerca-p": (1600, 1131), "mh-p": (1600, 1131), "site-m": (780, 1560), "site": (1600, 1000)}
+
+# Original glyph set: two-tone solid shapes on a 24 px grid, shown on coloured rounded tiles.
+GLYPHS = {
+    "brand": '<circle cx="9" cy="9.5" r="6"/><rect x="11.5" y="11.5" width="9" height="9" rx="2.5" opacity=".55"/>',
+    "build": '<path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V8H3z"/><path opacity=".55" d="M3 9.5h18v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>',
+    "grow": '<rect x="3.5" y="13" width="4.5" height="7.5" rx="1.5" opacity=".5"/><rect x="9.75" y="8.5" width="4.5" height="12" rx="1.5" opacity=".75"/><rect x="16" y="3.5" width="4.5" height="17" rx="1.5"/>',
+    "lens": '<circle cx="12" cy="12" r="9" opacity=".5"/><circle cx="12" cy="12" r="4.5"/>',
+    "data": '<ellipse cx="12" cy="6.5" rx="8" ry="3.5"/><path opacity=".7" d="M4 10c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v3.5c0 1.9-3.6 3.5-8 3.5s-8-1.600-8-3.500z"/><path opacity=".45" d="M4 15.5c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5V18c0 1.900-3.600 3.500-8 3.500S4 19.900 4 18z"/>',
+    "loop": '<path d="M12 3a9 9 0 0 1 9 9h-3.5A5.5 5.5 0 0 0 12 6.5z"/><path opacity=".55" d="M12 21a9 9 0 0 1-9-9h3.5a5.5 5.5 0 0 0 5.5 5.5z"/><circle cx="12" cy="12" r="2.500"/>',
+    "target": '<circle cx="12" cy="12" r="9" opacity=".35"/><circle cx="12" cy="12" r="5.5" opacity=".6"/><circle cx="12" cy="12" r="2.2"/>',
+    "compass": '<circle cx="12" cy="12" r="9" opacity=".4"/><path d="M16.5 7.5l-2.7 6.3-6.3 2.7 2.7-6.3z"/>',
+    "pin": '<path opacity=".55" d="M12 21.5s7-6 7-11.5a7 7 0 1 0-14 0c0 5.5 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="3"/>',
+    "cap": '<path d="M2 9.5l10-5 10 5-10 5z"/><path opacity=".55" d="M6 13v4c2 2 10 2 12 0v-4l-6 3z"/>',
+    "globe": '<circle cx="12" cy="12" r="9" opacity=".45"/><path d="M12 3c2.7 2.7 4 5.7 4 9s-1.3 6.3-4 9c-2.700-2.700-4-5.700-4-9s1.300-6.300 4-9z"/>',
+    "spark": '<path d="M12 2.5l2.3 7.2 7.2 2.300-7.200 2.300-2.300 7.200-2.300-7.200L2.500 12l7.200-2.300z"/>',
+    "search": '<circle cx="10.5" cy="10.5" r="6.5" opacity=".5"/><circle cx="10.5" cy="10.5" r="3"/><path d="M15 16.400l1.400-1.400 4.600 4.600-1.400 1.400z"/>',
+}
+
+
+def glyph(name: str) -> str:
+    return f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{GLYPHS[name]}</svg>'
+
+
+def ict(name: str, colour: str, fg: str = "#fff", size: str = "") -> str:
+    return f'<span class="ict {size}" style="--c:{colour};--f:{fg}">{glyph(name)}</span>'
+
+
+def phone_frame(img: str, alt: str, bar: str = "#fff", eager: bool = False) -> str:
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (
+        f'<span class="phone" style="--sb:{bar}"><span class="phone-screen"><span class="phone-sb" aria-hidden="true"><i></i></span>'
+        f'<img src="assets/img/work/{img}" alt="{e(alt)}" width="780" height="1712" {load}></span></span>'
+    )
+
+
+DIMS = {"windward-p": (1600, 1000), "cerca-p": (1600, 1131), "mh-p": (1600, 1131), "site-ph": (780, 1712), "site-m": (780, 1560), "site": (1600, 1000)}
 
 
 def dims(name: str) -> tuple[int, int]:
@@ -165,8 +200,8 @@ def gallery(items) -> str:
     return '<div class="gallery">' + "".join(out) + "</div>"
 
 
-def phone(img: str, cap: str) -> str:
-    return f'<button type="button" class="phone rv" data-lb="assets/img/work/{img}" data-cap="{e(cap)}"><img src="assets/img/work/{img}" alt="{e(cap)}" width="780" height="1560" loading="lazy" decoding="async"></button>'
+def phone(img: str, cap: str, bar: str = "#fff") -> str:
+    return f'<button type="button" class="phone-fig rv" data-lb="assets/img/work/{img}" data-cap="{e(cap)}">{phone_frame(img, cap, bar)}</button>'
 
 
 def P(*paras) -> str:
@@ -287,28 +322,30 @@ def home() -> str:
         )
 
     deck = "".join(
-        f'<span class="deck-card" style="--k:{k}" data-k="{k}" data-cap="{e(cap)}">{im(f"creative/c{n:02d}.webp", cap, 480, 480, eager=k == 0)}</span>'
-        for k, (n, cap) in enumerate(C.DECK)
+        f'<span class="deck-card" style="--k:{k}" data-k="{k}" data-cap="{e(cap)}">{im(f"work/{name}.webp", cap, 800, 800, eager=k == 0)}</span>'
+        for k, (name, cap) in enumerate(C.DECK)
     )
+    minis = "".join(f'<span class="ict" style="--c:{c};--f:{f}">{glyph(g)}</span>' for g, c, f in C.MINI_ICONS)
 
     grid = "".join([
         f'<div class="blk c4 r1 blk-head" data-rel="0,-90,0,1.2,0">{C.GRID_HEAD}</div>',
-        f'<div class="blk c2 q blk-quote"{fly("47,93,4", "34,103,4")}><p>&ldquo;{C.QUOTE}&rdquo;</p><span class="by">Jericho</span></div>',
-        f'<a class="blk blk-tile" href="work-mcmurry-hughes.html" aria-label="McMurry &amp; Hughes case study"{fly("16,24,-24", "10,84,-24")}>{MARKS["mh"]}<span class="tag">Brand</span></a>',
-        f'<button type="button" class="blk blk-img" data-lb="assets/img/creative/c15.webp" data-cap="Short Break, social post"{fly("64,9,8", "92,82,8")}>{im("creative/c15.webp", "Short Break, social post", 480, 480, eager=True)}</button>',
+        f'<a class="blk blk-tile" href="work-mcmurry-hughes.html" aria-label="McMurry &amp; Hughes case study"{fly("16,24,-24", "10,84,-24")}>{MARKS["mh"]}<span class="tag">McMurry &amp; Hughes</span></a>',
+        f'<a class="blk blk-tile navy" href="work-cerca-talent.html" aria-label="Cerca Talent case study"{fly("64,9,8", "92,82,8")}><img src="assets/img/work/cerca-icon.svg" alt="" width="100" height="100"><span class="tag">Cerca Talent</span></a>',
+        f'<a class="blk blk-tile light" href="work-amber-studios.html" aria-label="Amber Studios case study"{fly("4,90,19", "-8,108,19")}>{MARKS["amber"]}<span class="tag">Amber Studios</span></a>',
+        f'<a class="blk blk-tile" href="work-windward.html" aria-label="Windward Recruiting case study"{fly("85,48,38", "52,96,38")}>{MARKS["windward"]}<span class="tag">Windward</span></a>',
         pill("in", "in", "Jericho Tinimbang", "Connect", C.LINKEDIN, "82,20,24", small="122,10,24"),
         pill("ig", "ig", "@jerichocarlo.at", "Follow", C.INSTAGRAM, "15,61,-22", small="-22,68,-22"),
-        f'<button type="button" class="blk c2 r4 deck" aria-label="Design work. Click to see the next piece."{fly("86,90,8", "100,122,8")}>{deck}<span class="deck-cap"></span></button>',
-        f'<a class="blk blk-tile" href="work-windward.html" aria-label="Windward Recruiting case study"{fly("85,48,38", "52,96,38")}>{MARKS["windward"]}<span class="tag">Brand</span></a>',
-        f'<button type="button" class="blk r4 blk-tall" data-lb="assets/img/work/mh-site-m0.webp" data-cap="McMurry &amp; Hughes on a phone"{fly("34,5,-6", "8,-2,-6")}>{im("work/mh-site-m0.webp", "McMurry & Hughes site on a phone", 780, 1560, eager=True)}</button>',
-        f'<a class="blk blk-tile light" href="work-amber-studios.html" aria-label="Amber Studios case study"{fly("4,92,19", "-8,108,19")}>{MARKS["amber"]}<span class="tag">Logo</span></a>',
+        f'<button type="button" class="blk c2 r4 deck" aria-label="Brand work. Click to see the next piece."{fly("86,90,8", "100,122,8")}>{deck}<span class="deck-cap"></span></button>',
+        f'<button type="button" class="blk r4 blk-tall" data-lb="assets/img/work/mh-site-ph.webp" data-cap="McMurry &amp; Hughes on a phone"{fly("34,5,-6", "8,-2,-6")}>{phone_frame("mh-site-ph.webp", "McMurry & Hughes site on a phone", "#fcfcfa", eager=True)}</button>',
+        f'<a class="blk blk-img" href="{C.INSTAGRAM}"{ext} aria-label="Photography on Instagram"{fly("31,93,-8", "28,112,-8")}>{im("ig/ig-02.webp", "The Hungarian Parliament at golden hour", 720, 540)}<span class="tag"><span class="ico ig">{I["ig"]}</span>Photo</span></a>',
+        f'<a class="blk blk-icons" href="#stack" aria-label="What I do"{fly("57,97,10", "70,114,10")}>{minis}</a>',
         pill("gh", "gh", "github.com/jerichocarloat", "View", C.GITHUB, btn="dark"),
         f'<a class="blk c2 r1 blk-pill" href="{C.RESUME}" data-rel="0,200,0,1"><span class="ico ml">{I["down"]}</span><span class="grow">R&eacute;sum&eacute;, one page</span><span class="btn sm dark">PDF</span></a>',
     ])
     notes = "".join([
         f'<div class="blk blk-note text w2" data-rel="0,200,0,1"><p class="eyebrow" style="font-size:12px">Who I am</p>{"".join(f"<p>{p}</p>" for p in C.ABOUT)}</div>',
     ] + [
-        f'<div class="blk blk-note" data-rel="0,200,0,1">{I[ic]}<div class="stack" style="--s:6px"><h3>{t}</h3><p>{d}</p></div></div>' for ic, t, d in C.NOTES
+        f'<div class="blk blk-note" data-rel="0,200,0,1">{ict(g, c, f)}<div class="stack" style="--s:6px"><h3>{t}</h3><p>{d}</p></div></div>' for g, c, f, t, d in C.NOTES
     ])
 
     previews = []
@@ -324,11 +361,19 @@ def home() -> str:
         )
 
     pcards = []
-    for i, (name, img, alt, items) in enumerate(C.PILLARS):
+    for i, (name, g, c, f, vis, items) in enumerate(C.PILLARS):
         body = "".join(f'<div class="pcard-item"><h3>{t}</h3><p>{d}</p>{chips(ch)}</div>' for t, d, ch in items)
+        if vis[0] == "img":
+            top = f'<div class="pcard-img">{im(vis[1], vis[2], 800, 500)}</div>'
+        else:
+            bars_ = "".join(
+                f'<div class="mbar"><div class="lab"><span>{lab}</span><span class="num"><s>{a}</s> {b}</span></div><div class="trk"><i style="--w:{wa}%"></i><i class="now" style="--w:{wb}%"></i></div></div>'
+                for lab, a, b, wa, wb in vis[1]
+            )
+            top = f'<div class="pcard-img chart" role="img" aria-label="{e(vis[2])}"><span class="chart-tag">Same budget, before and after</span>{bars_}</div>'
         pcards.append(
-            f'<article class="pcard" data-rise="{200 - i * 40}" data-spring><div class="pcard-img">{im(img, alt, 800, 600)}</div>'
-            f'<div class="pcard-body"><h3 class="pcard-name">{name}</h3>{body}</div></article>'
+            f'<article class="pcard" data-rise="{200 - i * 40}" data-spring>{top}'
+            f'<div class="pcard-body"><div class="row" style="--s:12px">{ict(g, c, f)}<h3 class="pcard-name">{name}</h3></div>{body}</div></article>'
         )
 
     dcards = "".join(
@@ -336,26 +381,36 @@ def home() -> str:
         for big, txt, src, x, y, rot, rise in C.DCARDS
     )
 
-    def tile(kind: str, src: str, cap: str, w: int, h: int) -> str:
-        return f'<button type="button" class="tile {kind}" data-lb="assets/img/{src}" data-cap="{e(cap)}"><img src="assets/img/{src.replace(".webp", "-800.webp") if kind == "page" or kind == "wide" else src}" alt="{e(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async"></button>'
-
     rows = []
     for i, row in enumerate(C.ROWS):
-        tiles = []
-        for item in row:
-            if isinstance(item[0], int):
-                tiles.append(tile("", f"creative/c{item[0]:02d}.webp", item[1], 480, 480))
-            else:
-                kind = "wide" if "windward" in item[0] or "site" in item[0] else "page"
-                tiles.append(tile(kind, f"work/{item[0]}.webp", item[1], 800, 500 if kind == "wide" else 566))
-        rows.append(f'<div class="srow {"r" if i % 2 else "l"}">{"".join(tiles)}</div>')
+        tiles = "".join(
+            f'<button type="button" class="tile" style="aspect-ratio:{w}/{h}" data-lb="assets/img/{full}" data-cap="{e(cap)}"><img src="assets/img/{src}" alt="{e(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async"></button>'
+            for src, full, cap, w, h in row
+        )
+        rows.append(f'<div class="srow {"r" if i % 2 else "l"}">{tiles}</div>')
 
-    reels = "".join(f'<div class="reel empty"><span class="play" aria-hidden="true">{I["play"]}</span><span class="cap-t">{t}</span></div>' for t in C.REEL_SLOTS)
-
-    feats = "".join(
-        f'<a class="feat {cls} rv" href="{href}"><span class="kind"><span>{kind}</span>{I["ne"]}</span><b class="num">{big}</b><span><h3>{name}</h3><p>{txt}</p></span></a>'
-        for name, kind, big, txt, href, cls in C.FEATURES
+    igt = "".join(
+        f'<a class="igt{" tall" if tall else ""}" href="{C.INSTAGRAM}"{ext}>{im(f"ig/{name}.webp", cap, w, h)}<span class="igt-cap">{cap}</span></a>'
+        for name, cap, w, h, tall in C.IG
     )
+
+    def feat(f: dict) -> str:
+        v = f["vis"]
+        if v[0] == "img":
+            chips_ = "".join(f"<span>{s}</span>" for s in v[3])
+            vis = f'<span class="feat-vis"><span class="feat-img">{im(v[1], v[2], 480, 480)}</span><span class="steps">{chips_}</span></span>'
+        elif v[0] == "bars":
+            vis = '<span class="feat-vis">' + "".join(
+                f'<span class="mbar"><span class="lab"><span>{lab}</span><span class="num"><s>{a}</s> {b}</span></span><span class="trk"><i style="--w:{wa}%"></i><i class="now" style="--w:{wb}%"></i></span></span>' for lab, a, b, wa, wb in v[1]
+            ) + "</span>"
+        else:
+            vis = f'<span class="feat-vis"><span class="meter" style="--w:{v[1]}%"><i></i></span><span class="meter-lab"><span>{v[2]}</span><span>{v[3]}</span></span></span>'
+        return (
+            f'<a class="feat {f["cls"]} rv" href="{f["href"]}"><span class="kind"><span class="row" style="--s:10px">{ict(f["icon"][0], f["icon"][1], f["icon"][2], "sm")}<span>{f["kind"]}</span></span><span class="go">{I["ne"]}</span></span>'
+            f'{vis}<span class="feat-main"><b class="num">{f["big"]}</b><span><h3>{f["name"]}</h3><p>{f["txt"]}</p></span></span></a>'
+        )
+
+    feats = "".join(feat(f) for f in C.FEATURES)
 
     xp = "".join(
         f'<div class="xp-item"><div class="row between" style="--s:6px"><h4>{org}</h4><span class="when num">{when}</span></div><p style="color:var(--fg)">{role}</p><p>{txt}</p></div>'
@@ -378,7 +433,7 @@ def home() -> str:
 
 <section class="profile wrap" id="about">
   <div class="profile-id">
-    <div class="avatar">{im('portrait-card.webp', 'Jericho Tinimbang on the steps of Schönbrunn Palace', 640, 820, eager=True)}</div>
+    <div class="avatar">{im('avatar.webp', 'Jericho Tinimbang', 600, 600, eager=True)}</div>
     <h2 class="name">Jericho<br>Tinimbang</h2>
     <p class="bio">A full-stack marketer who came in through art.</p>
     {chips([('', '<i class="dot"></i>Open to marketing roles'), ('line', 'Budapest or remote')])}
@@ -415,15 +470,16 @@ def home() -> str:
 <section id="craft">
   <div class="wrap"><div class="panel pad-l center">
     <h2 class="h3">Made by hand</h2>
-    <p class="lead">Design, photography and film. I make the creative myself, and that eye is a big part of why the marketing works.</p>
+    <p class="lead">Brand systems, campaign design and photography. I make the creative myself, and that eye is a big part of why the marketing works.</p>
     <a class="link" href="{C.INSTAGRAM}"{ext}>See more on Instagram</a>
   </div></div>
   <div class="wrap"><div class="rows">{''.join(rows)}</div></div>
   <div class="wrap"><div class="panel pad-l center" data-rise="200" id="film">
     <h2 class="h3">And behind the camera too</h2>
-    <p class="lead">Short films and photographs. Tap a tile to play it here.</p>
-    <a class="link" href="{C.INSTAGRAM}"{ext}>@jerichocarlo.at</a>
-    <div class="reels">{reels}</div>
+    <p class="lead">{C.CAMERA}</p>
+    <div class="igrid">{igt}
+      <a class="igt follow" href="{C.INSTAGRAM}"{ext}><span class="ico ig">{I['ig']}</span><span class="stack" style="--s:2px"><b>@jerichocarlo.at</b><span>Photo and video on Instagram</span></span><span class="btn sm blue">Follow</span></a>
+    </div>
   </div></div>
 </section>
 
