@@ -55,7 +55,7 @@ WORK = [
 ]
 
 # ---------- home: profile grid ----------
-GRID_HEAD = "I design it, build it and measure it. All of it is mine."
+GRID_HEAD = "Marketing I plan, make and measure myself."
 STICKER = "OPEN TO MARKETING ROLES &#183; BUDAPEST OR REMOTE &#183; "
 DECK = [
     ("deck-windward", "Windward: the symbol"),
@@ -69,8 +69,8 @@ TOOLS = [
     ("googleads", "#1fbf5f", "#fff"), ("meta", "#0467df", "#fff"), ("databricks", "#ff3621", "#fff"), ("ga", "#ff7a00", "#fff"),
 ]
 ABOUT = [
-    "I know the principles of art and design, and I keep adding to them. Photography taught me light and composition. Colour grading video taught me how colour sets a mood. Both made me a stronger designer.",
-    "Computer engineering taught me to write the query and check whether the work did its job. Together that lets me take a brand from a blank page to a working site and a campaign with a number on it.",
+    "I&rsquo;m a marketer first. I find where the growth is, build what it takes to get it, and measure whether it worked. I have done that with CRM at a fintech used by millions of small businesses, with paid media for Australian clients, and with a full brand and website for a recruiting firm.",
+    "What sets me apart is that I can make the work myself. I know design principles, sharpened by photography and colour grading, and my engineering degree means I write the SQL and build the site. A campaign of mine goes from idea to live to measured without waiting on anyone.",
 ]
 # icon, title, text
 NOTES = [
@@ -79,16 +79,10 @@ NOTES = [
     ("talk", "English and Filipino", "I have worked Sydney hours from Budapest, and Manila hours before that."),
     ("tool", "AI is one of my tools", "I use it to research, draft and code faster. What makes the work good is still knowing how design and marketing work, and that part is me."),
 ]
-# grid slot, creative number, caption, resting tilt, hero position (desktop), hero position (phone)
-GRID_ART = [
-    ("g-a1", 30, "Gregory, festival line-up poster", -4, "5,40,-12", "104,36,10"),
-    ("g-a2", 31, "Lemon, quote post", 3, "50,-3,6", "50,116,6"),
-    ("g-a3", 23, "Summer, gradient type", -3, "97,72,12", "-6,40,-10"),
-]
 SOURCE_COLOURS = {"Maya Business": "#12a150", "33 Bondi": "#0043ff", "Freelance": "#8a56ff"}
-# closing section: creative number, left, top, tilt, parallax distance
-CTA_ART = [(30, "-3%", "12%", -12, 160), (2, "88%", "6%", 10, 220), (18, "91%", "58%", -8, 120), (31, "-2%", "62%", 9, 200)]
-CTA_WORDS = ["Brand strategy", "Identity", "Web design and build", "Paid media", "CRM and lifecycle", "Analytics"]
+CTA_GREY = "Hiring a marketer?"
+CTA_BLACK = "Let&rsquo;s talk about the role."
+CTA_LEAD = "I&rsquo;m open to marketing roles, remote or in Budapest. Send me the job post or the problem you need solved, and I&rsquo;ll reply with how I would approach it."
 
 # ---------- home: the full stack (name, glyph, colour, glyph colour, visual, items) ----------
 PILLARS = [
@@ -179,7 +173,8 @@ ROWS = [
     ],
 ]
 
-MADE = "Brand books, campaign posts, packaging, ads and websites. Everything in these rows came out of my own files."
+MADE_TITLE = "More of my work"
+MADE = "Brand books, campaign posts, packaging, ads and websites, all made by me for real briefs and pitches."
 CAMERA = "I post photo and video to practise cinematography and colour grading. It is why I know which colours to reach for in everything else I make."
 # file, caption, width, height
 IG = [

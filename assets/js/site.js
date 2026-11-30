@@ -125,8 +125,8 @@
       fx.push({
         measure() { const b = box.getBoundingClientRect(); this.top = b.top + scrollY; this.h = Math.max(1, b.height); this.k = clamp(vw / 1440, .6, 1.4); },
         frame(y) {
-          const p = clamp((y + vh - this.top) / this.h);
-          rows.forEach(r => { const x = r.classList.contains('r') ? 660 * p * this.k : -490 * p * this.k; r.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; });
+          const p = clamp((y + vh - this.top) / (this.h + vh));
+          rows.forEach(r => { const x = r.classList.contains('r') ? 900 * p * this.k : -700 * p * this.k; r.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; });
         },
       });
     });

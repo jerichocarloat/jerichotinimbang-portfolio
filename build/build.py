@@ -388,10 +388,6 @@ def home() -> str:
         f'<a class="blk g-site blk-site" style="--tilt:-1deg" data-tilt="-1" href="work-amber-studios.html" data-rel="0,200,0,1" aria-label="Amber Studios case study"><span class="site-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="site-url">amber studios</span><span class="chip blue">Pitch concept</span></span><span class="site-shot">{im("work/amber-site-d0.webp", "Amber Studios home page concept", 1600, 1000)}</span></a>',
         f'<a class="blk g-mh blk-tile sharp" style="--tilt:6deg" data-tilt="6" href="work-mcmurry-hughes.html" aria-label="McMurry &amp; Hughes case study"{fly("16,24,-24", "10,84,-24")}>{MARKS["mh"]}</a>',
         f'<a class="blk g-amber blk-tile light soft" style="--tilt:-5deg" data-tilt="-5" href="work-amber-studios.html" aria-label="Amber Studios case study"{fly("4,90,19", "-8,108,19")}>{MARKS["amber"]}</a>',
-    ] + [
-        f'<button type="button" class="blk {area} blk-img" style="--tilt:{tilt}deg" data-tilt="{tilt}" data-lb="assets/img/creative/c{n:02d}.webp" data-cap="{e(cap)}"{fly(spec, small)}>{im(f"creative/c{n:02d}.webp", cap, 480, 480, eager=True)}</button>'
-        for area, n, cap, tilt, spec, small in C.GRID_ART
-    ] + [
         pill("gh", "gh", "github.com/jerichocarloat", "View", C.GITHUB, btn="dark", area="g-gh", tilt=1),
         f'<a class="blk g-cv blk-pill" style="--tilt:-1deg" data-tilt="-1" href="{C.RESUME}" data-rel="0,200,0,1"><span class="ico ml">{I["down"]}</span><span class="grow">R&eacute;sum&eacute;, one page</span><span class="btn sm dark">PDF</span></a>',
     ])
@@ -471,10 +467,6 @@ def home() -> str:
         )
 
     feats = "".join(feat(f) for f in C.FEATURES)
-    cta_art = "".join(
-        f'<span class="cta-card" style="--x:{x};--y:{y};--r:{r}deg" data-rise="{rise}" data-spring>{im(f"creative/c{n:02d}.webp", "", 480, 480)}</span>' for n, x, y, r, rise in C.CTA_ART
-    )
-    band = "".join(f"<span>{w}</span><i></i>" for w in C.CTA_WORDS)
 
     xp = "".join(
         f'<div class="xp-item"><div class="row between" style="--s:6px"><h4>{org}</h4><span class="when num">{when}</span></div><p style="color:var(--fg)">{role}</p><p>{txt}</p></div>'
@@ -533,7 +525,7 @@ def home() -> str:
 
 <section id="craft">
   <div class="wrap"><div class="panel pad-l center">
-    <h2 class="h3">Made by hand</h2>
+    <h2 class="h3">{C.MADE_TITLE}</h2>
     <p class="lead">{C.MADE}</p>
   </div></div>
   <div class="wrap"><div class="rows">{''.join(rows)}</div></div>
@@ -565,16 +557,11 @@ def home() -> str:
 </section>
 
 <section class="wrap" id="contact" style="padding-bottom:var(--gap)">
-  <div class="cta" data-rise="160">
-    <div class="cta-art" aria-hidden="true">{cta_art}</div>
-    <div class="cta-in">
-      <span class="cta-who"><img src="assets/img/avatar.webp" alt="" width="64" height="64" loading="lazy"><span><b>Jericho Tinimbang</b><span>Budapest, CET &#183; open to marketing roles</span></span></span>
-      <h2 class="h2">Give your <span style="color:#ff5c7a">brand,</span> <span style="color:#6f95ff">site</span><br>and <span style="color:#4fdc8c">numbers</span> one owner.</h2>
-      <p class="lead">Tell me what you are building and where it is stuck.</p>
-      <div class="mail"><span id="mail">{C.EMAIL}</span><button class="btn sm" type="button" data-copy="{C.EMAIL}" data-target="#mail">Copy</button></div>
-      <div class="row" style="justify-content:center"><a class="btn lg" href="{C.LINKEDIN}"{ext}>Message me on LinkedIn {I['ne']}</a><a class="btn lg glass" href="{C.RESUME}">Download r&eacute;sum&eacute; {I['down']}</a></div>
-    </div>
-    <div class="cta-band" aria-hidden="true"><div class="cta-track">{band}{band}</div></div>
+  <div class="panel pad-l center">
+    <h2 class="h3"><span class="g">{C.CTA_GREY}</span><br>{C.CTA_BLACK}</h2>
+    <p class="lead">{C.CTA_LEAD}</p>
+    <div class="mail"><span id="mail">{C.EMAIL}</span><button class="btn sm" type="button" data-copy="{C.EMAIL}" data-target="#mail">Copy</button></div>
+    <div class="row" style="justify-content:center"><a class="btn lg dark" href="{C.LINKEDIN}"{ext}>Message me on LinkedIn {I['ne']}</a><a class="btn lg ghost" href="{C.RESUME}" style="background:var(--card)">Download r&eacute;sum&eacute; {I['down']}</a></div>
   </div>
 </section>
 </main>
