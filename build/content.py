@@ -55,25 +55,29 @@ WORK = [
 ]
 
 # ---------- home: profile grid ----------
-GRID_HEAD = "I shoot, design and build things. Marketing uses all of it."
+GRID_HEAD = "I design it, build it and measure it. All of it is mine."
+STICKER = "OPEN TO MARKETING ROLES &#183; BUDAPEST OR REMOTE &#183; "
 DECK = [
     ("deck-windward", "Windward: the symbol"),
-    ("deck-mh", "McMurry &amp; Hughes: the mark"),
+    ("deck-mh", "McMurry & Hughes: the mark"),
     ("deck-cerca", "Cerca Talent: the symbol, measured"),
     ("deck-bearing", "Windward: the bearing point"),
 ]
-# glyph, tile colour, glyph colour
-MINI_ICONS = [("brand", "#ff0033", "#fff"), ("build", "#0449ff", "#fff"), ("grow", "#1fbf5f", "#fff"), ("lens", "#8a56ff", "#fff")]
-ABOUT = [
-    "Photography taught me what makes people stop and look. Posting video taught me cinematography and colour grading, which is why the colour in my work is chosen and never an accident. Design taught me to say one thing clearly, and computer engineering taught me to write the query and check whether any of it worked.",
-    "That mix is why I can take a brand from a blank page to a working site and a campaign with a number on it, without waiting on anyone.",
+# logo, tile colour, logo colour
+TOOLS = [
+    ("figma", "#a259ff", "#fff"), ("framer", "#0055ff", "#fff"), ("wordpress", "#1a1a1a", "#fff"), ("wix", "#ffc233", "#1a1a1a"),
+    ("googleads", "#1fbf5f", "#fff"), ("meta", "#0467df", "#fff"), ("databricks", "#ff3621", "#fff"), ("ga", "#ff7a00", "#fff"),
 ]
-# glyph, tile colour, glyph colour, title, text
+ABOUT = [
+    "I know the principles of art and design, and I keep adding to them. Photography taught me light and composition. Colour grading video taught me how colour sets a mood. Both made me a stronger designer.",
+    "Computer engineering taught me to write the query and check whether the work did its job. Together that lets me take a brand from a blank page to a working site and a campaign with a number on it.",
+]
+# monogram, tile colour, text colour, title, text
 NOTES = [
-    ("pin", "#0449ff", "#fff", "Budapest, Hungary", "Remote or hybrid. Hungarian residence permit to 2030, no sponsorship needed."),
-    ("cap", "#8a56ff", "#fff", "BSc Computer Engineering", "San Sebastian College Recoletos de Cavite, 2020 to 2024."),
-    ("globe", "#1fbf5f", "#fff", "English and Filipino", "I have worked Sydney hours from Budapest, and Manila hours before that."),
-    ("spark", "#1a1a1a", "#ffc233", "I use AI. Not AI slop.", "AI speeds up my research, drafts and code. The positioning, the taste and the measurement stay mine, because I know how design and marketing really work."),
+    ("HU", "#0449ff", "#fff", "Budapest, Hungary", "Remote or hybrid. Hungarian residence permit to 2030, no sponsorship needed."),
+    ("BSc", "#8a56ff", "#fff", "Computer Engineering", "San Sebastian College Recoletos de Cavite, 2020 to 2024."),
+    ("EN", "#1fbf5f", "#fff", "English and Filipino", "I have worked Sydney hours from Budapest, and Manila hours before that."),
+    ("AI", "#ff0033", "#fff", "AI is one of my tools", "I use it to research, draft and code faster. What makes the work good is still knowing how design and marketing work, and that part is me."),
 ]
 
 # ---------- home: the full stack (name, glyph, colour, glyph colour, visual, items) ----------
@@ -82,7 +86,7 @@ PILLARS = [
         ("Strategy and positioning", "Research, positioning, messaging and offer structure, written so a team can pick it up and use it.", ["Brand strategy", "Messaging", "Tone of voice"]),
         ("Identity", "Logo systems, colour, type and the brand book that holds them together.", ["Logo systems", "Brand books", "Templates"]),
     ]),
-    ("Build", "build", "#0449ff", "#fff", ("img", "work/cerca-site-d0-800.webp", "Cerca Talent home page concept"), [
+    ("Build", "build", "#0449ff", "#fff", ("img", "work/amber-site-d0-800.webp", "Amber Studios home page concept"), [
         ("Web design and build", "Sites I design and code by hand, or build in Framer, Wix and WordPress when that suits the team.", ["HTML, CSS, JS", "Framer", "Wix", "WordPress"]),
         ("Creative", "Campaign and social design, photography and video with my own colour grade.", ["Photoshop", "Illustrator", "Canva"]),
     ]),
@@ -100,53 +104,72 @@ DCARDS = [
     ("292K", "people reached for a gaming retailer with paid media and chat automation", "Freelance", "60%", "50%", -6, 140),
 ]
 
-# ---------- home: craft rows, mixed by colour (thumbnail, full image, caption, width, height) ----------
+# ---------- home: craft rows, work only, mixed by colour (thumbnail, full image, caption, width, height, tile ratio) ----------
 ROWS = [
     [
-        ('creative/c30.webp', 'creative/c30.webp', 'Gregory, festival line-up poster', 480, 480),
-        ('work/cerca-p36-800.webp', 'work/cerca-p36.webp', 'Cerca Talent: Manrope type specimen', 800, 566),
-        ('creative/c31.webp', 'creative/c31.webp', 'Lemon, quote post', 480, 480),
-        ('ig/ig-02.webp', 'ig/ig-02.webp', 'Parliament at golden hour, Budapest', 720, 540),
-        ('creative/c18.webp', 'creative/c18.webp', 'Did you know, fact post', 480, 480),
-        ('work/windward-p31-800.webp', 'work/windward-p31.webp', 'Windward: the symbol', 800, 500),
-        ('creative/c02.webp', 'creative/c02.webp', 'Maya Business, rewards promo', 540, 540),
-        ('work/mh-p47-800.webp', 'work/mh-p47.webp', 'McMurry & Hughes: colour', 800, 566),
-        ('creative/c23.webp', 'creative/c23.webp', 'Summer, gradient type', 480, 480),
-        ('creative/c49.webp', 'creative/c49.webp', 'Aurore Maison, product mock-up', 620, 413),
-        ('creative/c27.webp', 'creative/c27.webp', 'Coming Soon, podcast teaser', 480, 478),
-        ('creative/c07.webp', 'creative/c07.webp', 'Imusicapella, concert poster', 408, 576),
+        ('creative/c30.webp', 'creative/c30.webp', 'Gregory, festival line-up poster', 480, 480, '1'),
+        ('work/cerca-p36-800.webp', 'work/cerca-p36.webp', 'Cerca Talent: Manrope type specimen', 800, 566, '800/566'),
+        ('creative/c31.webp', 'creative/c31.webp', 'Lemon, quote post', 480, 480, '1'),
+        ('work/amber-site-d0-800.webp', 'work/amber-site-d0.webp', 'Amber Studios: home page concept', 800, 500, '800/500'),
+        ('creative/c18.webp', 'creative/c18.webp', 'Did you know, fact post', 480, 480, '1'),
+        ('work/windward-p31-800.webp', 'work/windward-p31.webp', 'Windward: the symbol', 800, 500, '800/500'),
+        ('creative/c02.webp', 'creative/c02.webp', 'Maya Business, rewards promo', 540, 540, '1'),
+        ('work/mh-p47-800.webp', 'work/mh-p47.webp', 'McMurry & Hughes: colour', 800, 566, '800/566'),
+        ('creative/c23.webp', 'creative/c23.webp', 'Summer, gradient type', 480, 480, '1'),
+        ('creative/c49.webp', 'creative/c49.webp', 'Aurore Maison, product mock-up', 620, 413, '1'),
+        ('creative/c27.webp', 'creative/c27.webp', 'Coming Soon, podcast teaser', 480, 478, '1'),
+        ('creative/c07.webp', 'creative/c07.webp', 'Imusicapella, concert poster', 408, 576, '1'),
+        ('work/mh-site-d0-800.webp', 'work/mh-site-d0.webp', 'McMurry & Hughes: home page', 800, 500, '800/500'),
     ],
     [
-        ('creative/c22.webp', 'creative/c22.webp', 'Todo es parte del proceso, gradient poster', 480, 481),
-        ('work/mh-p41-800.webp', 'work/mh-p41.webp', 'McMurry & Hughes: the mark', 800, 566),
-        ('creative/c33.webp', 'creative/c33.webp', 'Maya Business, send money promo', 432, 432),
-        ('ig/ig-03.webp', 'ig/ig-03.webp', 'Ceiling, Hungarian National Museum', 900, 600),
-        ('creative/c09.webp', 'creative/c09.webp', 'Progress is still progress, type poster', 480, 480),
-        ('creative/c29.webp', 'creative/c29.webp', 'Coming Soon, launch teaser', 480, 481),
-        ('work/cerca-p33-800.webp', 'work/cerca-p33.webp', 'Cerca Talent: navy leads, cyan connects', 800, 566),
-        ('creative/c48.webp', 'creative/c48.webp', 'Aurore Maison, Golden Peach Glow label', 620, 413),
-        ('creative/c50.webp', 'creative/c50.webp', 'Obodo, Artifax chair', 607, 760),
-        ('creative/c08.webp', 'creative/c08.webp', 'Aurore Maison, Strawberry Reverie label', 620, 413),
-        ('work/windward-p47-800.webp', 'work/windward-p47.webp', 'Windward: two typefaces, one voice', 800, 500),
-        ('creative/c04.webp', 'creative/c04.webp', 'Digital District, bundle ad', 384, 384),
+        ('creative/c22.webp', 'creative/c22.webp', 'Todo es parte del proceso, gradient poster', 480, 481, '1'),
+        ('work/mh-p41-800.webp', 'work/mh-p41.webp', 'McMurry & Hughes: the mark', 800, 566, '800/566'),
+        ('creative/c33.webp', 'creative/c33.webp', 'Maya Business, send money promo', 432, 432, '1'),
+        ('creative/c43.webp', 'creative/c43.webp', 'Effluve Sant\\u00e9, Poseidon product shot', 384, 384, '1'),
+        ('work/cerca-p33-800.webp', 'work/cerca-p33.webp', 'Cerca Talent: navy leads, cyan connects', 800, 566, '800/566'),
+        ('creative/c29.webp', 'creative/c29.webp', 'Coming Soon, launch teaser', 480, 481, '1'),
+        ('creative/c50.webp', 'creative/c50.webp', 'Obodo, Artifax chair', 607, 760, '1'),
+        ('work/windward-p47-800.webp', 'work/windward-p47.webp', 'Windward: two typefaces, one voice', 800, 500, '800/500'),
+        ('creative/c48.webp', 'creative/c48.webp', 'Aurore Maison, Golden Peach Glow label', 620, 413, '1'),
+        ('creative/c08.webp', 'creative/c08.webp', 'Aurore Maison, Strawberry Reverie label', 620, 413, '1'),
+        ('work/cerca-site-d0-800.webp', 'work/cerca-site-d0.webp', 'Cerca Talent: home page concept', 800, 500, '800/500'),
+        ('creative/c04.webp', 'creative/c04.webp', 'Digital District, bundle ad', 384, 384, '1'),
+        ('creative/c17.webp', 'creative/c17.webp', 'Keep smiling, graphic', 480, 477, '1'),
     ],
     [
-        ('ig/ig-05.webp', 'ig/ig-05.webp', 'From the tram, Budapest', 720, 960),
-        ('creative/c03.webp', 'creative/c03.webp', 'Game Haven, gaming package ad', 324, 324),
-        ('work/cerca-p25-800.webp', 'work/cerca-p25.webp', 'Cerca Talent: three rules set the lockup', 800, 566),
-        ('creative/c10.webp', 'creative/c10.webp', 'You are so close, gradient poster', 480, 480),
-        ('creative/c34.webp', 'creative/c34.webp', 'Maya Business, egg hunt campaign', 432, 432),
-        ('ig/ig-04.webp', 'ig/ig-04.webp', 'Dome, Eger', 900, 675),
-        ('creative/c14.webp', 'creative/c14.webp', 'Denim sale post', 480, 480),
-        ('work/mh-p01-800.webp', 'work/mh-p01.webp', 'McMurry & Hughes: brand book cover', 800, 566),
-        ('creative/c12.webp', 'creative/c12.webp', 'New menu, restaurant post', 480, 476),
-        ('creative/c51.webp', 'creative/c51.webp', 'Obodo, Nino bar stool', 607, 760),
-        ('work/windward-p44-800.webp', 'work/windward-p44.webp', 'Windward: ink, fog and white', 800, 500),
-        ('ig/ig-01.webp', 'ig/ig-01.webp', 'Things I saw along the way, street photography', 939, 706),
-        ('creative/c15.webp', 'creative/c15.webp', 'Short Break, social post', 480, 479),
+        ('creative/c13.webp', 'creative/c13.webp', 'Pizza offer post', 480, 480, '1'),
+        ('work/cerca-p25-800.webp', 'work/cerca-p25.webp', 'Cerca Talent: three rules set the lockup', 800, 566, '800/566'),
+        ('creative/c10.webp', 'creative/c10.webp', 'You are so close, gradient poster', 480, 480, '1'),
+        ('creative/c34.webp', 'creative/c34.webp', 'Maya Business, egg hunt campaign', 432, 432, '1'),
+        ('work/windward-site-d0-800.webp', 'work/windward-site-d0.webp', 'Windward: home page concept', 800, 500, '800/500'),
+        ('creative/c14.webp', 'creative/c14.webp', 'Denim sale post', 480, 480, '1'),
+        ('work/mh-p01-800.webp', 'work/mh-p01.webp', 'McMurry & Hughes: brand book cover', 800, 566, '800/566'),
+        ('creative/c12.webp', 'creative/c12.webp', 'New menu, restaurant post', 480, 476, '1'),
+        ('creative/c51.webp', 'creative/c51.webp', 'Obodo, Nino bar stool', 607, 760, '1'),
+        ('work/windward-p44-800.webp', 'work/windward-p44.webp', 'Windward: ink, fog and white', 800, 500, '800/500'),
+        ('creative/c05.webp', 'creative/c05.webp', 'Nanowires, all-in bundle ad', 324, 324, '1'),
+        ('creative/c03.webp', 'creative/c03.webp', 'Game Haven, gaming package ad', 324, 324, '1'),
+        ('work/cerca-p29-800.webp', 'work/cerca-p29.webp', 'Cerca Talent: a version for every background', 800, 566, '800/566'),
+    ],
+    [
+        ('creative/c09.webp', 'creative/c09.webp', 'Progress is still progress, type poster', 480, 480, '1'),
+        ('work/mh-p44-800.webp', 'work/mh-p44.webp', 'McMurry & Hughes: three approved grounds', 800, 566, '800/566'),
+        ('creative/c19.webp', 'creative/c19.webp', 'Dream home, real estate post', 480, 476, '1'),
+        ('creative/c16.webp', 'creative/c16.webp', 'Caramel cheesecake, menu post', 480, 480, '1'),
+        ('work/cover-site-d0-800.webp', 'work/cover-site-d0.webp', 'COVER: home page concept', 800, 500, '800/500'),
+        ('creative/c47.webp', 'creative/c47.webp', 'Aurore Maison, Blueberry Dusk label', 620, 413, '1'),
+        ('creative/c15.webp', 'creative/c15.webp', 'Short Break, social post', 480, 479, '1'),
+        ('work/cerca-p24-800.webp', 'work/cerca-p24.webp', 'Cerca Talent: the symbol, measured', 800, 566, '800/566'),
+        ('creative/c46.webp', 'creative/c46.webp', 'Imusicapella, auditions poster', 408, 576, '1'),
+        ('creative/c53.webp', 'creative/c53.webp', 'Obodo, Sander bar stool', 607, 760, '1'),
+        ('work/windward-p30-800.webp', 'work/windward-p30.webp', 'Windward: primary lockup', 800, 500, '800/500'),
+        ('creative/c42.webp', 'creative/c42.webp', 'Effluve Sant\\u00e9, product shot', 324, 324, '1'),
+        ('creative/c24.webp', 'creative/c24.webp', 'Do things at your own pace, quote card', 480, 479, '1'),
+        ('work/mh-p46-800.webp', 'work/mh-p46.webp', 'McMurry & Hughes: the wordmark', 800, 566, '800/566'),
     ],
 ]
 
+MADE = "Brand books, campaign posts, packaging, ads and websites. Everything in these rows came out of my own files."
 CAMERA = "I post photo and video to practise cinematography and colour grading. It is why I know which colours to reach for in everything else I make."
 # file, caption, width, height, tall
 IG = [
@@ -159,16 +182,16 @@ IG = [
 
 # ---------- home: more case studies ----------
 FEATURES = [
-    {"name": "Maya Business", "kind": "In-house &middot; 2024 to 2025", "big": "&#8369;219M", "href": "work-maya.html", "cls": "tall", "icon": ("loop", "#1fbf5f", "#fff"),
+    {"name": "Maya Business", "kind": "In-house &middot; 2024 to 2025", "big": "&#8369;219M", "href": "work-maya.html", "cls": "tall", "icon": ("mono", "M", "#1fbf5f", "#fff"),
      "txt": "About $3.9M in sales value recovered after I traced a failure to a supplier and led the switch. Three more results inside, with the journey and the SQL.",
      "vis": ("img", "creative/c02.webp", "Maya Business rewards campaign", ["Day 0 &middot; Push", "Day 3 &middot; SMS", "Day 7 &middot; Email", "Converts"])},
-    {"name": "33 Bondi", "kind": "Agency &middot; 2025 to 2026", "big": "&minus;48%", "href": "work-33-bondi.html", "cls": "", "icon": ("target", "#ff7a00", "#fff"),
+    {"name": "33 Bondi", "kind": "Agency &middot; 2025 to 2026", "big": "&minus;48%", "href": "work-33-bondi.html", "cls": "", "icon": ("mono", "33", "#ff7a00", "#fff"),
      "txt": "Cost per lead for furniture brand Obodo, on the same budget. Three Australian clients inside.",
      "vis": ("bars", [("Cost per lead, Obodo", "$436", "$227", 100, 52)])},
-    {"name": "Wise", "kind": "Self-initiated teardown", "big": "7M", "href": "teardown-wise.html", "cls": "fill", "icon": ("search", "#0449ff", "#fff"),
+    {"name": "Wise", "kind": "Self-initiated teardown", "big": "7M", "href": "teardown-wise.html", "cls": "fill", "icon": ("logo", "wise", "#9fe870", "#163300"),
      "txt": "of Wise&rsquo;s 19M active customers were sending for the first time. What I would test.",
      "vis": ("meter", 37, "7M first-time senders", "19M active")},
-    {"name": "Figma", "kind": "Self-initiated teardown", "big": "15,218", "href": "teardown-figma.html", "cls": "wide", "icon": ("search", "#8a56ff", "#fff"),
+    {"name": "Figma", "kind": "Self-initiated teardown", "big": "15,218", "href": "teardown-figma.html", "cls": "wide", "icon": ("logo", "figma", "#8a56ff", "#fff"),
      "txt": "of Figma&rsquo;s 690,000 paid customers are big enough for a sales call. The rest need a journey, and here are three in priority order.",
      "vis": ("meter", 2.2, "15,218 sales-ready", "690,000 paid customers")},
 ]

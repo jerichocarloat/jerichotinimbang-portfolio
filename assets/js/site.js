@@ -61,12 +61,17 @@
             b.dy = hy + h.height * hyp / 100 - (rc.top + scrollY + rc.height / 2);
             b.r = r; b.s = 1; b.o = null;
           }
+          for (const b of blocks) b.t = parseFloat(b.el.dataset.tilt || '0');
+          {
+          }
         },
         dirty() { this.p = -1; },
         frame(y) {
           const p = clamp(y / this.E); if (p === this.p) return; this.p = p; const q = 1 - p;
           for (const b of blocks) {
-            b.el.style.transform = q < .0005 ? '' : `translate3d(${(b.dx * q).toFixed(1)}px,${(b.dy * q).toFixed(1)}px,0) rotate(${(b.r * q).toFixed(2)}deg) scale(${(1 + (b.s - 1) * q).toFixed(3)})`;
+            const rest = q < .0005;
+            if (rest !== b.rest) { b.rest = rest; b.el.classList.toggle('rest', rest); }
+            b.el.style.transform = rest ? '' : `translate3d(${(b.dx * q).toFixed(1)}px,${(b.dy * q).toFixed(1)}px,0) rotate(${(b.t + (b.r - b.t) * q).toFixed(2)}deg) scale(${(1 + (b.s - 1) * q).toFixed(3)})`;
             if (b.o != null) b.el.style.opacity = (b.o + (1 - b.o) * p).toFixed(3);
           }
         },

@@ -51,30 +51,63 @@ MARKS = {
 }
 
 
-# Original glyph set: two-tone solid shapes on a 24 px grid, shown on coloured rounded tiles.
-GLYPHS = {
-    "brand": '<circle cx="9" cy="9.5" r="6"/><rect x="11.5" y="11.5" width="9" height="9" rx="2.5" opacity=".55"/>',
-    "build": '<path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V8H3z"/><path opacity=".55" d="M3 9.5h18v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>',
-    "grow": '<rect x="3.5" y="13" width="4.5" height="7.5" rx="1.5" opacity=".5"/><rect x="9.75" y="8.5" width="4.5" height="12" rx="1.5" opacity=".75"/><rect x="16" y="3.5" width="4.5" height="17" rx="1.5"/>',
-    "lens": '<circle cx="12" cy="12" r="9" opacity=".5"/><circle cx="12" cy="12" r="4.5"/>',
-    "data": '<ellipse cx="12" cy="6.5" rx="8" ry="3.5"/><path opacity=".7" d="M4 10c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v3.5c0 1.9-3.6 3.5-8 3.5s-8-1.600-8-3.500z"/><path opacity=".45" d="M4 15.5c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5V18c0 1.900-3.600 3.500-8 3.500S4 19.900 4 18z"/>',
-    "loop": '<path d="M12 3a9 9 0 0 1 9 9h-3.5A5.5 5.5 0 0 0 12 6.5z"/><path opacity=".55" d="M12 21a9 9 0 0 1-9-9h3.5a5.5 5.5 0 0 0 5.5 5.5z"/><circle cx="12" cy="12" r="2.500"/>',
-    "target": '<circle cx="12" cy="12" r="9" opacity=".35"/><circle cx="12" cy="12" r="5.5" opacity=".6"/><circle cx="12" cy="12" r="2.2"/>',
-    "compass": '<circle cx="12" cy="12" r="9" opacity=".4"/><path d="M16.5 7.5l-2.7 6.3-6.3 2.7 2.7-6.3z"/>',
-    "pin": '<path opacity=".55" d="M12 21.5s7-6 7-11.5a7 7 0 1 0-14 0c0 5.5 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="3"/>',
-    "cap": '<path d="M2 9.5l10-5 10 5-10 5z"/><path opacity=".55" d="M6 13v4c2 2 10 2 12 0v-4l-6 3z"/>',
-    "globe": '<circle cx="12" cy="12" r="9" opacity=".45"/><path d="M12 3c2.7 2.7 4 5.7 4 9s-1.3 6.3-4 9c-2.700-2.700-4-5.700-4-9s1.300-6.300 4-9z"/>',
-    "spark": '<path d="M12 2.5l2.3 7.2 7.2 2.300-7.200 2.300-2.300 7.200-2.300-7.200L2.500 12l7.200-2.300z"/>',
-    "search": '<circle cx="10.5" cy="10.5" r="6.5" opacity=".5"/><circle cx="10.5" cy="10.5" r="3"/><path d="M15 16.400l1.400-1.400 4.600 4.600-1.400 1.400z"/>',
+# Tool and company logos, monochrome shapes from the Simple Icons set (CC0). Trademarks belong to their owners.
+LOGOS = {
+    "wise": {
+        "title": "Wise",
+        "hex": "9FE870",
+        "path": "M6.488 7.469 0 15.05h11.585l1.301-3.576H7.922l3.033-3.507.01-.092L8.993 4.48h8.873l-6.878 18.925h4.706L24 .595H2.543l3.945 6.874Z"
+    },
+    "figma": {
+        "title": "Figma",
+        "hex": "F24E1E",
+        "path": "M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"
+    },
+    "framer": {
+        "title": "Framer",
+        "hex": "0055FF",
+        "path": "M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"
+    },
+    "googleads": {
+        "title": "Google Ads",
+        "hex": "4285F4",
+        "path": "M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z"
+    },
+    "meta": {
+        "title": "Meta",
+        "hex": "0467DF",
+        "path": "M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"
+    },
+    "tiktok": {
+        "title": "TikTok",
+        "hex": "000000",
+        "path": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+    },
+    "databricks": {
+        "title": "Databricks",
+        "hex": "FF3621",
+        "path": "M.95 14.184L12 20.403l9.919-5.55v2.21L12 22.662l-10.484-5.96-.565.308v.77L12 24l11.05-6.218v-4.317l-.515-.309L12 19.118l-9.867-5.653v-2.21L12 16.805l11.05-6.218V6.32l-.515-.308L12 11.974 2.647 6.681 12 1.388l7.76 4.368.668-.411v-.566L12 0 .95 6.27v.72L12 13.207l9.919-5.55v2.26L12 15.52 1.516 9.56l-.565.308Z"
+    },
+    "ga": {
+        "title": "Google Analytics",
+        "hex": "E37400",
+        "path": "M22.84 2.9982v17.9987c.0086 1.6473-1.3197 2.9897-2.967 2.9984a2.9808 2.9808 0 01-.3677-.0208c-1.528-.226-2.6477-1.5558-2.6105-3.1V3.1204c-.0369-1.5458 1.0856-2.8762 2.6157-3.1 1.6361-.1915 3.1178.9796 3.3093 2.6158.014.1201.0208.241.0202.3619zM4.1326 18.0548c-1.6417 0-2.9726 1.331-2.9726 2.9726C1.16 22.6691 2.4909 24 4.1326 24s2.9726-1.3309 2.9726-2.9726-1.331-2.9726-2.9726-2.9726zm7.8728-9.0098c-.0171 0-.0342 0-.0513.0003-1.6495.0904-2.9293 1.474-2.891 3.1256v7.9846c0 2.167.9535 3.4825 2.3505 3.763 1.6118.3266 3.1832-.7152 3.5098-2.327.04-.1974.06-.3983.0593-.5998v-8.9585c.003-1.6474-1.33-2.9852-2.9773-2.9882z"
+    },
+    "wordpress": {
+        "title": "WordPress",
+        "hex": "21759B",
+        "path": "M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"
+    },
+    "wix": {
+        "title": "Wix",
+        "hex": "0C6EFC",
+        "path": "m0 7.354 2.113 9.292h.801a1.54 1.54 0 0 0 1.506-1.218l1.351-6.34a.171.171 0 0 1 .167-.137c.08 0 .15.058.167.137l1.352 6.34a1.54 1.54 0 0 0 1.506 1.218h.805l2.113-9.292h-.565c-.62 0-1.159.43-1.296 1.035l-1.26 5.545-1.106-5.176a1.76 1.76 0 0 0-2.19-1.324c-.639.176-1.113.716-1.251 1.365l-1.094 5.127-1.26-5.537A1.33 1.33 0 0 0 .563 7.354H0zm13.992 0a.951.951 0 0 0-.951.95v8.342h.635a.952.952 0 0 0 .951-.95V7.353h-.635zm1.778 0 3.158 4.66-3.14 4.632h1.325c.368 0 .712-.181.918-.486l1.756-2.59a.12.12 0 0 1 .197 0l1.754 2.59c.206.305.55.486.918.486h1.326l-3.14-4.632L24 7.354h-1.326c-.368 0-.712.181-.918.486l-1.772 2.617a.12.12 0 0 1-.197 0L18.014 7.84a1.108 1.108 0 0 0-.918-.486H15.77z"
+    }
 }
 
 
-def glyph(name: str) -> str:
-    return f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{GLYPHS[name]}</svg>'
-
-
-def ict(name: str, colour: str, fg: str = "#fff", size: str = "") -> str:
-    return f'<span class="ict {size}" style="--c:{colour};--f:{fg}">{glyph(name)}</span>'
+def logo(name: str) -> str:
+    return f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{LOGOS[name]["path"]}"/></svg>'
 
 
 def phone_frame(img: str, alt: str, bar: str = "#fff", eager: bool = False) -> str:
@@ -314,10 +347,10 @@ def home() -> str:
     def fly(spec: str, small: str = "") -> str:
         return f' data-fly="{spec}"' + (f' data-fly-s="{small}"' if small else "")
 
-    def pill(cls: str, icon: str, label: str, action: str, href: str, spec: str = "", btn: str = "blue", small: str = "") -> str:
+    def pill(cls: str, icon: str, label: str, action: str, href: str, spec: str = "", btn: str = "blue", small: str = "", area: str = "", tilt: float = 0) -> str:
         attr = fly(spec, small) if spec else ' data-rel="0,200,0,1"'
         return (
-            f'<a class="blk c2 r1 blk-pill" href="{href}"{ext}{attr}>'
+            f'<a class="blk {area} blk-pill" style="--tilt:{tilt}deg" data-tilt="{tilt}" href="{href}"{ext}{attr}>'
             f'<span class="ico {cls}">{I[icon]}</span><span class="grow">{label}</span><span class="btn sm {btn}">{action}</span></a>'
         )
 
@@ -325,27 +358,33 @@ def home() -> str:
         f'<span class="deck-card" style="--k:{k}" data-k="{k}" data-cap="{e(cap)}">{im(f"work/{name}.webp", cap, 800, 800, eager=k == 0)}</span>'
         for k, (name, cap) in enumerate(C.DECK)
     )
-    minis = "".join(f'<span class="ict" style="--c:{c};--f:{f}">{glyph(g)}</span>' for g, c, f in C.MINI_ICONS)
+    tools = "".join(f'<span class="ict" style="--c:{c};--f:{f}" title="{e(LOGOS[n]["title"])}">{logo(n)}</span>' for n, c, f in C.TOOLS)
+    sticker = (
+        '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="st-c" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>'
+        '<circle cx="60" cy="60" r="60" fill="var(--invert)"/><text fill="var(--invert-ink)" font-size="11.5" font-weight="600" letter-spacing="2.2"><textPath href="#st-c">'
+        f'{C.STICKER}</textPath></text><path fill="#ff0033" d="M60 42l4.200 13.800L78 60l-13.800 4.200L60 78l-4.200-13.800L42 60l13.800-4.200z"/></svg>'
+    )
 
     grid = "".join([
-        f'<div class="blk c4 r1 blk-head" data-rel="0,-90,0,1.2,0">{C.GRID_HEAD}</div>',
-        f'<a class="blk blk-tile" href="work-mcmurry-hughes.html" aria-label="McMurry &amp; Hughes case study"{fly("16,24,-24", "10,84,-24")}>{MARKS["mh"]}<span class="tag">McMurry &amp; Hughes</span></a>',
-        f'<a class="blk blk-tile navy" href="work-cerca-talent.html" aria-label="Cerca Talent case study"{fly("64,9,8", "92,82,8")}><img src="assets/img/work/cerca-icon.svg" alt="" width="100" height="100"><span class="tag">Cerca Talent</span></a>',
-        f'<a class="blk blk-tile light" href="work-amber-studios.html" aria-label="Amber Studios case study"{fly("4,90,19", "-8,108,19")}>{MARKS["amber"]}<span class="tag">Amber Studios</span></a>',
-        f'<a class="blk blk-tile" href="work-windward.html" aria-label="Windward Recruiting case study"{fly("85,48,38", "52,96,38")}>{MARKS["windward"]}<span class="tag">Windward</span></a>',
-        pill("in", "in", "Jericho Tinimbang", "Connect", C.LINKEDIN, "82,20,24", small="122,10,24"),
-        pill("ig", "ig", "@jerichocarlo.at", "Follow", C.INSTAGRAM, "15,61,-22", small="-22,68,-22"),
-        f'<button type="button" class="blk c2 r4 deck" aria-label="Brand work. Click to see the next piece."{fly("86,90,8", "100,122,8")}>{deck}<span class="deck-cap"></span></button>',
-        f'<button type="button" class="blk r4 blk-tall" data-lb="assets/img/work/mh-site-ph.webp" data-cap="McMurry &amp; Hughes on a phone"{fly("34,5,-6", "8,-2,-6")}>{phone_frame("mh-site-ph.webp", "McMurry & Hughes site on a phone", "#fcfcfa", eager=True)}</button>',
-        f'<a class="blk blk-img" href="{C.INSTAGRAM}"{ext} aria-label="Photography on Instagram"{fly("31,93,-8", "28,112,-8")}>{im("ig/ig-02.webp", "The Hungarian Parliament at golden hour", 720, 540)}<span class="tag"><span class="ico ig">{I["ig"]}</span>Photo</span></a>',
-        f'<a class="blk blk-icons" href="#stack" aria-label="What I do"{fly("57,97,10", "70,114,10")}>{minis}</a>',
-        pill("gh", "gh", "github.com/jerichocarloat", "View", C.GITHUB, btn="dark"),
-        f'<a class="blk c2 r1 blk-pill" href="{C.RESUME}" data-rel="0,200,0,1"><span class="ico ml">{I["down"]}</span><span class="grow">R&eacute;sum&eacute;, one page</span><span class="btn sm dark">PDF</span></a>',
+        f'<div class="blk g-head blk-head" data-rel="0,-90,0,1.2,0">{C.GRID_HEAD}</div>',
+        f'<button type="button" class="blk g-deck deck" style="--tilt:-1.5deg" data-tilt="-1.5" aria-label="Brand work. Click to see the next piece."{fly("86,90,8", "100,122,8")}>{deck}<span class="deck-cap"></span></button>',
+        f'<span class="blk g-sticker" aria-hidden="true"{fly("60,74,24", "84,60,24")}>{sticker}</span>',
+        f'<a class="blk g-cerca blk-tile navy" style="--tilt:5deg" data-tilt="5" href="work-cerca-talent.html" aria-label="Cerca Talent case study"{fly("64,9,8", "92,82,8")}><img src="assets/img/work/cerca-icon.svg" alt="" width="100" height="100"><span class="tag">Cerca Talent</span></a>',
+        f'<button type="button" class="blk g-phone blk-tall" style="--tilt:2deg" data-tilt="2" data-lb="assets/img/work/mh-site-ph.webp" data-cap="McMurry &amp; Hughes on a phone"{fly("34,5,-6", "8,-2,-6")}>{phone_frame("mh-site-ph.webp", "McMurry & Hughes site on a phone", "#fcfcfa", eager=True)}</button>',
+        f'<a class="blk g-ww blk-tile round" style="--tilt:-7deg" data-tilt="-7" href="work-windward.html" aria-label="Windward Recruiting case study"{fly("88,47,38", "52,96,38")}>{MARKS["windward"]}</a>',
+        pill("in", "in", "Jericho Tinimbang", "Connect", C.LINKEDIN, "82,20,24", small="122,10,24", area="g-li", tilt=-1.5),
+        pill("ig", "ig", "@jerichocarlo.at", "Follow", C.INSTAGRAM, "15,61,-22", small="-22,68,-22", area="g-ig", tilt=1.5),
+        f'<a class="blk g-tools blk-tools" style="--tilt:2deg" data-tilt="2" href="#stack" aria-label="Tools I use"{fly("30,93,-8", "28,112,-8")}><span class="tools-lab">Tools I work in</span><span class="tools-grid">{tools}</span></a>',
+        f'<a class="blk g-site blk-site" style="--tilt:-1deg" data-tilt="-1" href="work-amber-studios.html" data-rel="0,200,0,1" aria-label="Amber Studios case study"><span class="site-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="site-url">amber studios</span><span class="chip blue">Pitch concept</span></span><span class="site-shot">{im("work/amber-site-d0.webp", "Amber Studios home page concept", 1600, 1000)}</span></a>',
+        f'<a class="blk g-mh blk-tile sharp" style="--tilt:6deg" data-tilt="6" href="work-mcmurry-hughes.html" aria-label="McMurry &amp; Hughes case study"{fly("16,24,-24", "10,84,-24")}>{MARKS["mh"]}<span class="tag">McMurry &amp; Hughes</span></a>',
+        f'<a class="blk g-amber blk-tile light soft" style="--tilt:-5deg" data-tilt="-5" href="work-amber-studios.html" aria-label="Amber Studios case study"{fly("4,90,19", "-8,108,19")}>{MARKS["amber"]}<span class="tag">Amber Studios</span></a>',
+        pill("gh", "gh", "github.com/jerichocarloat", "View", C.GITHUB, btn="dark", area="g-gh", tilt=1),
+        f'<a class="blk g-cv blk-pill" style="--tilt:-1deg" data-tilt="-1" href="{C.RESUME}" data-rel="0,200,0,1"><span class="ico ml">{I["down"]}</span><span class="grow">R&eacute;sum&eacute;, one page</span><span class="btn sm dark">PDF</span></a>',
     ])
     notes = "".join([
         f'<div class="blk blk-note text w2" data-rel="0,200,0,1"><p class="eyebrow" style="font-size:12px">Who I am</p>{"".join(f"<p>{p}</p>" for p in C.ABOUT)}</div>',
     ] + [
-        f'<div class="blk blk-note" data-rel="0,200,0,1">{ict(g, c, f)}<div class="stack" style="--s:6px"><h3>{t}</h3><p>{d}</p></div></div>' for g, c, f, t, d in C.NOTES
+        f'<div class="blk blk-note" data-rel="0,200,0,1"><span class="ict mono" style="--c:{c};--f:{f}">{m}</span><div class="stack" style="--s:6px"><h3>{t}</h3><p>{d}</p></div></div>' for m, c, f, t, d in C.NOTES
     ])
 
     previews = []
@@ -373,7 +412,7 @@ def home() -> str:
             top = f'<div class="pcard-img chart" role="img" aria-label="{e(vis[2])}"><span class="chart-tag">Same budget, before and after</span>{bars_}</div>'
         pcards.append(
             f'<article class="pcard" data-rise="{200 - i * 40}" data-spring>{top}'
-            f'<div class="pcard-body"><div class="row" style="--s:12px">{ict(g, c, f)}<h3 class="pcard-name">{name}</h3></div>{body}</div></article>'
+            f'<div class="pcard-body"><div class="row" style="--s:12px"><span class="swatch" style="--c:{c}"></span><h3 class="pcard-name">{name}</h3></div>{body}</div></article>'
         )
 
     dcards = "".join(
@@ -384,8 +423,8 @@ def home() -> str:
     rows = []
     for i, row in enumerate(C.ROWS):
         tiles = "".join(
-            f'<button type="button" class="tile" style="aspect-ratio:{w}/{h}" data-lb="assets/img/{full}" data-cap="{e(cap)}"><img src="assets/img/{src}" alt="{e(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async"></button>'
-            for src, full, cap, w, h in row
+            f'<button type="button" class="tile" style="aspect-ratio:{ar}" data-lb="assets/img/{full}" data-cap="{e(cap)}"><img src="assets/img/{src}" alt="{e(cap)}" width="{w}" height="{h}" loading="lazy" decoding="async"></button>'
+            for src, full, cap, w, h, ar in row
         )
         rows.append(f'<div class="srow {"r" if i % 2 else "l"}">{tiles}</div>')
 
@@ -393,6 +432,11 @@ def home() -> str:
         f'<a class="igt{" tall" if tall else ""}" href="{C.INSTAGRAM}"{ext}>{im(f"ig/{name}.webp", cap, w, h)}<span class="igt-cap">{cap}</span></a>'
         for name, cap, w, h, tall in C.IG
     )
+
+    def badge(ic: tuple) -> str:
+        kind, val, c, fg = ic
+        inner = logo(val) if kind == "logo" else val
+        return f'<span class="ict sm{" mono" if kind == "mono" else ""}" style="--c:{c};--f:{fg}">{inner}</span>'
 
     def feat(f: dict) -> str:
         v = f["vis"]
@@ -406,7 +450,7 @@ def home() -> str:
         else:
             vis = f'<span class="feat-vis"><span class="meter" style="--w:{v[1]}%"><i></i></span><span class="meter-lab"><span>{v[2]}</span><span>{v[3]}</span></span></span>'
         return (
-            f'<a class="feat {f["cls"]} rv" href="{f["href"]}"><span class="kind"><span class="row" style="--s:10px">{ict(f["icon"][0], f["icon"][1], f["icon"][2], "sm")}<span>{f["kind"]}</span></span><span class="go">{I["ne"]}</span></span>'
+            f'<a class="feat {f["cls"]} rv" href="{f["href"]}"><span class="kind"><span class="row" style="--s:10px">{badge(f["icon"])}<span>{f["kind"]}</span></span><span class="go">{I["ne"]}</span></span>'
             f'{vis}<span class="feat-main"><b class="num">{f["big"]}</b><span><h3>{f["name"]}</h3><p>{f["txt"]}</p></span></span></a>'
         )
 
@@ -470,8 +514,7 @@ def home() -> str:
 <section id="craft">
   <div class="wrap"><div class="panel pad-l center">
     <h2 class="h3">Made by hand</h2>
-    <p class="lead">Brand systems, campaign design and photography. I make the creative myself, and that eye is a big part of why the marketing works.</p>
-    <a class="link" href="{C.INSTAGRAM}"{ext}>See more on Instagram</a>
+    <p class="lead">{C.MADE}</p>
   </div></div>
   <div class="wrap"><div class="rows">{''.join(rows)}</div></div>
   <div class="wrap"><div class="panel pad-l center" data-rise="200" id="film">
