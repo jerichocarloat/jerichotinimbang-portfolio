@@ -1,0 +1,232 @@
+/* Jericho Tinimbang — portfolio interactions. No dependencies.
+   Motion model: nothing plays on load. Transforms are a linear function of scroll position,
+   so the page is always in a correct state wherever you land on it. */
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  /* ---------- theme toggle (OS or viewer sets the default; a choice is remembered) ---------- */
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  $$('.theme').forEach(b => b.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next; store.set('jt-theme', next);
+  }));
+
+  /* ---------- scroll engine ---------- */
+  const fx = [];
+  let vh = innerHeight, vw = root.clientWidth, ticking = false, last = performance.now();
+  const loop = now => {
+    ticking = false;
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const y = scrollY; let more = false;
+    for (const f of fx) if (f.frame(y, dt)) more = true;
+    if (more) request();
+  };
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(loop); } };
+  const measure = () => {
+    vh = innerHeight; vw = root.clientWidth;
+    root.classList.add('measuring');
+    for (const f of fx) f.measure && f.measure();
+    root.classList.remove('measuring');
+    for (const f of fx) f.dirty && f.dirty();
+    last = performance.now(); request();
+  };
+  const top = el => el.getBoundingClientRect().top + scrollY;
+
+  if (!reduce) {
+    /* hero → grid: the cards floating around the headline are the grid's own blocks.
+       They travel linearly from a tilted hero position to their place in the grid. */
+    const hero = $('.hero'), grid = $('.pgrid');
+    if (hero && grid) {
+      const blocks = $$('.blk[data-fly], .blk[data-rel]', grid.parentElement).map(el => ({ el }));
+      const small = matchMedia('(max-width: 560px)');
+      const fly = {
+        p: -1, E: 1,
+        measure() {
+          const h = hero.getBoundingClientRect(), hy = h.top + scrollY;
+          const bw = Math.min(h.width, 1440), bx = h.left + (h.width - bw) / 2;
+          this.E = Math.max(240, top(grid) - vh * .1);
+          for (const b of blocks) {
+            const d = b.el.dataset;
+            if (d.rel) { const [dx, dy, r = 0, s = 1, o] = d.rel.split(',').map(Number); Object.assign(b, { dx, dy, r, s, o: Number.isFinite(o) ? o : null }); continue; }
+            let [hx, hyp, r = 0] = ((small.matches && d.flyS) || d.fly).split(',').map(Number);
+            /* between phone and desktop the cards are large relative to the hero, so push them outwards */
+            if (!small.matches && bw < 1100) { const k = 1 + (1100 - bw) / 760; hx = 50 + (hx - 50) * k; hyp = 50 + (hyp - 50) * (1 + (k - 1) * .6); }
+            const rc = b.el.getBoundingClientRect();
+            b.dx = bx + bw * hx / 100 - (rc.left + rc.width / 2);
+            b.dy = hy + h.height * hyp / 100 - (rc.top + scrollY + rc.height / 2);
+            b.r = r; b.s = 1; b.o = null;
+          }
+        },
+        dirty() { this.p = -1; },
+        frame(y) {
+          const p = clamp(y / this.E); if (p === this.p) return; this.p = p; const q = 1 - p;
+          for (const b of blocks) {
+            b.el.style.transform = q < .0005 ? '' : `translate3d(${(b.dx * q).toFixed(1)}px,${(b.dy * q).toFixed(1)}px,0) rotate(${(b.r * q).toFixed(2)}deg) scale(${(1 + (b.s - 1) * q).toFixed(3)})`;
+            if (b.o != null) b.el.style.opacity = (b.o + (1 - b.o) * p).toFixed(3);
+          }
+        },
+      };
+      fx.push(fly);
+    }
+
+    /* rise: an element travels up by N px while it scrolls into view (optionally spring-smoothed) */
+    const rises = $$('[data-rise]').map(el => ({ el, amt: +el.dataset.rise, spring: el.hasAttribute('data-spring'), cur: null }));
+    if (rises.length) fx.push({
+      measure() { for (const r of rises) { const b = r.el.getBoundingClientRect(); r.top = b.top + scrollY; r.h = Math.max(1, b.height); r.a = Math.min(r.amt, vh * .45); } },
+      dirty() { for (const r of rises) r.cur = null; },
+      frame(y, dt) {
+        let more = false;
+        for (const r of rises) {
+          const target = (1 - clamp((y + vh - r.top) / r.h)) * r.a;
+          if (r.cur == null || !r.spring) r.cur = target;
+          else { r.cur += (target - r.cur) * (1 - Math.exp(-dt * 16)); if (Math.abs(target - r.cur) > .3) more = true; else r.cur = target; }
+          r.el.style.transform = r.cur < .05 ? '' : `translate3d(0,${r.cur.toFixed(1)}px,0)`;
+        }
+        return more;
+      },
+    });
+
+    /* previews: each card shrinks to 88% while it scrolls in, pins, and is covered by the next */
+    const pvs = $$('.pv').map(el => ({ el, mark: el.previousElementSibling }));
+    if (pvs.length > 1) fx.push({
+      measure() { for (const p of pvs) { p.top = top(p.mark && p.mark.classList.contains('pv-mark') ? p.mark : p.el); p.h = Math.max(1, p.el.offsetHeight); } this.on = vw > 760; },
+      frame(y) {
+        pvs.forEach((p, i) => {
+          if (!this.on || i === pvs.length - 1) { p.el.style.transform = ''; return; }
+          const s = 1 - .12 * clamp((y + vh - p.top) / p.h);
+          p.el.style.transform = `scale(${s.toFixed(4)})`;
+        });
+      },
+    });
+
+    /* rows: odd rows slide left, even rows slide right, across the time the block is in view */
+    $$('.rows').forEach(box => {
+      const rows = $$('.srow', box);
+      fx.push({
+        measure() { const b = box.getBoundingClientRect(); this.top = b.top + scrollY; this.h = Math.max(1, b.height); this.k = clamp(vw / 1440, .6, 1.4); },
+        frame(y) {
+          const p = clamp((y + vh - this.top) / this.h);
+          rows.forEach(r => { const x = r.classList.contains('r') ? 660 * p * this.k : -490 * p * this.k; r.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; });
+        },
+      });
+    });
+
+    addEventListener('scroll', request, { passive: true });
+    let rw; addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(measure, 150); });
+    addEventListener('load', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
+  }
+
+  /* ---------- nav: stays out of the way over the home hero ---------- */
+  const nav = $('.nav'), heroEl = $('.hero');
+  if (nav && heroEl) {
+    const upd = () => nav.classList.toggle('is-off', scrollY < heroEl.offsetHeight * .6);
+    upd(); addEventListener('scroll', upd, { passive: true });
+  }
+
+  /* ---------- appear on scroll (0.6s, 24px, staggered 0.1s) and page-load mount ---------- */
+  $$('[data-stagger]').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--i', i % 4)));
+  const io = 'IntersectionObserver' in window && !reduce
+    ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0 })
+    : null;
+  $$('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('.mount').forEach(el => el.classList.add('in'))));
+
+  /* ---------- image deck: click sends the top card to the back ---------- */
+  $$('.deck').forEach(deck => {
+    const order = $$('.deck-card', deck), cap = $('.deck-cap', deck);
+    const apply = () => { order.forEach((c, i) => { c.style.setProperty('--k', i); c.dataset.k = i; }); if (cap) cap.textContent = order[0].dataset.cap || ''; };
+    apply();
+    let busy = false;
+    const next = () => {
+      if (busy) return; busy = true;
+      const t = order[0]; t.classList.add('out');
+      setTimeout(() => { order.push(order.shift()); apply(); t.classList.remove('out'); busy = false; }, reduce ? 0 : 260);
+    };
+    deck.addEventListener('click', next);
+  });
+
+  /* ---------- draggable number cards (desktop pointers only) ---------- */
+  const fine = matchMedia('(min-width: 901px) and (pointer: fine)');
+  $$('.drag-area').forEach(area => {
+    $$('.dcard-in', area).forEach(el => {
+      let ox = 0, oy = 0, sx = 0, sy = 0, on = false, b = null;
+      const bounds = () => {
+        const a = area.getBoundingClientRect(), r = el.getBoundingClientRect(), m = 10;
+        return { minX: a.left + m - (r.left - ox), maxX: a.right - m - (r.right - ox), minY: a.top + m - (r.top - oy), maxY: a.bottom - m - (r.bottom - oy) };
+      };
+      const soft = (v, lo, hi) => v < lo ? lo + (v - lo) * .35 : v > hi ? hi + (v - hi) * .35 : v;
+      el.addEventListener('pointerdown', e => {
+        if (!fine.matches) return;
+        on = true; b = bounds(); sx = e.clientX - ox; sy = e.clientY - oy;
+        el.classList.remove('settle'); el.setPointerCapture(e.pointerId); el.style.zIndex = 5;
+      });
+      el.addEventListener('pointermove', e => {
+        if (!on) return;
+        ox = soft(e.clientX - sx, b.minX, b.maxX); oy = soft(e.clientY - sy, b.minY, b.maxY);
+        el.style.translate = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+      });
+      const end = () => {
+        if (!on) return; on = false;
+        ox = clamp(ox, b.minX, b.maxX); oy = clamp(oy, b.minY, b.maxY);
+        el.classList.add('settle'); el.style.translate = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`; el.style.zIndex = '';
+      };
+      el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    });
+  });
+
+  /* ---------- résumé: bring the card behind to the front ---------- */
+  $$('.cards2').forEach(box => {
+    const btn = $('[data-swap]', box.parentElement);
+    const set = v => { box.classList.toggle('swap', v); if (btn) { btn.textContent = v ? btn.dataset.b : btn.dataset.a; btn.setAttribute('aria-pressed', String(v)); } };
+    box.addEventListener('click', e => {
+      if (matchMedia('(max-width: 900px)').matches || e.target.closest('a')) return;
+      const card = e.target.closest('.rcard'); if (!card) return;
+      const swapped = box.classList.contains('swap');
+      if (card.classList.contains('is-back') && !swapped) set(true);
+      else if (card.classList.contains('is-front') && swapped) set(false);
+    });
+    if (btn) btn.addEventListener('click', () => set(!box.classList.contains('swap')));
+  });
+
+  /* ---------- copy buttons ---------- */
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const label = b.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+    catch { const t = $(b.dataset.target || 'x-none'); if (t) { const r = document.createRange(); r.selectNodeContents(t); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } b.textContent = 'Selected, now copy'; }
+    setTimeout(() => (b.textContent = label), 1800);
+  }));
+
+  /* ---------- lightbox for images and video ---------- */
+  const items = $$('[data-lb]');
+  if (items.length) {
+    let idx = 0, box = null, lastFocus = null;
+    const icon = d => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    const show = i => {
+      idx = (i + items.length) % items.length;
+      const el = items[idx], src = el.dataset.lb, stage = $('.lb-stage', box), cap = el.dataset.cap || ($('img', el) || {}).alt || '';
+      stage.innerHTML = '';
+      if (/\.(mp4|webm|mov)$/i.test(src)) { const v = document.createElement('video'); v.src = src; v.controls = true; v.autoplay = true; v.playsInline = true; stage.append(v); }
+      else { const im = new Image(); im.src = src; im.alt = cap; stage.append(im); }
+      $('.lb-cap', box).textContent = cap;
+      $('.lb-count', box).textContent = `${idx + 1} / ${items.length}`;
+    };
+    const close = () => { if (!box) return; box.classList.remove('on'); const b = box; box = null; setTimeout(() => b.remove(), 300); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
+    const open = i => {
+      lastFocus = document.activeElement;
+      box = document.createElement('div'); box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Viewer');
+      box.innerHTML = `<div class="lb-top"><span class="lb-cap"></span><span class="row" style="--s:10px"><span class="lb-count num"></span><button class="lb-btn" data-x aria-label="Close">${icon('M3 3l10 10M13 3L3 13')}</button></span></div><div class="lb-stage"></div><div class="lb-nav"><button class="lb-btn" data-p aria-label="Previous">${icon('M10 3L5 8l5 5')}</button><button class="lb-btn" data-n aria-label="Next">${icon('M6 3l5 5-5 5')}</button></div>`;
+      document.body.append(box); document.body.style.overflow = 'hidden';
+      box.addEventListener('click', e => { if (e.target.closest('[data-x]') || e.target === box || e.target.classList.contains('lb-stage')) close(); else if (e.target.closest('[data-p]')) show(idx - 1); else if (e.target.closest('[data-n]')) show(idx + 1); });
+      show(i); requestAnimationFrame(() => box && box.classList.add('on')); $('[data-x]', box).focus();
+    };
+    items.forEach((el, i) => el.addEventListener('click', e => { e.preventDefault(); open(i); }));
+    addEventListener('keydown', e => { if (!box) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+  }
+})();
