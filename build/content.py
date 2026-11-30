@@ -585,3 +585,14 @@ CASES = [
         ],
     },
 ]
+
+
+# ---------- self-initiated teardowns. The article text is in build/teardowns/<slug>.html and .json ----------
+TEARDOWNS = [
+    {"name": "Wise", "slug": "wise", "file": "teardown-wise.html", "sector": "Fintech", "og": "og-teardown-wise.png",
+     "meter": (37, "7M first-time senders, 37% of all active customers", "19M active customers"),
+     "cap": "All figures from Wise plc FY2026 published results. The blue segment is the share of active customers who completed their first cross-border transfer during the year."},
+    {"name": "Figma", "slug": "figma", "file": "teardown-figma.html", "sector": "B2B SaaS", "og": "og-teardown-figma.png",
+     "meter": (2.2, "15,218 paying more than $10K a year, 2.2% of paid customers", "690,000 paid customers"),
+     "cap": "All figures from Figma Inc Q1 FY2026 published results, as of 31 March 2026. The blue segment is drawn to scale, which is the point: it is almost invisible against the base."},
+]

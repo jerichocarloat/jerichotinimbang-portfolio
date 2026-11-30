@@ -1,0 +1,33 @@
+{
+  "eyebrow": "Lifecycle case study · No 1",
+  "h1": "Wise moved $243 billion last year. Seven million of those customers had never sent money with them before.",
+  "lead": "That single number is the most interesting line in their annual results, and it points at a retention problem worth more than any acquisition campaign. This is an outside-in case study: what their published figures imply about the lifecycle, where I think the revenue leaks, and the three journeys I would build first.",
+  "read": "12 minute read",
+  "disclaimer": "Outside-in analysis. I do not work at Wise and have no access to their data.",
+  "stats": [
+    [
+      "19M",
+      "active customers, up 21% year on year"
+    ],
+    [
+      "7M",
+      "of them sent money with Wise for the first time"
+    ],
+    [
+      "$243.5B",
+      "moved across borders, up 31%"
+    ],
+    [
+      "~50%",
+      "of net revenue now comes from balances and card, not the transfer"
+    ]
+  ],
+  "cap": "All figures from Wise plc FY2026 published results. The green segment is the share of active customers who completed their first cross-border transfer during the year.",
+  "desc": "An outside-in lifecycle case study of Wise. 7 of their 19 million active customers were first-time senders. Here is where the revenue leaks, three journeys I would test, and how I would measure the lift.",
+  "title": "Lifecycle case study: Wise | Jericho Tinimbang",
+  "ending": {
+    "title": "Replace the case study with your actual problem",
+    "text": "Most CRM/Growth interviews end with a hypothetical case study or take-home assignment. I'd rather start with your real retention or monetization challenge, the one keeping your CAC-to-LTV ratio from expanding. Share it, and I'll come back with how I'd approach the first 90 days: diagnostic framework, tactical roadmap, and measurement design."
+  },
+  "sources": "<strong>Sources.</strong> All Wise figures are from the company’s FY2026 published results and contemporaneous reporting of them. Nothing here uses non-public information, and I have no relationship with Wise."
+}

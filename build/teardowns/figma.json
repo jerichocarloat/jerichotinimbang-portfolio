@@ -1,0 +1,33 @@
+{
+  "eyebrow": "Lifecycle case study · No 2",
+  "h1": "Figma has 690,000 paying customers. Only 15,218 of them are worth a sales call.",
+  "lead": "Their net dollar retention is 139%, the best in over two years. That number is real, and it is also blended: it is carried by enterprises adding seats. Underneath it sit roughly 675,000 small paying teams that no account executive can afford to phone. That gap is not a sales problem. It is the single largest lifecycle marketing opportunity in the company.",
+  "read": "11 minute read",
+  "disclaimer": "Outside-in analysis. I do not work at Figma and have no access to their data.",
+  "stats": [
+    [
+      "690,000",
+      "paying customers, up 54% year on year"
+    ],
+    [
+      "15,218",
+      "of them pay more than $10,000 a year"
+    ],
+    [
+      "1,525",
+      "pay more than $100,000 a year"
+    ],
+    [
+      "139%",
+      "net dollar retention, blended across every tier"
+    ]
+  ],
+  "cap": "All figures from Figma Inc Q1 FY2026 published results, as of 31 March 2026. The green and dark segments are drawn to scale, which is the point: they are almost invisible against the base.",
+  "desc": "Figma has 690,000 paid customers and only 15,218 above 10,000 dollars a year. An outside-in lifecycle case study of the long tail nobody in sales can afford to call.",
+  "title": "Lifecycle case study: Figma | Jericho Tinimbang",
+  "ending": {
+    "title": "Replace the case study with your actual problem",
+    "text": "Most CRM/Growth interviews end with a hypothetical exercise you write on a weekend. I’d rather start with your real expansion or retention challenge, the one keeping your net dollar retention from climbing. Share it, and I’ll come back with the segment I’d pull, the journey I’d build, and how I’d measure the lift."
+  },
+  "sources": "<strong>Sources.</strong> All Figma figures are from the company’s Q1 FY2026 published results as of 31 March 2026. Percentages of the paid base are my own arithmetic on those published figures. Nothing here uses non-public information, and I have no relationship with Figma."
+}

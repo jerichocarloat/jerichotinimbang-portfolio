@@ -336,14 +336,61 @@ def case_page(c: dict, nxt: dict, prev: dict) -> str:
   {''.join(chapters)}
   <section class="sec">
     <div class="next" data-stagger>
-      <a class="rv" href="work-{prev['slug']}.html"><span class="eyebrow">Previous</span><span class="h3">{prev['name']}</span></a>
-      <a class="go rv" href="work-{nxt['slug']}.html"><span class="eyebrow">Next case study</span><span class="h3">{nxt['name']}</span></a>
+      <a class="rv" href="{prev['file']}"><span class="eyebrow">Previous</span><span class="h3">{prev['name']}</span></a>
+      <a class="go rv" href="{nxt['file']}"><span class="eyebrow">Next case study</span><span class="h3">{nxt['name']}</span></a>
     </div>
   </section>
 </div>
 </main>
 """
     return head(f"{c['name']} case study | Jericho Tinimbang", c["desc"], f"work-{c['slug']}.html") + nav(False) + body + footer()
+
+
+
+# ---------- teardown pages (Wise, Figma): article text lives in build/teardowns/ ----------
+def teardown_page(t: dict, nxt: dict, prev: dict) -> str:
+    import json
+
+    src = ROOT / "build" / "teardowns"
+    m = json.loads((src / f"{t['slug']}.json").read_text(encoding="utf-8"))
+    article = (src / f"{t['slug']}.html").read_text(encoding="utf-8").replace("{{info}}", I["info"])
+    facts = "".join(f'<div class="fact rv"><b class="num">{e(n)}</b><span>{e(label)}</span></div>' for n, label in m["stats"])
+    pct, left, right = t["meter"]
+    body = f"""<main id="main">
+<div class="wrap">
+  <header class="case-hero">
+    <a class="back" href="index.html#cases">{I['left']} All work</a>
+    {chips([("blue", "Self-initiated teardown"), t["sector"], e(m["read"])])}
+    <h1 class="h1 long mount">{e(m['h1'])}</h1>
+    <p class="lead mount" style="--i:1">{m['lead']}</p>
+    <p class="byline mount" style="--i:1"><img src="assets/img/avatar.webp" alt="" width="56" height="56">By Jericho Tinimbang &#183; Full-stack Marketer</p>
+    {note(e(m['disclaimer']))}
+  </header>
+  <div class="facts" data-stagger>{facts}</div>
+  <div class="tcard rv" style="margin-top:var(--gap)">
+    <span class="meter big" style="--w:{pct}%"><i></i></span>
+    <span class="meter-lab"><span>{left}</span><span>{right}</span></span>
+    <p class="tiny muted">{e(t['cap'])}</p>
+  </div>
+  {article}
+  <section class="sec">
+    <div class="panel pad-l center">
+      <h2 class="h3">{e(m['ending']['title'])}</h2>
+      <p class="lead" style="max-width:60ch">{m['ending']['text']}</p>
+      <div class="row" style="justify-content:center"><a class="btn lg dark" href="{C.LINKEDIN}" target="_blank" rel="noopener">Message me on LinkedIn {I['ne']}</a><a class="btn lg ghost" href="index.html#contact" style="background:var(--card)">Get in touch</a></div>
+    </div>
+  </section>
+  {note(m['sources'])}
+  <section class="sec">
+    <div class="next" data-stagger>
+      <a class="rv" href="{prev['file']}"><span class="eyebrow">Previous</span><span class="h3">{prev['name']}</span></a>
+      <a class="go rv" href="{nxt['file']}"><span class="eyebrow">Next case study</span><span class="h3">{nxt['name']}</span></a>
+    </div>
+  </section>
+</div>
+</main>
+"""
+    return head(f"{t['name']} lifecycle teardown | Jericho Tinimbang", m["desc"], t["file"], t["og"]) + nav(False) + body + footer()
 
 
 # ---------- home ----------
@@ -360,7 +407,7 @@ def home() -> str:
     def pill(cls: str, icon: str, label: str, action: str, href: str, spec: str = "", btn: str = "blue", small: str = "", area: str = "", tilt: float = 0) -> str:
         attr = fly(spec, small) if spec else ' data-rel="0,200,0,1"'
         return (
-            f'<a class="blk {area} blk-pill" style="--tilt:{tilt}deg" data-tilt="{tilt}" href="{href}"{ext}{attr}>'
+            f'<a class="blk {area} blk-pill" href="{href}"{ext}{attr}>'
             f'<span class="ico {cls}">{I[icon]}</span><span class="grow">{label}</span><span class="btn sm {btn}">{action}</span></a>'
         )
 
@@ -377,19 +424,19 @@ def home() -> str:
 
     grid = "".join([
         f'<div class="blk g-head blk-head" data-rel="0,-90,0,1.2,0">{C.GRID_HEAD}</div>',
-        f'<button type="button" class="blk g-deck deck" style="--tilt:-1.5deg" data-tilt="-1.5" aria-label="Brand work. Click to see the next piece."{fly("86,90,8", "100,122,8")}>{deck}<span class="deck-cap"></span></button>',
+        f'<button type="button" class="blk g-deck deck" aria-label="Brand work. Click to see the next piece."{fly("86,90,8", "100,122,8")}>{deck}<span class="deck-cap"></span></button>',
         f'<span class="blk g-sticker" aria-hidden="true"{fly("60,74,24", "84,60,24")}>{sticker}</span>',
-        f'<a class="blk g-cerca blk-tile navy" style="--tilt:5deg" data-tilt="5" href="work-cerca-talent.html" aria-label="Cerca Talent case study"{fly("64,9,8", "92,82,8")}><img src="assets/img/work/cerca-icon.svg" alt="" width="100" height="100"></a>',
-        f'<button type="button" class="blk g-phone blk-tall" style="--tilt:2deg" data-tilt="2" data-lb="assets/img/work/mh-site-ph.webp" data-cap="McMurry &amp; Hughes on a phone"{fly("34,5,-6", "8,-2,-6")}>{phone_frame("mh-site-ph.webp", "McMurry & Hughes site on a phone", "#fcfcfa", eager=True)}</button>',
-        f'<a class="blk g-ww blk-tile round" style="--tilt:-7deg" data-tilt="-7" href="work-windward.html" aria-label="Windward Recruiting case study"{fly("88,47,38", "52,96,38")}>{MARKS["windward"]}</a>',
+        f'<a class="blk g-cerca blk-tile navy" href="work-cerca-talent.html" aria-label="Cerca Talent case study"{fly("64,9,8", "92,82,8")}><img src="assets/img/work/cerca-icon.svg" alt="" width="100" height="100"></a>',
+        f'<button type="button" class="blk g-phone blk-tall" data-lb="assets/img/work/mh-site-ph.webp" data-cap="McMurry &amp; Hughes on a phone"{fly("34,5,-6", "8,-2,-6")}>{phone_frame("mh-site-ph.webp", "McMurry & Hughes site on a phone", "#fcfcfa", eager=True)}</button>',
+        f'<a class="blk g-ww blk-tile round" href="work-windward.html" aria-label="Windward Recruiting case study"{fly("88,47,38", "52,96,38")}>{MARKS["windward"]}</a>',
         pill("in", "in", "Jericho Tinimbang", "Connect", C.LINKEDIN, "82,20,24", small="122,10,24", area="g-li", tilt=-1.5),
         pill("ig", "ig", "@jerichocarlo.at", "Follow", C.INSTAGRAM, "15,61,-22", small="-22,68,-22", area="g-ig", tilt=1.5),
-        f'<a class="blk g-tools blk-tools" style="--tilt:2deg" data-tilt="2" href="#stack" aria-label="Tools I use"{fly("30,93,-8", "28,112,-8")}><span class="tools-lab">Tools I work in</span><span class="tools-grid">{tools}</span></a>',
-        f'<a class="blk g-site blk-site" style="--tilt:-1deg" data-tilt="-1" href="work-amber-studios.html" data-rel="0,200,0,1" aria-label="Amber Studios case study"><span class="site-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="site-url">amber studios</span><span class="chip blue">Pitch concept</span></span><span class="site-shot">{im("work/amber-site-d0.webp", "Amber Studios home page concept", 1600, 1000)}</span></a>',
-        f'<a class="blk g-mh blk-tile sharp" style="--tilt:6deg" data-tilt="6" href="work-mcmurry-hughes.html" aria-label="McMurry &amp; Hughes case study"{fly("16,24,-24", "10,84,-24")}>{MARKS["mh"]}</a>',
-        f'<a class="blk g-amber blk-tile light soft" style="--tilt:-5deg" data-tilt="-5" href="work-amber-studios.html" aria-label="Amber Studios case study"{fly("4,90,19", "-8,108,19")}>{MARKS["amber"]}</a>',
+        f'<a class="blk g-tools blk-tools" href="#stack" aria-label="Tools I use"{fly("30,93,-8", "28,112,-8")}><span class="tools-lab">Tools I work in</span><span class="tools-grid">{tools}</span></a>',
+        f'<a class="blk g-site blk-site" href="work-amber-studios.html" data-rel="0,200,0,1" aria-label="Amber Studios case study"><span class="site-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="site-url">amber studios</span><span class="chip blue">Pitch concept</span></span><span class="site-shot">{im("work/amber-site-d0.webp", "Amber Studios home page concept", 1600, 1000)}</span></a>',
+        f'<a class="blk g-mh blk-tile sharp" href="work-mcmurry-hughes.html" aria-label="McMurry &amp; Hughes case study"{fly("16,24,-24", "10,84,-24")}>{MARKS["mh"]}</a>',
+        f'<a class="blk g-amber blk-tile light soft" href="work-amber-studios.html" aria-label="Amber Studios case study"{fly("4,90,19", "-8,108,19")}>{MARKS["amber"]}</a>',
         pill("gh", "gh", "github.com/jerichocarloat", "View", C.GITHUB, btn="dark", area="g-gh", tilt=1),
-        f'<a class="blk g-cv blk-pill" style="--tilt:-1deg" data-tilt="-1" href="{C.RESUME}" data-rel="0,200,0,1"><span class="ico ml">{I["down"]}</span><span class="grow">R&eacute;sum&eacute;, one page</span><span class="btn sm dark">PDF</span></a>',
+        f'<a class="blk g-cv blk-pill" href="{C.RESUME}" data-rel="0,200,0,1"><span class="ico ml">{I["down"]}</span><span class="grow">R&eacute;sum&eacute;, one page</span><span class="btn sm dark">PDF</span></a>',
     ])
     notes = "".join([
         f'<div class="blk blk-note text w2" data-rel="0,200,0,1"><p class="eyebrow" style="font-size:12px">Who I am</p>{"".join(f"<p>{p}</p>" for p in C.ABOUT)}</div>',
@@ -404,7 +451,7 @@ def home() -> str:
         wd, ht = dims(w["img"])
         previews.append(
             f'<span class="pv-mark"></span><article class="pv{" is-dark" if w.get("dark") else ""}" style="--z:{n + 1}">'
-            f'<header class="pv-bar"><h3 class="pv-title">{w["name"]} {chips(w["chips"])}</h3><a class="btn sm outline" href="{href}">Case study</a></header>'
+            f'<header class="pv-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><h3 class="pv-title">{w["name"]} {chips(w["chips"])}</h3><a class="btn sm outline" href="{href}">Case study</a></header>'
             f'<a class="pv-shot" href="{href}" aria-label="{e(w["alt"])}, open the case study"><img src="assets/img/work/{w["img"]}" alt="{e(w["alt"])}" width="{wd}" height="{ht}" loading="lazy" decoding="async"></a>'
             f'<footer class="pv-foot"><p>{w["blurb"]}</p><div class="facts-inline">{facts}</div></footer></article>'
         )
@@ -585,9 +632,10 @@ def fragment(page: str) -> str:
 
 def main() -> None:
     out = {"index.html": home()}
-    cases = C.CASES
-    for i, c in enumerate(cases):
-        out[f"work-{c['slug']}.html"] = case_page(c, cases[(i + 1) % len(cases)], cases[i - 1])
+    pages = [dict(c, file=f"work-{c['slug']}.html", kind="case") for c in C.CASES] + [dict(t, kind="teardown") for t in C.TEARDOWNS]
+    for i, pg in enumerate(pages):
+        nxt, prev = pages[(i + 1) % len(pages)], pages[i - 1]
+        out[pg["file"]] = case_page(pg, nxt, prev) if pg["kind"] == "case" else teardown_page(pg, nxt, prev)
     for name, text in out.items():
         (ROOT / name).write_text(text, encoding="utf-8")
         print(f"wrote {name} ({len(text) // 1024} KB)")

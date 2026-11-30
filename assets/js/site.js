@@ -112,8 +112,8 @@
       measure() { for (const p of pvs) { p.top = top(p.mark && p.mark.classList.contains('pv-mark') ? p.mark : p.el); p.h = Math.max(1, p.el.offsetHeight); } this.on = vw > 760; },
       frame(y) {
         pvs.forEach((p, i) => {
-          if (!this.on || i === pvs.length - 1) { p.el.style.transform = ''; return; }
-          const s = 1 - .12 * clamp((y + vh - p.top) / p.h);
+          if (!this.on) { p.el.style.transform = ''; return; }
+          const s = 1 - .05 * clamp((y + vh - p.top) / p.h);
           p.el.style.transform = `scale(${s.toFixed(4)})`;
         });
       },
