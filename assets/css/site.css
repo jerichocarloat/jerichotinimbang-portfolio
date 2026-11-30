@@ -720,3 +720,12 @@ a.blk.rest:hover, button.blk.rest:hover { --tilt: 0deg !important; }
 }
 
 @media (max-width: 560px) { .pv-bar .lights { display: none; } }
+
+/* capability cards: the chart is sized by its content, and at desktop width the three top areas share one row height */
+.pcard { min-width: 0; }
+.pcard-img.chart { aspect-ratio: auto; overflow: visible; gap: 14px; padding: 22px 24px; }
+@media (min-width: 901px) {
+  .stairs { grid-template-rows: auto 1fr; }
+  .pcard { grid-row: span 2; grid-template-rows: subgrid; }
+  .pcard-img { height: 100%; }
+}
