@@ -649,7 +649,7 @@ def home() -> str:
 <section class="hero" id="top">
   <div class="hero-text">
     <p class="wordmark">{SIG}<span class="wordmark-t">Jericho Tinimbang</span></p>
-    <h1 class="h1"><span class="g lit"><span style="--c:#ff0033;--n:0">Brand,</span> <span style="--c:#0449ff;--n:1">web,</span> <span style="--c:#1fbf5f;--n:2">ads</span> &amp; <span style="--c:#8a56ff;--n:3">data.</span></span><br>One marketer.</h1>
+    <h1 class="h1"><span class="g lit"><span style="--c:#ff0033;--n:0" data-t="Brand,">Brand,</span> <span style="--c:#0449ff;--n:1" data-t="web,">web,</span> <span style="--c:#1fbf5f;--n:2" data-t="ads">ads</span> &amp; <span style="--c:#8a56ff;--n:3" data-t="data.">data.</span></span><br>One marketer.</h1>
   </div>
   <div class="hero-cta">
     <a class="btn lg" href="#work">See the work</a>

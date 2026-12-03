@@ -7,6 +7,10 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  /* scroll-driven CSS animations run off the main thread, in step with the scroll itself. Phones use them where they exist;
+     script that follows the scroll runs a frame behind a finger, and at half the refresh rate on 120 Hz screens. */
+  const sda = !reduce && !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') && CSS.supports('animation-range: entry 0% exit 100%'));
+  if (sda) root.classList.add('sda');
 
   /* ---------- theme toggle (OS or viewer sets the default; a choice is remembered) ---------- */
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -50,22 +54,55 @@
       const src = $('.pgrid ' + sel); if (!src) return null;
       const el = src.cloneNode(true);
       for (const a of ['data-fly', 'data-fly-s', 'data-lb', 'data-cap', 'data-rel', 'href', 'aria-label', 'style']) el.removeAttribute(a);
-      el.tabIndex = -1; el.classList.remove('rest');
+      el.tabIndex = -1; el.classList.remove('rest', 'tip', 'in');
       $$('img', el).forEach(im => { im.loading = 'eager'; im.removeAttribute('fetchpriority'); im.alt = ''; });
-      const w = document.createElement('span'); w.className = 'hf hf-' + kind; w.style.cssText = `--x:${x}%;--y:${y}%;--r:${r}deg;--bi:${i}`;
+      const low = y > 50, sp = .32 + (i * 7 % 5) * .15, side = x < 50 ? -1 : 1, spin = (i % 2 ? 1 : -1) * (12 + i * 3);
+      const w = document.createElement('span'); w.className = 'hf hf-' + kind + (low ? ' hf-low' : '');
+      w.style.cssText = `--x:${x}%;--y:${y}%;--r:${r}deg;--bi:${i};--side:${side};--sp:${sp.toFixed(2)};--spin:${(spin * (low ? 1.6 : 1)).toFixed(1)}deg`;
       w.append(el); layer.append(w);
-      return { el: w, low: y > 50, sp: .32 + (i * 7 % 5) * .15, side: x < 50 ? -1 : 1, spin: (i % 2 ? 1 : -1) * (12 + i * 3) };
+      return { el: w, low, sp, side, spin };
     }).filter(Boolean);
     heroBox.prepend(layer);
     requestAnimationFrame(() => requestAnimationFrame(() => floats.forEach(f => f.el.classList.add('in'))));
   };
   buildFloats();
   if (narrow.addEventListener) narrow.addEventListener('change', buildFloats);
+  /* the hero's endless animations (headline colours, drifting cards) stop while it is off screen */
+  if (heroBox && 'IntersectionObserver' in window) new IntersectionObserver(es => root.classList.toggle('hero-out', !es[es.length - 1].isIntersecting)).observe(heroBox);
+
+  if (sda && 'IntersectionObserver' in window) {
+    const near = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { rootMargin: '30% 0px 30% 0px' });
+    $$('.rows, .bels').forEach(el => near.observe(el));
+  }
+
+  /* phones and tablets: things arrive once, on a timed transition, instead of following the scroll */
+  const once = (els, cls) => {
+    if (reduce || !els.length || !narrow.matches || !('IntersectionObserver' in window)) return;
+    const ob = new IntersectionObserver(es => {
+      let n = 0;
+      for (const e of es) {
+        if (!e.isIntersecting && e.boundingClientRect.top >= 0) continue;
+        const el = e.target; ob.unobserve(el);
+        el.style.transitionDelay = Math.min(n++, 4) * 70 + 'ms'; el.classList.add('in');
+        setTimeout(() => { el.classList.remove(cls); el.style.transitionDelay = ''; }, 1500);
+      }
+    }, { rootMargin: '0px 0px -7% 0px' });
+    els.forEach(el => { el.classList.add(cls); ob.observe(el); });
+  };
+  {
+    const cells = $$('.pgrid .blk, .pnotes .blk'), w = root.clientWidth;
+    cells.forEach((el, i) => {
+      const b = el.getBoundingClientRect();
+      el.style.setProperty('--tsx', b.width > w * .7 ? 0 : (b.left + b.width / 2 < w / 2 ? -1 : 1));
+      el.style.setProperty('--trot', (((i * 37) % 9 - 4) * 1.3).toFixed(1) + 'deg');
+    });
+    once(cells, 'tip'); once($$('[data-rise]'), 'up1'); once($$('.pv'), 'grow1');
+  }
 
   if (!reduce) {
     if (heroBox) fx.push({
       p: -1,
-      measure() { this.on = narrow.matches && !!floats; this.h = heroBox.offsetHeight; if (!this.on && floats) for (const f of floats) { f.el.style.transform = ''; f.el.style.opacity = ''; } },
+      measure() { this.on = narrow.matches && !!floats && !sda; this.h = heroBox.offsetHeight; if (!this.on && floats) for (const f of floats) { f.el.style.transform = ''; f.el.style.opacity = ''; } },
       dirty() { this.p = -1; },
       frame(y) {
         if (!this.on) return false;
@@ -76,32 +113,6 @@
           f.el.style.transform = p < .001 ? '' : `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(${(p * f.spin * (f.low ? 1.6 : 1)).toFixed(2)}deg) scale(${(1 - p * .14).toFixed(3)})`;
           const a = f.low ? .12 : .45;
           f.el.style.opacity = p < a ? '' : (1 - clamp((p - a) / .5)).toFixed(3);
-        }
-        return false;
-      },
-    });
-
-    /* phones and tablets: each card of the grid tips into its place as it scrolls into view */
-    const cells = $$('.pgrid .blk, .pnotes .blk').map((el, i) => ({ el, i, p: -1 }));
-    if (cells.length) fx.push({
-      measure() {
-        this.on = narrow.matches;
-        for (const c of cells) {
-          const b = c.el.getBoundingClientRect(); c.top = b.top + scrollY; c.p = -1;
-          c.rot = ((c.i * 37) % 9 - 4) * 1.3; c.sx = b.width > vw * .7 ? 0 : (b.left + b.width / 2 < vw / 2 ? -1 : 1);
-          if (!this.on) c.el.style.opacity = '';
-        }
-      },
-      dirty() { for (const c of cells) c.p = -1; },
-      frame(y) {
-        if (!this.on) return false;
-        for (const c of cells) {
-          const p = clamp((y + vh - c.top - 8) / (vh * .3)); if (p === c.p) continue; c.p = p;
-          c.el.classList.toggle('rest', p >= 1);
-          if (p >= 1) { c.el.style.transform = ''; c.el.style.opacity = ''; continue; }
-          const q = (1 - p) ** 3;
-          c.el.style.transform = `translate3d(${(c.sx * q * 26).toFixed(1)}px,${(q * 64).toFixed(1)}px,0) rotate(${(q * c.rot).toFixed(2)}deg) scale(${(1 - q * .12).toFixed(3)})`;
-          c.el.style.opacity = clamp(p * 2.4).toFixed(3);
         }
         return false;
       },
@@ -167,7 +178,7 @@
     /* rise: an element travels up by N px while it scrolls into view (optionally spring-smoothed) */
     const rises = $$('[data-rise]').map(el => ({ el, amt: +el.dataset.rise, spring: el.hasAttribute('data-spring'), cur: null }));
     if (rises.length) fx.push({
-      measure() { this.on = true; const small = vw <= 900; for (const r of rises) { const b = r.el.getBoundingClientRect(); r.top = b.top + scrollY; r.h = Math.max(1, b.height); r.a = small ? Math.min(r.amt * .3, 56) : Math.min(r.amt, vh * .45); } },
+      measure() { this.on = vw > 900; for (const r of rises) { const b = r.el.getBoundingClientRect(); r.top = b.top + scrollY; r.h = Math.max(1, b.height); r.a = Math.min(r.amt, vh * .45); if (!this.on) r.el.style.transform = ''; } },
       dirty() { for (const r of rises) r.cur = null; },
       frame(y, dt) {
         if (!this.on) return false;
@@ -185,10 +196,10 @@
     /* previews: each card shrinks to 88% while it scrolls in, pins, and is covered by the next */
     const pvs = $$('.pv').map(el => ({ el, mark: el.previousElementSibling }));
     if (pvs.length > 1) fx.push({
-      measure() { for (const p of pvs) { p.top = top(p.mark && p.mark.classList.contains('pv-mark') ? p.mark : p.el); p.h = Math.max(1, p.el.offsetHeight); } this.on = vw > 760; },
+      measure() { for (const p of pvs) { p.top = top(p.mark && p.mark.classList.contains('pv-mark') ? p.mark : p.el); p.h = Math.max(1, p.el.offsetHeight); } this.on = vw > 760; if (!this.on) for (const p of pvs) p.el.style.transform = ''; },
       frame(y) {
+        if (!this.on) return false;
         pvs.forEach((p, i) => {
-          if (!this.on) { const k = clamp((y + vh - p.top) / (vh * .5)), q = (1 - k) ** 2; p.el.style.transform = q < .001 ? '' : `translate3d(0,${(q * 36).toFixed(1)}px,0) scale(${(1 - q * .08).toFixed(4)})`; return; }
           const s = 1 - .05 * clamp((y + vh - p.top) / p.h);
           p.el.style.transform = `scale(${s.toFixed(4)})`;
         });
@@ -199,8 +210,9 @@
     $$('.rows').forEach(box => {
       const rows = $$('.srow', box);
       fx.push({
-        measure() { const b = box.getBoundingClientRect(); this.top = b.top + scrollY; this.h = Math.max(1, b.height); this.k = clamp(vw / 1440, .6, 1.4); },
+        measure() { const b = box.getBoundingClientRect(); this.top = b.top + scrollY; this.h = Math.max(1, b.height); this.k = clamp(vw / 1440, .6, 1.4); this.on = !(sda && narrow.matches); if (!this.on) rows.forEach(r => { r.style.transform = ''; }); },
         frame(y) {
+          if (!this.on) return false;
           const p = clamp((y + vh - this.top) / (this.h + vh));
           rows.forEach(r => { const x = r.classList.contains('r') ? 900 * p * this.k : -700 * p * this.k; r.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`; });
         },
@@ -212,12 +224,14 @@
     const drifts = $$('.bel').map((el, i) => ({ el, k: +el.dataset.drift || .2, spin: +el.dataset.spin || 0, r: +el.dataset.r || 0, side: i % 2 ? 1 : -1 }));
     if (drifts.length) {
       const phone = matchMedia('(max-width: 760px)');
+      for (const d of drifts) { d.el.style.setProperty('--side', d.side); d.el.style.setProperty('--k', d.k); d.el.style.setProperty('--spin', d.spin + 'deg'); }
       fx.push({
         measure() {
-          this.small = phone.matches; this.amp = clamp(vw / 1200, .6, 1) * 420;
-          for (const d of drifts) { d.el.style.translate = ''; const b = d.el.getBoundingClientRect(); d.c = b.top + scrollY + b.height / 2; d.on = b.width > 0; d.flow = d.el.parentElement.classList.contains('flow'); }
+          this.small = phone.matches; this.amp = clamp(vw / 1200, .6, 1) * 420; this.css = sda && this.small;
+          for (const d of drifts) { d.el.style.translate = ''; if (this.css) d.el.style.rotate = ''; const b = d.el.getBoundingClientRect(); d.c = b.top + scrollY + b.height / 2; d.on = b.width > 0; d.flow = d.el.parentElement.classList.contains('flow'); }
         },
         frame(y) {
+          if (this.css) return false;
           for (const d of drifts) {
             if (!d.on) continue;
             const t = (y + vh / 2 - d.c) / vh;
@@ -245,8 +259,10 @@
   /* ---------- nav: stays out of the way over the home hero ---------- */
   const nav = $('.nav'), heroEl = $('.hero');
   if (nav && heroEl) {
-    const upd = () => nav.classList.toggle('is-off', scrollY < heroEl.offsetHeight * .6);
+    let edge = heroEl.offsetHeight * .6, off = null;
+    const upd = () => { const v = scrollY < edge; if (v !== off) nav.classList.toggle('is-off', off = v); };
     upd(); addEventListener('scroll', upd, { passive: true });
+    addEventListener('resize', () => { edge = heroEl.offsetHeight * .6; upd(); });
   }
 
   /* ---------- appear on scroll (0.6s, 24px, staggered 0.1s) and page-load mount ---------- */

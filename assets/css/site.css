@@ -301,7 +301,7 @@ h1, h2, h3, h4 { font-weight: 400; text-wrap: balance; }
 /* results: a panel of draggable number cards beside a headline panel */
 .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .duo > .panel { min-height: clamp(380px, 38vw, 459px); }
-.drag-area { overflow: hidden; touch-action: pan-y; }
+.drag-area { overflow: hidden; overflow: clip; touch-action: pan-y; }
 .dcard { position: absolute; left: var(--x); top: var(--y); will-change: transform; }
 .dcard-in { display: block; width: clamp(150px, 15vw, 196px); padding: 14px 16px 16px; border-radius: 16px; background: var(--card); box-shadow: var(--sh-pop), inset 0 0 0 1px var(--line-soft); cursor: grab; rotate: var(--rot, 0deg); user-select: none; -webkit-user-select: none; touch-action: none; }
 .dcard-in:active { cursor: grabbing; }
@@ -598,8 +598,10 @@ a.blk.rest:hover, button.blk.rest:hover { --tilt: 0deg !important; }
 
 /* ---------- round four ---------- */
 /* hero: one word of the headline takes its colour at a time */
-.lit span { animation: lit 3.2s linear infinite; animation-delay: calc(var(--n) * .8s - 3.2s); }
-@keyframes lit { 0%, 20% { color: var(--c); } 30%, 100% { color: var(--muted); } }
+/* the colour is a copy of the word laid over it and faded in and out: fading costs no repaint, changing a text colour repaints every frame */
+.lit span { position: relative; display: inline-block; }
+.lit span::after { content: attr(data-t); content: attr(data-t) / ""; position: absolute; inset: 0; white-space: nowrap; color: var(--c); opacity: 0; animation: lit 3.2s linear infinite; animation-delay: calc(var(--n) * .8s - 3.2s); }
+@keyframes lit { 0%, 20% { opacity: 1; } 30%, 100% { opacity: 0; } }
 /* cards drift gently while they are away from their place in the grid */
 .fly-on .blk[data-fly]:not(.rest) { animation: drift var(--dur, 5s) ease-in-out infinite alternate; }
 .blk[data-fly]:nth-child(3n) { --dur: 6.2s; animation-delay: -2s; }
@@ -638,7 +640,8 @@ a.blk.rest:hover, button.blk.rest:hover { --tilt: 0deg !important; }
 
 
 @media (prefers-reduced-motion: reduce) {
-  .lit span { animation: none; color: var(--c); }
+  .lit span { color: var(--c); }
+  .lit span::after { animation: none; }
   .fly-on .blk[data-fly]:not(.rest) { animation: none; }
 }
 
@@ -698,7 +701,8 @@ a.blk.rest:hover, button.blk.rest:hover { --tilt: 0deg !important; }
   .hf-l { --w: clamp(224px, 64vw, 290px); --h: 50px; }
   .hf > .blk-pill { gap: 9px; padding: 0 10px 0 12px; font-size: 13px; }
   .hf-w { --w: clamp(164px, 44vw, 240px); --h: calc(var(--w) * .62); }
-  .hf > .blk { display: grid; width: 100%; height: 100%; margin: 0; transform: none; animation: drift var(--dur, 5s) ease-in-out infinite alternate; animation-delay: calc(var(--bi) * -.9s); }
+  .hf > .blk { display: grid; width: 100%; height: 100%; margin: 0; transform: none; animation: drift-t var(--dur, 5s) ease-in-out infinite alternate; animation-delay: calc(var(--bi) * -.9s); }
+  @keyframes drift-t { from { transform: translate3d(0, -7px, 0); } to { transform: translate3d(0, 7px, 0); } }
   .hf > .blk-pill { display: flex; } .hf > .blk-tall { display: block; }
   .hf:nth-child(3n) > .blk { --dur: 6.2s; } .hf:nth-child(3n + 1) > .blk { --dur: 4.6s; }
   .hf .blk-tools .ict { aspect-ratio: auto; height: 100%; min-height: 0; }
@@ -710,6 +714,56 @@ a.blk.rest:hover, button.blk.rest:hover { --tilt: 0deg !important; }
   .panel.pad-l { padding: clamp(32px, 9vw, 72px) clamp(16px, 5vw, 40px); }
 }
 @media (min-width: 901px) { .hero-float { display: none; } }
+
+/* ---------- phones and tablets: smooth scrolling ----------
+   Nothing here is recalculated by script while a finger is moving. Things either arrive once on a timed transition,
+   or follow the scroll through CSS scroll-driven animations, which the browser runs in step with the scroll itself. */
+@media (max-width: 900px) {
+  /* no permanent layers: a full-width panel kept on its own layer costs tens of megabytes at phone pixel density */
+  .blk, .panel, .pcard, .pv, .dcard, .foot-pill, .srow { will-change: auto; }
+  /* arrive once */
+  .js .blk.tip:not(.in), .js .up1:not(.in) { opacity: 0; }
+  .js .blk.tip:not(.in) { transform: translate3d(calc(var(--tsx, 0) * 26px), 56px, 0) rotate(var(--trot, 0deg)) scale(.88); }
+  .js .blk.tip.in { transition: opacity .5s var(--ease), transform .9s var(--spring), scale .25s var(--spring); }
+  .js .up1:not(.in) { transform: translate3d(0, 40px, 0); }
+  .js .up1.in { transition: opacity .6s var(--ease-out), transform .8s var(--ease-out); }
+  /* follow the scroll, off the main thread */
+  .sda .hf { will-change: auto; animation: hf-up linear both; animation-timeline: scroll(root block); animation-range: 0px calc(clamp(560px, 92svh, 880px) * .92); }
+  .sda .hf.hf-low { animation-name: hf-side; }
+  /* only while their section is near the screen: an animation that is always attached keeps its layer for the whole page */
+  .sda .rows { view-timeline: --rows block; }
+  .sda .rows.live .srow { animation: srow-l linear both; animation-timeline: --rows; animation-range: entry 0% exit 100%; }
+  .sda .rows.live .srow.r { animation-name: srow-r; }
+}
+@media (max-width: 760px) {
+  .js .pv.grow1:not(.in) { transform: translate3d(0, 36px, 0) scale(.93); }
+  .js .pv.grow1.in { transition: transform .8s var(--ease-out); }
+  .sda .bel { will-change: auto; }
+  .sda .bels.live .bel { animation: bel-go linear both; animation-timeline: view(block); animation-range: cover 0% cover 100%; }
+}
+/* cards above the headline fly up and out; cards below it slide off to the sides, so none of them crosses the text */
+@keyframes hf-up {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+  45% { opacity: 1; }
+  95% { opacity: 0; }
+  100% { transform: translate3d(calc(var(--side) * 64px * (1 + var(--sp))), calc(clamp(560px, 92svh, 880px) * var(--sp) * -1), 0) rotate(var(--spin)) scale(.86); opacity: 0; }
+}
+@keyframes hf-side {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+  12% { opacity: 1; }
+  62% { opacity: 0; }
+  100% { transform: translate3d(calc(var(--side) * 100vw * (.5 + var(--sp) * .5)), 24px, 0) rotate(var(--spin)) scale(.86); opacity: 0; }
+}
+@keyframes srow-l { to { transform: translate3d(-420px, 0, 0); } }
+@keyframes srow-r { to { transform: translate3d(540px, 0, 0); } }
+@keyframes bel-go {
+  0% { translate: calc(var(--side) * (26px + var(--k) * 80px) * -.5) 6px; rotate: calc(var(--r, 0deg) - var(--spin) * .5); }
+  50% { translate: 0 0; rotate: var(--r, 0deg); }
+  100% { translate: calc(var(--side) * (26px + var(--k) * 80px) * .5) calc((30px + var(--k) * 90px) * -.5); rotate: calc(var(--r, 0deg) + var(--spin) * .5); }
+}
+.hero-out .lit span::after { animation: none; }
+/* once the hero has left the screen its floating cards are dropped altogether, layers included */
+.hero-out .hero-float { display: none; }
 /* narrow phones: the first line of the headline stays on one line, which keeps the name clear of the cards above it */
 @media (max-width: 389px) { .hero .h1 { font-size: 10vw; } .hf-l { --h: 46px; } .hf > .blk-pill { font-size: 12px; gap: 7px; padding: 0 8px 0 10px; } .hf > .blk-pill .btn { padding-inline: 10px; font-size: 12px; } .hf > .blk-pill .ico { width: 24px; height: 24px; border-radius: 7px; } }
 @media (max-width: 340px) { .hf > .blk-pill { font-size: 11px; } }
