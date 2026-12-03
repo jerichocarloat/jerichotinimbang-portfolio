@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Email signature | Jericho Tinimbang</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+:root { color-scheme: light; }
+body { margin: 0; background: #fff; color: #1a1a1a; font: 16px/1.45 "Instrument Sans", Arial, Helvetica, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
+h1 { font-size: 34px; line-height: 1.12; letter-spacing: -.04em; font-weight: 400; margin: 0 0 8px; } h1 span { color: #808080; }
+p { margin: 0; color: #4d4d4d; }
+.card { background: #f5f5f5; border-radius: 24px; padding: 20px; margin: 28px 0 16px; }
+.sig { background: #fff; border-radius: 16px; padding: 24px; overflow-x: auto; }
+button { margin-top: 16px; height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: #0075de; color: #fff; font: 500 15px/1 inherit; font-family: inherit; cursor: pointer; }
+button:hover { background: #0062ba; } button:focus-visible { outline: 2px solid #0075de; outline-offset: 2px; }
+#done { margin-left: 12px; font-size: 14px; color: #1a1a1a; }
+ol { margin: 20px 0 0; padding-left: 22px; color: #4d4d4d; } li { margin: 8px 0; } b { color: #1a1a1a; font-weight: 600; }
+</style></head><body><main>
+<h1><span>Email signature.</span><br>Copy it, paste it into Gmail.</h1>
+<p>This is the signature from the brand book, built so it survives Gmail, Outlook and Apple Mail.</p>
+<div class="card"><div class="sig" id="sig"><table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a"><tr>
+<td style="padding:0 14px 0 0;vertical-align:middle"><img src="https://jerichotinimbang.com/brand/email/avatar.png" width="56" height="56" alt="Jericho Tinimbang" style="display:block;border:0;border-radius:50%"></td>
+<td style="padding:0;vertical-align:middle">
+<div style="font-size:16px;line-height:20px;font-weight:bold;color:#1a1a1a">Jericho Tinimbang</div>
+<div style="font-size:13px;line-height:18px;color:#1a1a1a">Full-stack Marketer</div>
+<div style="font-size:13px;line-height:18px;color:#808080"><a href="https://jerichotinimbang.com" style="color:#808080;text-decoration:none">jerichotinimbang.com</a> &middot; Budapest</div>
+<img src="https://jerichotinimbang.com/brand/email/signature.png" width="59" height="12" alt="" style="display:block;border:0;margin-top:8px">
+</td></tr></table></div>
+<button type="button" id="copy">Copy signature</button><span id="done" role="status"></span></div>
+<ol>
+<li>Press <b>Copy signature</b>.</li>
+<li>In Gmail on a computer, open <b>Settings</b> (the gear), then <b>See all settings</b>. Stay on the <b>General</b> tab and scroll to <b>Signature</b>.</li>
+<li>Press <b>Create new</b>, name it, click into the box and paste.</li>
+<li>Under <b>Signature defaults</b>, choose it for new emails and for replies, then press <b>Save changes</b> at the bottom.</li>
+</ol>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click', async () => {
+  const el = document.getElementById('sig'), done = document.getElementById('done');
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([el.innerHTML], { type: 'text/html' }), 'text/plain': new Blob([el.innerText], { type: 'text/plain' }) })]);
+    done.textContent = 'Copied. Paste it into Gmail.';
+  } catch (e) {
+    const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    done.textContent = document.execCommand('copy') ? 'Copied. Paste it into Gmail.' : 'Selected. Press Ctrl or Cmd + C to copy.';
+  }
+});
+</script></body></html>

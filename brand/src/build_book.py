@@ -93,7 +93,7 @@ page("", f'''
 
 # ================================================================ contents
 toc = [(1, "Strategy", "Who I am, who I am for and the idea behind the work."), (2, "Voice", "How I sound on the site, the r&eacute;sum&eacute; and LinkedIn."),
-       (3, "Logo", "The signature: the idea, construction, versions and rules."), (4, "Visual system", "Colour, typography, the design system and 232 elements."),
+       (3, "Logo", "The signature: the idea, construction, versions, rules and motion."), (4, "Visual system", "Colour, typography, the design system and 232 elements."),
        (5, "Imagery", "The portrait, the colour grade and how work is shown."), (6, "Applications", "Website, r&eacute;sum&eacute;, email and LinkedIn templates."),
        (7, "Governance", "Checks, files, rollout and credits.")]
 page("Contents", '<span class="eye">Contents</span><div class="toc">' + "".join(
@@ -185,7 +185,7 @@ page("Voice &middot; Messaging", f'''
 
 # ================================================================ 03 logo
 SH = [("Brand", RED, "circle"), ("Web", BLUE, "square"), ("Ads", GREEN, "triangle"), ("Data", VIOLET, "quarter")]
-opener(3, "Logo", "Four shapes<br>after a name.", "Where the signature came from, why each shape is the shape it is, how it is built and the rules for using it.", K.TINT[BLUE],
+opener(3, "Logo", "Four shapes<br>after a name.", "Where the signature came from, why each shape is the shape it is, how it is built, how it moves and the rules for using it.", K.TINT[BLUE],
        els=f'<div class="open-sig">{block(cls="bmf")}</div>')
 
 page("Logo &middot; The idea", f"""
@@ -306,6 +306,48 @@ page("Logo &middot; Rules", f'''
 <div class="cols c4" style="margin-top:1.2cqw">''' + "".join(f'<div class="panel no"><div class="nob">{s}</div><span class="eye">{t}</span></div>' for t, s in dont) + "</div>")
 
 
+def shp(i, x, y, s=14, rot=0, sx=1, sy=1, op=1):
+    """One logo shape, centred on x,y inside a 160 by 100 storyboard frame."""
+    body = [f'<circle cx="11" cy="11" r="11" fill="{RED}"/>', f'<rect width="22" height="22" fill="{BLUE}"/>',
+            f'<polygon points="11,0 22,22 0,22" fill="{GREEN}"/>', f'<path d="M0 22V0a22 22 0 0 1 22 22Z" fill="{VIOLET}"/>'][i]
+    k = s / 22
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({k * sx:.3f} {k * sy:.3f}) translate(-11 -11)" opacity="{op}">{body}</g>'
+
+
+def row(y, s=14, cx=80):
+    step = s * 29 / 22
+    return "".join(shp(i, cx - 1.5 * step + i * step, y, s) for i in range(4))
+
+
+def frame(inner, cap, note):
+    return f'<figure class="mf"><svg viewBox="0 -40 160 180">{inner}</svg><figcaption><b>{cap}</b><span>{note}</span></figcaption></figure>'
+
+
+TXT = 'font-family="Instrument Sans, sans-serif" text-anchor="middle"'
+LOCK = row(24, 5, 57) + f'<text x="72.7" y="25.8" font-family="Instrument Sans, sans-serif" font-size="5" font-weight="600" fill="{INK}">Jericho Tinimbang</text>'
+frames = [
+    frame(shp(0, 10, 70, 26, op=.14) + shp(0, 34, 60, 20) + shp(1, 56, 6, 24, -50, op=.14) + shp(1, 66, 26, 18, -24) + shp(2, 104, 96, 24, 50, op=.14) + shp(2, 96, 76, 18, 22)
+          + shp(3, 152, 26, 26, 60, op=.14) + shp(3, 128, 38, 20, 32), "0.0 s &middot; Tumble in", "Four shapes arrive from four sides, turning."),
+    frame(shp(0, 52.3, 57.5, 14, sx=1.14, sy=.84) + shp(1, 70.8, 34, 14, 48, .94, 1.08) + shp(2, 89.2, 56, 14) + shp(3, 107.7, 56, 14)
+          + f'<ellipse cx="70.8" cy="64.5" rx="5" ry=".9" fill="{INK}" opacity=".12"/>', "1.2 s &middot; Hop", "Each one crouches, jumps with its own spin, and lands."),
+    frame(row(44) + f'<text x="80" y="68" {TXT} font-size="7.4" font-weight="600" fill="{INK}" letter-spacing="-.1">Jericho Tinimbang</text>', "1.9 s &middot; Name", "The row settles in its fixed order and the name appears."),
+    frame(row(60, 14).replace('opacity="1"', 'opacity=".13"') + f'<path d="M80 52 80 34" stroke="{INK}" stroke-width=".7" stroke-dasharray="1.6 2" opacity=".5"/>' + LOCK, "2.8 s &middot; Fly", "Shapes and name shrink and travel to the top of the page."),
+    frame(LOCK
+          + f'<text x="80" y="47" {TXT} font-size="10.5" letter-spacing="-.4" fill="#808080">Brand, web, ads &amp; data.</text><text x="80" y="60" {TXT} font-size="10.5" letter-spacing="-.4" fill="{INK}">One marketer.</text>'
+          + '<rect x="67" y="69" width="26" height="8.5" rx="2.6" fill="#0075de"/>', "3.7 s &middot; Land", "They become the signature above the headline."),
+]
+page("Logo &middot; In motion", f"""
+<div class="libh"><h2 class="d2"><span class="g">In motion:</span> the shapes arrive first</h2><span class="eye">Home page intro &middot; about 3.7 seconds</span></div>
+<div class="panel mfs">{"".join(frames)}</div>
+<div class="cols rules" style="grid-template-columns:repeat(5,1fr);margin-top:auto">
+  <div><b>Once, at the door</b><p>The intro plays when the home page opens at the top. A link to a section skips it, and it never repeats on other pages.</p></div>
+  <div><b>Play, then order</b><p>The squash and the spin exist only while the shapes move. They always come to rest untouched: brand, web, ads, data.</p></div>
+  <div><b>Follows the page</b><p>White in light mode, black in dark mode. Only the shapes and the name, no bars and no other graphics.</p></div>
+  <div><b>Elements on scroll</b><p>On the site, elements drift a little and turn slightly as the reader scrolls. On phones they sit in a row above the heading.</p></div>
+  <div><b>Reduced motion</b><p>If the reader asks for less motion, the intro and the drifting switch off and everything is simply there.</p></div>
+</div>""")
+
+
 # ================================================================ 04 visual system
 opener(4, "Visual system", "Colour, type and the parts.", "Eight colours, two typefaces, the design system that runs my site, and 232 elements grown from the four shapes.", K.TINT[GREEN],
        els=e("Layers", 15, 72, 10) + e("Pen nib", 12, 60, 36, -10) + e("Swatches", 14, 80, 38) + e("Type", 8, 90, 14, 8))
@@ -399,7 +441,7 @@ page("Visual system &middot; Tokens", '<div class="libh"><h2 class="d2"><span cl
      + '</div><p class="small">Content is at most 1200 px wide (<code>--maxw</code>) with a 16 to 24 px gutter. The layout changes at 900 px and at 560 px.</p></div>'
      f"""<div class="stack" style="gap:.9cqw"><span class="eye">Shadow</span><div class="shd"><div class="s1"><code>--sh-img</code>Images</div><div class="s2"><code>--sh-card</code>Cards</div><div class="s3"><code>--sh-pop</code>Overlays</div></div>
      <span class="eye" style="margin-top:1.2cqw">Motion</span><div class="mo"><div>{curve(.44, 0, .56, 1)}<code>--ease</code><span>Fades, colour</span></div><div>{curve(0, 0, .2, 1)}<code>--ease-out</code><span>Things arriving</span></div><div>{curve(.3, 1.3, .5, 1)}<code>--spring</code><span>Cards, buttons</span></div></div>
-     <p class="small">Movement lasts 0.3 to 0.6 seconds and answers a scroll or a hover. Nothing loops, and all of it switches off when the reader asks for reduced motion.</p></div></div>
+     <p class="small">Movement lasts 0.3 to 0.6 seconds and answers a scroll or a hover. The one exception is the logo intro on the home page. Nothing loops, and all of it switches off for reduced motion.</p></div></div>
 <div class="code"><span class="eye">In code</span><pre>.card  {{ background: var(--card);   border-radius: var(--r-l); box-shadow: var(--sh-card); }}
 .btn   {{ background: var(--accent); border-radius: var(--r-s); transition: transform .5s var(--spring); }}
 .panel {{ background: var(--panel);  border-radius: var(--r-xl); }}</pre></div>""")
@@ -434,9 +476,9 @@ page("Visual system &middot; Layout", f'''
     <div><b>Ground</b><p>White page. Grey panels (#F5F5F5) group things. White cards sit on the panels.</p></div>
     <div><b>Corners</b><p>Always rounded: 12 px for buttons and chips, 20 to 24 px for cards, up to 36 px for panels.</p></div>
     <div><b>Shadows</b><p>Soft and short, only on images and floating cards. Never on text or on elements.</p></div>
-    <div><b>Buttons</b><p>Blue (#0075DE) with white text, 12 px corners. One main button per view.</p></div>
+    <div><b>Buttons and ink</b><p>Blue (#0075DE) with white text, 12 px corners, one main button per view. On the site, solid ink is kept for things you click. Panels and the footer stay light.</p></div>
     <div><b>Grid and space</b><p>8 px base. Content up to 1200 px wide. Generous margins: when in doubt, add space, not lines.</p></div>
-    <div><b>Motion</b><p>Things move because the reader scrolled, not on their own. Respect reduced-motion settings.</p></div>
+    <div><b>Motion</b><p>Things move because the reader scrolled. Only the logo intro plays on its own, once. Respect reduced-motion settings.</p></div>
   </div>
 </div>''')
 
@@ -591,6 +633,7 @@ page("Governance &middot; Checklist", f'''
     <p><b>brand/elements/svg</b> and <b>/png</b><br>232 elements, numbered, vector and transparent PNG.</p>
     <p><b>brand/linkedin/svg</b> and <b>/png</b><br>Nine post templates and the profile banner. The SVGs keep live text: install Instrument Sans and Instrument Serif (both free on Google Fonts) and edit them in Figma or any vector tool.</p>
     <p><b>brand/design-system</b><br>tokens.css and tokens.json: colours, type sizes, radii, shadows and motion as variables.</p>
+    <p><b>brand/email</b><br>The email signature as a page with a copy button, plus its two images.</p>
     <p><b>brand/src</b><br>The Python that draws everything, so the set can grow.</p></div>
     <div class="panel" style="background:{INK};flex:1;display:flex;flex-direction:column;justify-content:flex-end"><h3 class="d2" style="color:#fff"><span style="color:#909090">Brand, web, ads &amp; data.</span><br>One marketer.</h3></div></div>
 </div>''')
@@ -678,6 +721,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--f-sans); marg
 .show { display: flex; align-items: center; justify-content: center; position: relative; } .show .cap { position: absolute; left: 1.4cqw; bottom: 1.1cqw; }
 .biglock { font-size: 2.9cqw; }
 .bm { width: 7cqw; height: auto; display: block; } .bm.big { width: 12cqw; }
+.mfs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2cqw; margin-top: 2cqw; } .mf { margin: 0; display: grid; gap: .9cqw; } .mf svg { display: block; width: 100%; height: auto; background: #fff; border-radius: 1.2cqw; } .mf figcaption { display: grid; gap: .25cqw; } .mf b { font-size: 1.15cqw; font-weight: 600; letter-spacing: -.01em; } .mf span { font-size: 1.02cqw; color: #4d4d4d; line-height: 1.35; }
 .rule { display: flex; flex-direction: column; gap: .3cqw; } .rule > div:first-child { flex: 1; display: flex; align-items: center; justify-content: center; gap: 1.6cqw; min-height: 12cqw; }
 .clear .cs { display: block; padding: 2.2cqw; border: .1cqw dashed var(--grey); } .clear .sig { width: 11cqw; display: block; } .sizes span { display: block; } .sizes .sig { width: 100%; display: block; }
 .grounds { display: grid !important; grid-template-columns: 1fr 1fr; gap: .6cqw !important; width: 100%; } .grounds span { display: flex; align-items: center; justify-content: center; border-radius: .8cqw; padding: 1.6cqw 0; } .grounds .sig { width: 7cqw; }
@@ -805,6 +849,7 @@ TOKENS_CSS = """/* Jericho Tinimbang design tokens. The portfolio stylesheet (as
   --sh-pop: 0 1px 2px rgba(0, 0, 0, .08), 0 12px 24px -6px rgba(0, 0, 0, .16), 0 32px 56px -18px rgba(0, 0, 0, .24);
   /* motion */
   --ease: cubic-bezier(.44, 0, .56, 1); --ease-out: cubic-bezier(0, 0, .2, 1); --spring: cubic-bezier(.3, 1.3, .5, 1);
+  /* the logo intro on the home page is the only movement that plays on its own: about 3.7s, once */
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -824,7 +869,7 @@ TOKENS = {
              "small": {"size": "14px", "weight": 500}, "tiny": {"size": "12px", "weight": 500}, "eyebrow": {"size": "12-16px", "tracking": "0.4em", "case": "upper"}},
     "radius": {"s": "12px", "m": "20px", "l": "24px", "xl": "24-36px", "pill": "999px"},
     "space": {"gap": "8px", "component": "12px", "panel": "20-40px", "section": "64-120px", "maxw": "1200px", "gutter": "16-24px"},
-    "motion": {"ease": "cubic-bezier(.44,0,.56,1)", "ease-out": "cubic-bezier(0,0,.2,1)", "spring": "cubic-bezier(.3,1.3,.5,1)", "duration": "0.3-0.6s"},
+    "motion": {"ease": "cubic-bezier(.44,0,.56,1)", "ease-out": "cubic-bezier(0,0,.2,1)", "spring": "cubic-bezier(.3,1.3,.5,1)", "duration": "0.3-0.6s", "intro": "about 3.7s, once, home page only, off for reduced motion"},
     "logo": {"shapes": ["circle = brand", "square = web", "triangle = ads", "quarter circle = data"], "gap": "7/22 of a shape", "height": "capital height of the name", "name-gap": "2/3 of a shape"},
 }
 
