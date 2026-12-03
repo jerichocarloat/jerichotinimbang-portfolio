@@ -1,0 +1,43 @@
+# Jericho Tinimbang
+
+> Jericho Tinimbang is a full-stack marketer based in Budapest, Hungary, open to marketing roles in Budapest or remote. The work covers brand strategy, identity, websites, paid media, CRM and analytics.
+
+In Jericho's own words: "I’m a marketer first. I find where the growth is, build what it takes to get it, and measure whether it worked. I have done that with CRM at a fintech used by millions of small businesses, with paid media for Australian clients, and with a full brand and website for a recruiting firm."
+
+## Facts
+
+- Role: Full-stack Marketer.
+- Location: Budapest, Hungary. Remote or hybrid. Hungarian residence permit to 2030, no sponsorship needed.
+- Education: Computer Engineering. BSc, San Sebastian College Recoletos de Cavite, 2020 to 2024.
+- Languages: English and Filipino.
+- Skills: Brand strategy, Brand identity, Web design, Paid media, CRM and lifecycle marketing, Marketing analytics, SQL.
+
+## Work for clients and employers
+
+- [McMurry & Hughes](https://jerichotinimbang.com/work-mcmurry-hughes.html) (paid client engagement, 2026): Brand strategy, a 92-page brand book and the live website for McMurry & Hughes, an outside recruiting desk in San José, Costa Rica.
+- [Maya Business](https://jerichotinimbang.com/work-maya.html) (in-house role, 2024 to 2025): CRM and growth results at Maya Business: 245 dormant borrowers reactivated, ₱219M in sales value recovered and a 33,500-member community revived.
+- [33 Bondi](https://jerichotinimbang.com/work-33-bondi.html) (agency role, 2025 to 2026): Paid media, conversion and website work for three Australian clients at 33 Bondi: 38% more leads, 34% lower cost per lead, and a 48% cut in cost per lead for Obodo.
+
+## Pitch concepts
+
+Self-initiated concepts made to show the full process. They were not commissioned or paid for by the companies named.
+
+- [Windward Recruiting](https://jerichotinimbang.com/work-windward.html): Pitch concept: brand strategy, an 80-page brand book and a 58-page website for Windward Recruiting, an executive search firm in wealth management.
+- [Cerca Talent](https://jerichotinimbang.com/work-cerca-talent.html): Pitch concept: brand strategy, a 72-page brand book, a rebuilt logo lockup and a 76-page website for Cerca Talent, a life sciences recruiter.
+- [Amber Studios](https://jerichotinimbang.com/work-amber-studios.html): Pitch concept: a 21-page direct-booking website and a new logo for Amber Studios, serviced studios in central Budapest.
+- [COVER](https://jerichotinimbang.com/work-cover.html): Pitch concept: positioning, messaging and a 23-page German-language website for COVER, a publishing-software company, built in two design directions.
+
+## Lifecycle teardowns
+
+Self-initiated, outside-in analyses based on published company figures.
+
+- [Wise lifecycle teardown](https://jerichotinimbang.com/teardown-wise.html): An outside-in lifecycle case study of Wise. 7 of their 19 million active customers were first-time senders. Where the revenue leaks and what I would test.
+- [Figma lifecycle teardown](https://jerichotinimbang.com/teardown-figma.html): Figma has 690,000 paid customers and only 15,218 above 10,000 dollars a year. An outside-in lifecycle case study of the long tail nobody in sales can afford to call.
+
+## Contact
+
+- [Website](https://jerichotinimbang.com/)
+- [LinkedIn](https://www.linkedin.com/in/jerichocarloat)
+- [GitHub](https://github.com/jerichocarloat)
+- [Instagram](https://www.instagram.com/jerichocarlo.at/)
+- [Résumé (PDF)](https://jerichotinimbang.com/RESUME_Jericho_Tinimbang_2026.pdf)

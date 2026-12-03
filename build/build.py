@@ -775,6 +775,54 @@ def sitemap(files: list[str]) -> str:
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
 
 
+def llms() -> str:
+    """Plain-text summary for AI tools (llmstxt.org layout). Every line restates something already on the pages."""
+    roles = {"mcmurry-hughes": "paid client engagement, 2026", "maya": "in-house role, 2024 to 2025", "33-bondi": "agency role, 2025 to 2026"}
+    line = lambda c: f"- [{plain(c['name'])}]({SITE}/work-{c['slug']}.html): {c['desc']}"  # noqa: E731
+    work = "\n".join(f"- [{plain(c['name'])}]({SITE}/work-{c['slug']}.html) ({roles[c['slug']]}): {c['desc']}" for c in C.CASES if c["slug"] in roles)
+    pitches = "\n".join(line(c) for c in C.CASES if c["slug"] not in roles)
+    tears = "\n".join(
+        f"- [{t['name']} lifecycle teardown]({SITE}/{t['file']}): " + json.loads((ROOT / "build" / "teardowns" / f"{t['slug']}.json").read_text(encoding="utf-8"))["desc"] for t in C.TEARDOWNS
+    )
+    loc, edu, lang = C.NOTES[0], C.NOTES[1], C.NOTES[2]
+    facts = f"- Role: Full-stack Marketer.\n- Location: {plain(loc[1])}. {plain(loc[2])}\n- Education: {plain(edu[1])}. {plain(edu[2])}\n- Languages: {plain(lang[1])}."
+    return f"""# Jericho Tinimbang
+
+> Jericho Tinimbang is a full-stack marketer based in Budapest, Hungary, open to marketing roles in Budapest or remote. The work covers brand strategy, identity, websites, paid media, CRM and analytics.
+
+In Jericho's own words: "{plain(C.ABOUT[0])}"
+
+## Facts
+
+{facts}
+- Skills: {", ".join(SKILLS)}.
+
+## Work for clients and employers
+
+{work}
+
+## Pitch concepts
+
+Self-initiated concepts made to show the full process. They were not commissioned or paid for by the companies named.
+
+{pitches}
+
+## Lifecycle teardowns
+
+Self-initiated, outside-in analyses based on published company figures.
+
+{tears}
+
+## Contact
+
+- [Website]({SITE}/)
+- [LinkedIn]({C.LINKEDIN})
+- [GitHub]({C.GITHUB})
+- [Instagram]({C.INSTAGRAM})
+- [Résumé (PDF)]({SITE}/{C.RESUME})
+"""
+
+
 ROBOTS = f"""User-agent: *
 Allow: /
 Disallow: /build/
@@ -802,6 +850,7 @@ def main() -> None:
         out[pg["file"]] = case_page(pg, nxt, prev) if pg["kind"] == "case" else teardown_page(pg, nxt, prev)
     out["sitemap.xml"] = sitemap(list(out))
     out["robots.txt"] = ROBOTS
+    out["llms.txt"] = llms()
     out["404.html"] = not_found()
     for name, text in out.items():
         (ROOT / name).write_text(text, encoding="utf-8")
