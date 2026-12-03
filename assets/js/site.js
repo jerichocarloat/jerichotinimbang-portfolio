@@ -138,6 +138,28 @@
       });
     });
 
+    /* brand elements: each one travels and turns a little as its section crosses the screen.
+       On wide screens they move up and down; on phones they sit in a row and slide apart sideways, so they never reach the text. */
+    const drifts = $$('.bel').map((el, i) => ({ el, k: +el.dataset.drift || .2, spin: +el.dataset.spin || 0, r: +el.dataset.r || 0, side: i % 2 ? 1 : -1 }));
+    if (drifts.length) {
+      const phone = matchMedia('(max-width: 760px)');
+      fx.push({
+        measure() {
+          this.small = phone.matches; this.amp = clamp(vw / 1200, .6, 1) * 420;
+          for (const d of drifts) { d.el.style.translate = ''; const b = d.el.getBoundingClientRect(); d.c = b.top + scrollY + b.height / 2; d.on = b.width > 0; d.flow = d.el.parentElement.classList.contains('flow'); }
+        },
+        frame(y) {
+          for (const d of drifts) {
+            if (!d.on) continue;
+            const t = (y + vh / 2 - d.c) / vh;
+            if (t < -1.1 || t > 1.1) continue;
+            d.el.style.translate = this.small ? `${(t * d.side * (30 + d.k * 90)).toFixed(1)}px 0` : `0 ${(-t * d.k * this.amp * (d.flow ? .5 : 1)).toFixed(1)}px`;
+            d.el.style.rotate = `${(d.r + t * d.spin).toFixed(2)}deg`;
+          }
+        },
+      });
+    }
+
     addEventListener('scroll', request, { passive: true });
     const touch = matchMedia('(pointer: coarse)');
     let rw, lastW = root.clientWidth;
@@ -163,8 +185,37 @@
   const io = 'IntersectionObserver' in window && !reduce
     ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0 })
     : null;
-  $$('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  $$('.rv, .bel').forEach(el => io ? io.observe(el) : el.classList.add('in'));
   requestAnimationFrame(() => requestAnimationFrame(() => $$('.mount').forEach(el => el.classList.add('in'))));
+
+  /* ---------- intro (home page, opened at the top): the four shapes gather, then fly to the signature above the headline ---------- */
+  const intro = $('.intro');
+  if (intro && root.classList.contains('intro-on')) {
+    const hold = e => e.preventDefault(), evs = ['wheel', 'touchmove'];
+    evs.forEach(t => addEventListener(t, hold, { passive: false }));
+    const clear = () => root.classList.remove('intro-on', 'intro-go', 'intro-land');
+    const land = () => { evs.forEach(t => removeEventListener(t, hold)); root.classList.add('intro-land'); intro.remove(); setTimeout(clear, 1700); };
+    const go = () => {
+      if (!root.classList.contains('intro-on')) return intro.remove();
+      const from = $$('.sg', intro), to = $$('.wordmark .sg'), nf = $('.intro-name', intro), nt = $('.wordmark-t');
+      $$('.blk[data-fly]').forEach((b, i) => b.style.setProperty('--bi', i));
+      root.classList.add('intro-go');
+      if (scrollY > 4 || from.length !== 4 || to.length !== 4 || !nf || !nt || !nf.animate) { intro.style.transition = 'opacity .5s'; intro.style.opacity = 0; return setTimeout(land, 520); }
+      const A = from.map(el => el.getBoundingClientRect()), B = to.map(el => el.getBoundingClientRect());
+      const na = nf.getBoundingClientRect(), nb = nt.getBoundingClientRect(), nw = nf.offsetWidth, ink = getComputedStyle(nt).color;
+      const E = 'cubic-bezier(.76, 0, .24, 1)', D = 950, jobs = [];
+      const lift = (el, r, extra) => { Object.assign(el.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', margin: 0, animation: 'none', transformOrigin: '0 0', zIndex: 2 }, extra); intro.append(el); };
+      from.forEach((el, i) => {
+        lift(el, A[i], { width: A[i].width + 'px', height: A[i].height + 'px' });
+        jobs.push(el.animate([{ transform: 'none' }, { transform: `translate(${B[i].left - A[i].left}px, ${B[i].top - A[i].top}px) scale(${B[i].width / A[i].width})` }], { duration: D, delay: i * 45, easing: E, fill: 'forwards' }).finished);
+      });
+      lift(nf, na, {});
+      jobs.push(nf.animate([{ transform: `scale(${na.width / nw})`, color: '#fff' }, { transform: `translate(${nb.left - na.left}px, ${nb.top - na.top}px) scale(${nb.width / nw})`, color: ink }], { duration: D, delay: 60, easing: E, fill: 'forwards' }).finished);
+      Promise.all(jobs).then(() => setTimeout(land, 40), land);
+    };
+    const wait = Math.max(0, 2350 - (performance.now() - (window.__intro || performance.now())));
+    Promise.all([document.fonts && document.fonts.ready, new Promise(r => setTimeout(r, wait))]).then(go, go);
+  }
 
   /* ---------- image deck: click sends the top card to the back ---------- */
   $$('.deck').forEach(deck => {

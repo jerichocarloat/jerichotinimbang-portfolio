@@ -138,8 +138,53 @@ def dims(name: str) -> tuple[int, int]:
     return (1600, 1000)
 
 
+# ---------- brand: the signature and the elements (drawn in brand/src, documented in the brand book) ----------
+import json  # noqa: E402
+
+_ELS = {it["name"]: it["file"] for it in json.loads((ROOT / "brand/elements/elements.json").read_text(encoding="utf-8"))}
+# circle = brand, square = web, triangle = ads, quarter = data. Always in this order.
+SHAPES = {
+    "brand": '<svg class="sg" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#ff0033"/></svg>',
+    "web": '<svg class="sg" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" fill="#0449ff"/></svg>',
+    "ads": '<svg class="sg" viewBox="0 0 22 22" aria-hidden="true"><polygon points="11,0 22,22 0,22" fill="#1fbf5f"/></svg>',
+    "data": '<svg class="sg" viewBox="0 0 22 22" aria-hidden="true"><path d="M0 22V0a22 22 0 0 1 22 22Z" fill="#8a56ff"/></svg>',
+}
+SIG = '<span class="sig" aria-hidden="true">' + "".join(SHAPES.values()) + "</span>"
+PSHAPE = {"brand": SHAPES["brand"], "build": SHAPES["web"], "grow": SHAPES["ads"] + SHAPES["data"]}
+NOTE_ELS = {"chip": ("Code", "#d6e0ff"), "talk": ("Conversation", "#ffe0ee"), "tool": ("Idea", "#fff0c7")}
+
+
+def element(name: str) -> str:
+    svg = (ROOT / "brand/elements/svg" / _ELS[name]).read_text(encoding="utf-8")
+    return svg.replace(' width="240" height="240"', ' aria-hidden="true" focusable="false"', 1)
+
+
+def bel(name: str, x: float = 0, y: float = 0, w: int = 96, drift: float = .2, spin: float = 10, rot: float = 0, small: int = 44) -> str:
+    """One brand element. x and y are percentages of its zone and w its width in px on a wide screen.
+    drift is how far it travels as the page scrolls, spin how far it turns. small is its width on phones, 0 leaves it out there."""
+    return (
+        f'<span class="bel{"" if small else " wide"}" style="--x:{x}%;--y:{y}%;--w:{w}px;--wv:{w / 14.4:.2f}vw;--ws:{small}px;--r:{rot}deg" '
+        f'data-drift="{drift}" data-spin="{spin}" data-r="{rot}">{element(name)}</span>'
+    )
+
+
+def bels(*items: str, flow: bool = False) -> str:
+    return f'<div class="bels{" flow" if flow else ""}" aria-hidden="true">{"".join(items)}</div>'
+
+
+INTRO = (
+    '<div class="intro" aria-hidden="true"><i class="intro-bg"></i><i class="intro-bar t"></i><i class="intro-bar b"></i>'
+    f'<div class="intro-stage"><span class="intro-sig">{"".join(SHAPES.values())}</span><span class="intro-name">Jericho Tinimbang</span></div></div>\n'
+)
+# the intro only plays when the home page is opened at the top, and never for people who ask for less motion
+INTRO_JS = (
+    "if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('intro-on');window.__intro=performance.now();"
+    "setTimeout(function(){d.classList.remove('intro-on','intro-go','intro-land')},9000)}"
+)
+
+
 # ---------- shared chrome ----------
-def head(title: str, desc: str, path: str, og: str = "og-image.png") -> str:
+def head(title: str, desc: str, path: str, og: str = "og-image.png", intro: bool = False) -> str:
     url = f"{SITE}/{path}" if path != "index.html" else f"{SITE}/"
     return f"""<!doctype html>
 <html lang="en">
@@ -158,12 +203,13 @@ def head(title: str, desc: str, path: str, og: str = "og-image.png") -> str:
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="assets/css/site.css">
-<script>document.documentElement.classList.add('js');try{{var t=localStorage.getItem('jt-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script>document.documentElement.classList.add('js');try{{var t=localStorage.getItem('jt-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}}catch(e){{}}{INTRO_JS if intro else ''}</script>
 </head>
 <body>
 """
@@ -198,7 +244,7 @@ def footer() -> str:
       <a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub</a>
       <a href="{C.RESUME}">R&eacute;sum&eacute;</a>
     </span>
-    <span class="muted">&copy; 2026 Jericho Tinimbang</span>
+    <span class="foot-sig">{SIG}<span class="muted">&copy; 2026 Jericho Tinimbang</span></span>
   </div>
 </footer>
 <script src="assets/js/site.js" defer></script>
@@ -374,7 +420,8 @@ def teardown_page(t: dict, nxt: dict, prev: dict) -> str:
   </div>
   {article}
   <section class="sec">
-    <div class="panel pad-l center">
+    <div class="panel pad-l center bel-zone">
+      {bels(bel("Funnel", 5, 12, 108, .22, 12, -8), bel("Search", 85, 10, 96, .28, -10, 8), bel("Paper plane", 82, 66, 72, .12, 10, -4, small=0))}
       <h2 class="h3">{e(m['ending']['title'])}</h2>
       <p class="lead" style="max-width:60ch">{m['ending']['text']}</p>
       <div class="row" style="justify-content:center"><a class="btn lg dark" href="{C.LINKEDIN}" target="_blank" rel="noopener">Message me on LinkedIn {I['ne']}</a><a class="btn lg ghost" href="index.html#contact" style="background:var(--card)">Get in touch</a></div>
@@ -400,6 +447,12 @@ def home() -> str:
     def im(src: str, alt: str = "", w: int = 480, h: int = 480, eager: bool = False) -> str:
         load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
         return f'<img src="assets/img/{src}" alt="{e(alt)}" width="{w}" height="{h}" {load}>'
+
+    def pic(m: str) -> str:
+        if m in NOTE_ELS:
+            name, tint = NOTE_ELS[m]
+            return f'<span class="pic el" style="--t:{tint}">{element(name)}</span>'
+        return f'<span class="pic">{PICS[m]}</span>'
 
     def fly(spec: str, small: str = "") -> str:
         return f' data-fly="{spec}"' + (f' data-fly-s="{small}"' if small else "")
@@ -441,7 +494,7 @@ def home() -> str:
     notes = "".join([
         f'<div class="blk blk-note text w2" data-rel="0,200,0,1"><p class="eyebrow" style="font-size:12px">Who I am</p>{"".join(f"<p>{p}</p>" for p in C.ABOUT)}</div>',
     ] + [
-        f'<div class="blk blk-note" data-rel="0,200,0,1"><span class="pic">{PICS[m]}</span><div class="stack" style="--s:6px"><h3>{t}</h3><p>{d}</p></div></div>' for m, t, d in C.NOTES
+        f'<div class="blk blk-note" data-rel="0,200,0,1">{pic(m)}<div class="stack" style="--s:6px"><h3>{t}</h3><p>{d}</p></div></div>' for m, t, d in C.NOTES
     ])
 
     previews = []
@@ -469,7 +522,7 @@ def home() -> str:
             top = f'<div class="pcard-img chart" role="img" aria-label="{e(vis[2])}"><span class="chart-tag">Same budget, before and after</span>{bars_}</div>'
         pcards.append(
             f'<article class="pcard" data-rise="{200 - i * 40}" data-spring>{top}'
-            f'<div class="pcard-body"><div class="row" style="--s:12px"><span class="swatch" style="--c:{c}"></span><h3 class="pcard-name">{name}</h3></div>{body}</div></article>'
+            f'<div class="pcard-body"><div class="row" style="--s:12px"><span class="pshape">{PSHAPE[g]}</span><h3 class="pcard-name">{name}</h3></div>{body}</div></article>'
         )
 
     dcards = "".join(
@@ -525,7 +578,7 @@ def home() -> str:
     body = f"""<main id="main">
 <section class="hero" id="top">
   <div class="hero-text">
-    <p class="wordmark">Jericho Tinimbang</p>
+    <p class="wordmark">{SIG}<span class="wordmark-t">Jericho Tinimbang</span></p>
     <h1 class="h1"><span class="g lit"><span style="--c:#ff0033;--n:0">Brand,</span> <span style="--c:#0449ff;--n:1">web,</span> <span style="--c:#1fbf5f;--n:2">ads</span> &amp; <span style="--c:#8a56ff;--n:3">data.</span></span><br>One marketer.</h1>
   </div>
   <div class="hero-cta">
@@ -545,7 +598,8 @@ def home() -> str:
 </section>
 
 <section class="wrap" id="work">
-  <div class="center" style="padding-block:clamp(56px,9vw,120px) 0">
+  <div class="center bel-zone" style="padding-block:clamp(56px,9vw,120px) 0">
+    {bels(bel("Pen nib", 5, 12, 118, .22, 14, -10), bel("Browser", 84.5, 6, 128, .3, -10, 8), bel("Megaphone", 4, 88, 80, .08, 12, -6, small=0), bel("Line chart", 89, 87, 76, .08, -8, 4, small=0))}
     <h2 class="h2"><span class="g">Five brands.</span><br>Strategy to working site.</h2>
     <p class="lead">One paid engagement and four pitch concepts. Each one starts with the positioning and ends with a site you can click through.</p>
   </div>
@@ -556,7 +610,7 @@ def home() -> str:
   <div class="panel stairs-panel" data-rise="360">
     <div class="stairs-top"><h2 class="h3">One person,</h2><p class="lead" style="max-width:34ch">Most teams hire three people for this. I plan it, build it and measure it myself.</p></div>
     <div class="stairs">{''.join(pcards)}</div>
-    <p class="h3 stairs-end">the full stack</p>
+    <div class="stairs-foot">{bels(bel("Layers", w=92, drift=.1, spin=8, rot=-6, small=52), bel("Window stack", w=84, drift=.16, spin=-8, rot=5, small=48), bel("Stack bars", w=76, drift=.22, spin=10, rot=-3, small=44), flow=True)}<p class="h3 stairs-end">the full stack</p></div>
   </div>
 </section>
 
@@ -566,17 +620,20 @@ def home() -> str:
     <div class="panel duo-copy">
       <p class="eyebrow">Measured results</p>
       <h2 class="h2">And the numbers moved</h2>
+      {bels(bel("Bar chart", w=84, drift=.1, spin=6, rot=-4, small=52), bel("Growth arrow", w=92, drift=.18, spin=-8, rot=4, small=56), bel("Target", w=76, drift=.26, spin=12, rot=-6, small=48), flow=True)}
     </div>
   </div>
 </section>
 
 <section id="craft">
-  <div class="wrap"><div class="panel pad-l center">
+  <div class="wrap"><div class="panel pad-l center bel-zone">
+    {bels(bel("Palette", 6, 16, 124, .2, 14, -10), bel("Pencil", 16, 60, 78, .3, -12, 6, small=0), bel("Picture", 83, 14, 112, .26, -10, 8), bel("Swatches", 76, 58, 86, .14, 12, -6))}
     <h2 class="h3">{C.MADE_TITLE}</h2>
     <p class="lead">{C.MADE}</p>
   </div></div>
   <div class="wrap"><div class="rows">{''.join(rows)}</div></div>
-  <div class="wrap"><div class="panel pad-l center" data-rise="200" id="film">
+  <div class="wrap"><div class="panel pad-l center bel-zone" data-rise="200" id="film">
+    {bels(bel("Camera", 4.5, 5, 112, .2, 12, -10), bel("Aperture", 87, 6, 92, .28, -40, 0), bel("Sun", 79, 25, 60, .12, 30, 0, small=0))}
     <h2 class="h3">And behind the camera too</h2>
     <p class="lead">{C.CAMERA}</p>
     <div class="igrid">{igt}</div>
@@ -617,7 +674,7 @@ def home() -> str:
         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jericho Carlo Tinimbang","jobTitle":"Full-stack Marketer",'
         f'"url":"{SITE}/","address":{{"@type":"PostalAddress","addressLocality":"Budapest","addressCountry":"HU"}},"sameAs":["{C.LINKEDIN}","{C.INSTAGRAM}","{C.GITHUB}"]}}</script>\n'
     )
-    return head(C.HOME_TITLE, C.HOME_DESC, "index.html") + ld + nav(True) + body + footer()
+    return head(C.HOME_TITLE, C.HOME_DESC, "index.html", intro=True) + ld + INTRO + nav(True) + body + footer()
 
 
 def fragment(page: str) -> str:
@@ -626,7 +683,7 @@ def fragment(page: str) -> str:
     return (
         '<title>Jericho Tinimbang Portfolio</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
         f'<link rel="stylesheet" href="{FONTS}">\n<link rel="stylesheet" href="assets/css/site.css">\n'
-        "<script>document.documentElement.classList.add('js')</script>\n" + body
+        f"<script>document.documentElement.classList.add('js');{INTRO_JS}</script>\n" + body
     )
 
 
