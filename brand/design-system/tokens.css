@@ -1,0 +1,32 @@
+/* Jericho Tinimbang design tokens. The portfolio stylesheet (assets/css/site.css) is the source; names match it. */
+:root {
+  /* brand: one colour per discipline */
+  --brand-red: #ff0033; --web-blue: #0449ff; --ads-green: #1fbf5f; --data-violet: #8a56ff;
+  /* support: elements and backgrounds only */
+  --yellow: #ffc233; --orange: #ff7a00; --pink: #ff7ab8; --sky: #35c2ff;
+  /* tints */
+  --tint-red: #ffd6de; --tint-blue: #d6e0ff; --tint-green: #d3f4e0; --tint-violet: #e6dcff; --tint-yellow: #fff0c7; --tint-orange: #ffe1c7; --tint-pink: #ffe0ee; --tint-sky: #d8f2ff;
+  /* roles */
+  --bg: #ffffff; --fg: #1a1a1a; --copy: #4d4d4d; --muted: #808080; --panel: #f5f5f5; --panel-2: #ebebeb; --card: #ffffff;
+  --line: rgba(0, 0, 0, .12); --line-soft: rgba(0, 0, 0, .06); --accent: #0075de; --accent-ink: #ffffff;
+  /* type */
+  --f-sans: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --f-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --h1: clamp(2.5rem, 1rem + 5.6vw, 5rem); --h2: clamp(2.4rem, 1rem + 5vw, 5rem); --h3: clamp(2.1rem, 1.2rem + 3.2vw, 4rem); --h4: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --lead: clamp(1rem, .95rem + .3vw, 1.25rem);
+  /* shape and space */
+  --r-s: 12px; --r-m: 20px; --r-l: 24px; --r-xl: clamp(24px, 3vw, 36px);
+  --gap: 8px; --sec: clamp(64px, 9vw, 120px); --maxw: 1200px;
+  /* shadow */
+  --sh-img: 0 .48px 1.25px -.67px rgba(0, 0, 0, .07), 0 1.83px 4.76px -1.33px rgba(0, 0, 0, .07), 0 8px 20.8px -2px rgba(0, 0, 0, .1);
+  --sh-card: 0 .48px 1.18px -.6px rgba(0, 0, 0, .05), 0 1.83px 4.47px -1.2px rgba(0, 0, 0, .05), 0 8px 19.5px -1.8px rgba(0, 0, 0, .08);
+  --sh-pop: 0 1px 2px rgba(0, 0, 0, .08), 0 12px 24px -6px rgba(0, 0, 0, .16), 0 32px 56px -18px rgba(0, 0, 0, .24);
+  /* motion */
+  --ease: cubic-bezier(.44, 0, .56, 1); --ease-out: cubic-bezier(0, 0, .2, 1); --spring: cubic-bezier(.3, 1.3, .5, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --fg: #f2f2f2; --copy: #b3b3b3; --muted: #8a8a8a; --panel: #0f0f0f; --panel-2: #1c1c1c; --card: #161616;
+    --line: rgba(255, 255, 255, .16); --line-soft: rgba(255, 255, 255, .08); --accent: #40a3ff; --accent-ink: #00101f;
+  }
+}

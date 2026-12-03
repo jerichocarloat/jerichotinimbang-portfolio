@@ -46,7 +46,7 @@ def sig(x, y, s=22, gap=7, mono=None):
 
 
 def head(ink=INK, mute=GREY, label="Full-stack marketer", y=84, mono=None):
-    return (sig(72, y - 20, mono=mono) + t(196, y, ["Jericho Tinimbang"], 30, ink, 600, track=-0.02)
+    return (sig(72, y - 22, mono=mono) + t(196, y, ["Jericho Tinimbang"], 30, ink, 600, track=-0.02)
             + t(W - 72, y, [label], 26, mute, 400, anchor="end", track=-0.01))
 
 
