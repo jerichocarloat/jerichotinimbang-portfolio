@@ -202,7 +202,7 @@
       root.classList.add('intro-go');
       if (scrollY > 4 || from.length !== 4 || to.length !== 4 || !nf || !nt || !nf.animate) { intro.style.transition = 'opacity .5s'; intro.style.opacity = 0; return setTimeout(land, 520); }
       const A = from.map(el => el.getBoundingClientRect()), B = to.map(el => el.getBoundingClientRect());
-      const na = nf.getBoundingClientRect(), nb = nt.getBoundingClientRect(), nw = nf.offsetWidth, ink = getComputedStyle(nt).color;
+      const na = nf.getBoundingClientRect(), nb = nt.getBoundingClientRect(), nw = nf.offsetWidth, ink = getComputedStyle(nt).color, ink0 = getComputedStyle(nf).color;
       const E = 'cubic-bezier(.76, 0, .24, 1)', D = 950, jobs = [];
       const lift = (el, r, extra) => { Object.assign(el.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', margin: 0, animation: 'none', transformOrigin: '0 0', zIndex: 2 }, extra); intro.append(el); };
       from.forEach((el, i) => {
@@ -210,10 +210,10 @@
         jobs.push(el.animate([{ transform: 'none' }, { transform: `translate(${B[i].left - A[i].left}px, ${B[i].top - A[i].top}px) scale(${B[i].width / A[i].width})` }], { duration: D, delay: i * 45, easing: E, fill: 'forwards' }).finished);
       });
       lift(nf, na, {});
-      jobs.push(nf.animate([{ transform: `scale(${na.width / nw})`, color: '#fff' }, { transform: `translate(${nb.left - na.left}px, ${nb.top - na.top}px) scale(${nb.width / nw})`, color: ink }], { duration: D, delay: 60, easing: E, fill: 'forwards' }).finished);
+      jobs.push(nf.animate([{ transform: `scale(${na.width / nw})`, color: ink0 }, { transform: `translate(${nb.left - na.left}px, ${nb.top - na.top}px) scale(${nb.width / nw})`, color: ink }], { duration: D, delay: 60, easing: E, fill: 'forwards' }).finished);
       Promise.all(jobs).then(() => setTimeout(land, 40), land);
     };
-    const wait = Math.max(0, 2350 - (performance.now() - (window.__intro || performance.now())));
+    const wait = Math.max(0, 2750 - (performance.now() - (window.__intro || performance.now())));
     Promise.all([document.fonts && document.fonts.ready, new Promise(r => setTimeout(r, wait))]).then(go, go);
   }
 

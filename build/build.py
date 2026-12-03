@@ -173,7 +173,7 @@ def bels(*items: str, flow: bool = False) -> str:
 
 
 INTRO = (
-    '<div class="intro" aria-hidden="true"><i class="intro-bg"></i><i class="intro-bar t"></i><i class="intro-bar b"></i>'
+    '<div class="intro" aria-hidden="true"><i class="intro-bg"></i>'
     f'<div class="intro-stage"><span class="intro-sig">{"".join(SHAPES.values())}</span><span class="intro-name">Jericho Tinimbang</span></div></div>\n'
 )
 # the intro only plays when the home page is opened at the top, and never for people who ask for less motion
