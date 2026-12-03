@@ -237,14 +237,19 @@ def nav(home: bool) -> str:
 def footer() -> str:
     return f"""<footer class="foot wrap">
   <div class="foot-pill rv">
-    <span><span aria-hidden="true">&#127469;&#127482;</span> <span class="muted">Remotely crafted from Budapest.</span></span>
-    <span class="foot-links">
-      <a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="{C.INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>
-      <a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub</a>
-      <a href="{C.RESUME}">R&eacute;sum&eacute;</a>
-    </span>
-    <span class="foot-sig">{SIG}<span class="muted">&copy; 2026 Jericho Tinimbang</span></span>
+    <div class="foot-top">
+      <a class="foot-brand" href="index.html" aria-label="Jericho Tinimbang, home">{SIG}<span>Jericho Tinimbang</span></a>
+      <span class="foot-links">
+        <a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="{C.INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>
+        <a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub</a>
+        <a href="{C.RESUME}">R&eacute;sum&eacute;</a>
+      </span>
+    </div>
+    <div class="foot-base">
+      <span><span aria-hidden="true">&#127469;&#127482;</span> <span class="muted">Remotely crafted from Budapest.</span></span>
+      <span class="muted">&copy; 2026 Jericho Tinimbang</span>
+    </div>
   </div>
 </footer>
 <script src="assets/js/site.js" defer></script>
