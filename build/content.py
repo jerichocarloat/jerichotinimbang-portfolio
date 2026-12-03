@@ -24,9 +24,9 @@ PITCH = ("blue", "Pitch concept")
 WORK = [
     {
         "slug": "mcmurry-hughes", "name": "McMurry &amp; Hughes", "chips": [PAID, "Recruiting", "2026"],
-        "blurb": "Brand strategy, a 92-page brand book and a ten-page website for an outside recruiting desk in San Jos&eacute;, Costa Rica.",
-        "facts": [("92", "brand book pages"), ("10", "site pages"), ("0", "external dependencies")],
-        "img": "mh-site-d0.webp", "alt": "McMurry & Hughes home page", "url": "mcmurry-hughes · home",
+        "blurb": "Brand strategy, a 92-page brand book and the website, now live at mcmurry-hughes.com, for an outside recruiting desk in San Jos&eacute;, Costa Rica.",
+        "facts": [("92", "brand book pages"), ("Live", "website"), ("0", "external dependencies")],
+        "img": "mh-site-d0.webp", "alt": "McMurry & Hughes home page", "url": "mcmurry-hughes.com",
     },
     {
         "slug": "windward", "name": "Windward Recruiting", "chips": [PITCH, "Executive search", "2026"],
@@ -203,7 +203,7 @@ FEATURES = [
 ]
 
 XP = [
-    ("McMurry &amp; Hughes", "Marketing &middot; Remote", "Sep to Nov 2026", "Brand strategy, a 92-page brand book and a ten-page website for an outside recruiting desk."),
+    ("McMurry &amp; Hughes", "Marketing &middot; Remote", "Sep to Nov 2026", "Brand strategy, a 92-page brand book and the live website for an outside recruiting desk."),
     ("33 Bondi", "Marketing and Web Development Specialist &middot; Sydney, remote", "Nov 2025 to Jun 2026", "Paid search and social, conversion work, GA4 and website rebuilds across four client accounts."),
     ("Maya Business", "Campaign Associate, MSME &middot; Manila", "Nov 2024 to Nov 2025", "CRM and lifecycle for small-business customers: SQL segments, CleverTap journeys and incrementality reporting."),
     ("Freelance", "Marketing Specialist &middot; Remote", "2020 to 2024", "Paid media, content and brand identities for Game Haven, Digital District, Nanowires, Effluve Sant&eacute;, Imusicapella and Aurore Maison."),
@@ -278,14 +278,14 @@ CASES = [
     # ------------------------------------------------------------------ McMurry & Hughes
     {
         "slug": "mcmurry-hughes", "name": "McMurry &amp; Hughes",
-        "desc": "Brand strategy, a 92-page brand book and a ten-page website for McMurry & Hughes, an outside recruiting desk in San José, Costa Rica.",
+        "desc": "Brand strategy, a 92-page brand book and the live website for McMurry & Hughes, an outside recruiting desk in San José, Costa Rica.",
         "chips": [PAID, "Recruiting", "Sep to Nov 2026"],
         "h1": ("McMurry &amp; Hughes.", "Show the market before you ask for anything."),
-        "lede": "Brand strategy, a 92-page brand book and a ten-page website for an outside recruiting desk in San Jos&eacute;, Costa Rica that hires for companies in Germany, the rest of Europe and North America.",
-        "links": [("View the code", "https://github.com/jerichocarloat/mcmurry-hughes")],
-        "hero": ("mh-site-d0.webp", "McMurry & Hughes home page", "mcmurry-hughes · home"),
+        "lede": "Brand strategy, a 92-page brand book and the website for an outside recruiting desk in San Jos&eacute;, Costa Rica that hires for companies in Germany, the rest of Europe and North America. The site is live in my design at mcmurry-hughes.com.",
+        "links": [("Visit the live site", "https://mcmurry-hughes.com/"), ("View the code", "https://github.com/jerichocarloat/mcmurry-hughes")],
+        "hero": ("mh-site-d0.webp", "McMurry & Hughes home page", "mcmurry-hughes.com"),
         "meta": [("Role", "Marketing, remote"), ("Scope", "Strategy, verbal and visual identity, website"), ("Type", "Paid engagement"), ("Stack", "Hand-written HTML, CSS and ES modules")],
-        "facts": [("92", "pages in the brand book"), ("10", "website pages"), ("8", "logo variants"), ("0", "frameworks, CDNs or trackers")],
+        "facts": [("92", "pages in the brand book"), ("Live", "at mcmurry-hughes.com"), ("8", "logo variants"), ("0", "frameworks, CDNs or trackers")],
         "chapters": [
             {"eyebrow": "The observation", "title": "A shortage is usually <span class=\"g\">a search problem.</span>", "blocks": [
                 ("p", "Employers describe a hard role as a talent shortage. Most of the time the people exist. They are working somewhere the search never looked, because every company runs the same city, the same job boards and the same agencies, and the same names come back.",
@@ -318,16 +318,18 @@ CASES = [
                  "The rules are short. Three approved grounds and no fourth. Eight variants, each with a named job. And one line I wrote for anyone tempted to adjust it: every element carries meaning, so every change to it is a false statement, not a style error."),
                 ("gallery", [("mh-p42.webp", "Construction and clear space", True), ("mh-p46.webp", "The wordmark and its ampersand"), ("mh-p44.webp", "Three approved grounds"), ("mh-p45.webp", "Misuse, and why each one is wrong"), ("mh-p40.webp", "Chapter opener: what you can see is not the whole market")]),
             ]},
-            {"eyebrow": "The website", "title": "Ten pages, <span class=\"g\">no dependencies.</span>", "blocks": [
-                ("p", "I designed and built the site as static HTML, CSS and ES modules. There is no framework, bundler, CDN, analytics script or cookie, and the fonts are self-hosted.",
-                 "The home page makes the argument in motion. The frame opens zoomed in on the searched market, then pulls back as you scroll until the whole market is in view."),
+            {"eyebrow": "The website", "title": "Live, and built <span class=\"g\">to be used.</span>", "blocks": [
+                ("p", "The site is live at <a href=\"https://mcmurry-hughes.com/\" target=\"_blank\" rel=\"noopener\">mcmurry-hughes.com</a>, in the design I made. I designed and built it as static HTML, CSS and ES modules. There is no framework, bundler, CDN, analytics script or cookie, and the fonts are self-hosted.",
+                 "It is not a brochure. Most of it is something an employer or a candidate can use, and the home page makes the argument in motion: the frame opens zoomed in on the searched market, then pulls back as you scroll until the whole market is in view."),
                 ("ul", [
+                    "A services builder starts from one of three ready-made setups, or lets an employer drag services into their own, choose one-off or ongoing, and send or copy the result.",
                     "A cost-of-an-open-role calculator asks five questions and returns one of four readings. Two of them tell the employer the problem is not the search and send them elsewhere.",
                     "The calculator passes its answers to the enquiry form, so nobody types the role twice.",
-                    "Talent profiles and roles are shown without names and labelled as examples until real, cleared ones exist.",
+                    "A talent directory filters by role, location, experience, language and availability. Profiles are shown without names and labelled as examples until real, cleared ones exist.",
+                    "The jobs page shows the pay on every role, and people apply by email with no account or login.",
                     "The market map is keyboard-operable, the site respects reduced-motion settings, and it works with JavaScript switched off.",
                 ]),
-                ("gallery", [("mh-site-d1.webp", "The problem section: no company sees the whole market", True), ("mh-site-x1.webp", "Cost of an open role calculator"), ("mh-site-x2.webp", "Evidence page with an example market map"), ("mh-p59.webp", "Home page template in the brand book"), ("mh-p60.webp", "The pull-back section specified")]),
+                ("gallery", [("mh-site-d1.webp", "The problem section: no company sees the whole market", True), ("mh-site-x4.webp", "Services builder with a hiring partnership loaded", True), ("mh-site-x1.webp", "Cost of an open role calculator"), ("mh-site-x2.webp", "Evidence page with an example market map"), ("mh-site-x3.webp", "Talent directory with example profiles and filters"), ("mh-site-x5.webp", "Jobs page: pay shown on every role"), ("mh-p59.webp", "Home page template in the brand book"), ("mh-p60.webp", "The pull-back section specified")]),
                 ("phone", "mh-site-ph.webp", "McMurry & Hughes home page on a phone", "#fcfcfa"),
             ]},
             {"eyebrow": "In the world", "title": "The same idea <span class=\"g\">on every surface.</span>", "blocks": [
