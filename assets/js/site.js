@@ -37,7 +37,76 @@
   };
   const top = el => el.getBoundingClientRect().top + scrollY;
 
+  /* phones and tablets: copies of the grid's cards float around the headline and scatter upwards as the reader scrolls.
+     The real cards stay in the grid below, so nothing ever flies across the photo and the name. */
+  const narrow = matchMedia('(max-width: 900px)'), heroBox = $('.hero');
+  const SPEC = [['.g-phone', 15, 14, -8, 'p'], ['.g-cerca', 50, 9, 8, 't'], ['.g-ww', 87, 9, 20, 't'], ['.g-li', 66, 25, 10, 'l'],
+    ['.g-mh', 13, 77, -18, 't'], ['.g-tools', 79, 81, 8, 'w'], ['.g-ig', 44, 92, -9, 'l'], ['.g-amber', 8, 94, 16, 't']];
+  let floats = null;
+  const buildFloats = () => {
+    if (floats || !heroBox || !narrow.matches || !$('.pgrid')) return;
+    const layer = document.createElement('div'); layer.className = 'hero-float'; layer.setAttribute('aria-hidden', 'true'); layer.inert = true;
+    floats = SPEC.map(([sel, x, y, r, kind], i) => {
+      const src = $('.pgrid ' + sel); if (!src) return null;
+      const el = src.cloneNode(true);
+      for (const a of ['data-fly', 'data-fly-s', 'data-lb', 'data-cap', 'data-rel', 'href', 'aria-label', 'style']) el.removeAttribute(a);
+      el.tabIndex = -1; el.classList.remove('rest');
+      $$('img', el).forEach(im => { im.loading = 'eager'; im.removeAttribute('fetchpriority'); im.alt = ''; });
+      const w = document.createElement('span'); w.className = 'hf hf-' + kind; w.style.cssText = `--x:${x}%;--y:${y}%;--r:${r}deg;--bi:${i}`;
+      w.append(el); layer.append(w);
+      return { el: w, low: y > 50, sp: .32 + (i * 7 % 5) * .15, side: x < 50 ? -1 : 1, spin: (i % 2 ? 1 : -1) * (12 + i * 3) };
+    }).filter(Boolean);
+    heroBox.prepend(layer);
+    requestAnimationFrame(() => requestAnimationFrame(() => floats.forEach(f => f.el.classList.add('in'))));
+  };
+  buildFloats();
+  if (narrow.addEventListener) narrow.addEventListener('change', buildFloats);
+
   if (!reduce) {
+    if (heroBox) fx.push({
+      p: -1,
+      measure() { this.on = narrow.matches && !!floats; this.h = heroBox.offsetHeight; if (!this.on && floats) for (const f of floats) { f.el.style.transform = ''; f.el.style.opacity = ''; } },
+      dirty() { this.p = -1; },
+      frame(y) {
+        if (!this.on) return false;
+        const p = clamp(y / (this.h * .92)); if (p === this.p) return false; this.p = p;
+        for (const f of floats) {
+          /* cards above the headline fly up and out; cards below it slide off to the sides, so none of them crosses the text */
+          const tx = f.low ? f.side * p * vw * (.5 + f.sp * .5) : f.side * p * 64 * (1 + f.sp), ty = f.low ? p * 24 : -p * this.h * f.sp;
+          f.el.style.transform = p < .001 ? '' : `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(${(p * f.spin * (f.low ? 1.6 : 1)).toFixed(2)}deg) scale(${(1 - p * .14).toFixed(3)})`;
+          const a = f.low ? .12 : .45;
+          f.el.style.opacity = p < a ? '' : (1 - clamp((p - a) / .5)).toFixed(3);
+        }
+        return false;
+      },
+    });
+
+    /* phones and tablets: each card of the grid tips into its place as it scrolls into view */
+    const cells = $$('.pgrid .blk, .pnotes .blk').map((el, i) => ({ el, i, p: -1 }));
+    if (cells.length) fx.push({
+      measure() {
+        this.on = narrow.matches;
+        for (const c of cells) {
+          const b = c.el.getBoundingClientRect(); c.top = b.top + scrollY; c.p = -1;
+          c.rot = ((c.i * 37) % 9 - 4) * 1.3; c.sx = b.width > vw * .7 ? 0 : (b.left + b.width / 2 < vw / 2 ? -1 : 1);
+          if (!this.on) c.el.style.opacity = '';
+        }
+      },
+      dirty() { for (const c of cells) c.p = -1; },
+      frame(y) {
+        if (!this.on) return false;
+        for (const c of cells) {
+          const p = clamp((y + vh - c.top - 8) / (vh * .3)); if (p === c.p) continue; c.p = p;
+          c.el.classList.toggle('rest', p >= 1);
+          if (p >= 1) { c.el.style.transform = ''; c.el.style.opacity = ''; continue; }
+          const q = (1 - p) ** 3;
+          c.el.style.transform = `translate3d(${(c.sx * q * 26).toFixed(1)}px,${(q * 64).toFixed(1)}px,0) rotate(${(q * c.rot).toFixed(2)}deg) scale(${(1 - q * .12).toFixed(3)})`;
+          c.el.style.opacity = clamp(p * 2.4).toFixed(3);
+        }
+        return false;
+      },
+    });
+
     /* hero → grid: the cards floating around the headline are the grid's own blocks.
        They travel linearly from a tilted hero position to their place in the grid. */
     const hero = $('.hero'), grid = $('.pgrid');
@@ -98,7 +167,7 @@
     /* rise: an element travels up by N px while it scrolls into view (optionally spring-smoothed) */
     const rises = $$('[data-rise]').map(el => ({ el, amt: +el.dataset.rise, spring: el.hasAttribute('data-spring'), cur: null }));
     if (rises.length) fx.push({
-      measure() { this.on = vw > 900; for (const r of rises) { const b = r.el.getBoundingClientRect(); r.top = b.top + scrollY; r.h = Math.max(1, b.height); r.a = Math.min(r.amt, vh * .45); if (!this.on) r.el.style.transform = ''; } },
+      measure() { this.on = true; const small = vw <= 900; for (const r of rises) { const b = r.el.getBoundingClientRect(); r.top = b.top + scrollY; r.h = Math.max(1, b.height); r.a = small ? Math.min(r.amt * .3, 56) : Math.min(r.amt, vh * .45); } },
       dirty() { for (const r of rises) r.cur = null; },
       frame(y, dt) {
         if (!this.on) return false;
@@ -119,7 +188,7 @@
       measure() { for (const p of pvs) { p.top = top(p.mark && p.mark.classList.contains('pv-mark') ? p.mark : p.el); p.h = Math.max(1, p.el.offsetHeight); } this.on = vw > 760; },
       frame(y) {
         pvs.forEach((p, i) => {
-          if (!this.on) { p.el.style.transform = ''; return; }
+          if (!this.on) { const k = clamp((y + vh - p.top) / (vh * .5)), q = (1 - k) ** 2; p.el.style.transform = q < .001 ? '' : `translate3d(0,${(q * 36).toFixed(1)}px,0) scale(${(1 - q * .08).toFixed(4)})`; return; }
           const s = 1 - .05 * clamp((y + vh - p.top) / p.h);
           p.el.style.transform = `scale(${s.toFixed(4)})`;
         });
@@ -153,7 +222,7 @@
             if (!d.on) continue;
             const t = (y + vh / 2 - d.c) / vh;
             if (t < -1.1 || t > 1.1) continue;
-            d.el.style.translate = this.small ? `${(t * d.side * (30 + d.k * 90)).toFixed(1)}px 0` : `0 ${(-t * d.k * this.amp * (d.flow ? .5 : 1)).toFixed(1)}px`;
+            d.el.style.translate = this.small ? `${(t * d.side * (26 + d.k * 80)).toFixed(1)}px ${(t > 0 ? -t * (30 + d.k * 90) : -t * 12).toFixed(1)}px` : `0 ${(-t * d.k * this.amp * (d.flow ? .5 : 1)).toFixed(1)}px`;
             d.el.style.rotate = `${(d.r + t * d.spin).toFixed(2)}deg`;
           }
         },
