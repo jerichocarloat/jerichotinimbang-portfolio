@@ -140,14 +140,24 @@ def dims(name: str) -> tuple[int, int]:
 
 # ---------- brand: the signature and the elements (drawn in brand/src, documented in the brand book) ----------
 import json  # noqa: E402
+import hashlib  # noqa: E402
+
+
+def _ver(rel: str) -> str:
+    """Short content hash: the URL changes whenever the file does, so browsers cannot pair new pages with an old cached copy."""
+    return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:10]
+
+
+CSS_URL = "assets/css/site.css?v=" + _ver("assets/css/site.css")
+JS_URL = "assets/js/site.js?v=" + _ver("assets/js/site.js")
 
 _ELS = {it["name"]: it["file"] for it in json.loads((ROOT / "brand/elements/elements.json").read_text(encoding="utf-8"))}
 # circle = brand, square = web, triangle = ads, quarter = data. Always in this order.
 SHAPES = {
-    "brand": '<svg class="sg" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#ff0033"/></svg>',
-    "web": '<svg class="sg" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" fill="#0449ff"/></svg>',
-    "ads": '<svg class="sg" viewBox="0 0 22 22" aria-hidden="true"><polygon points="11,0 22,22 0,22" fill="#1fbf5f"/></svg>',
-    "data": '<svg class="sg" viewBox="0 0 22 22" aria-hidden="true"><path d="M0 22V0a22 22 0 0 1 22 22Z" fill="#8a56ff"/></svg>',
+    "brand": '<svg class="sg" width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#ff0033"/></svg>',
+    "web": '<svg class="sg" width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" fill="#0449ff"/></svg>',
+    "ads": '<svg class="sg" width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><polygon points="11,0 22,22 0,22" fill="#1fbf5f"/></svg>',
+    "data": '<svg class="sg" width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><path d="M0 22V0a22 22 0 0 1 22 22Z" fill="#8a56ff"/></svg>',
 }
 SIG = '<span class="sig" aria-hidden="true">' + "".join(SHAPES.values()) + "</span>"
 PSHAPE = {"brand": SHAPES["brand"], "build": SHAPES["web"], "grow": SHAPES["ads"] + SHAPES["data"]}
@@ -156,7 +166,7 @@ NOTE_ELS = {"chip": ("Code", "#d6e0ff"), "talk": ("Conversation", "#ffe0ee"), "t
 
 def element(name: str) -> str:
     svg = (ROOT / "brand/elements/svg" / _ELS[name]).read_text(encoding="utf-8")
-    return svg.replace(' width="240" height="240"', ' aria-hidden="true" focusable="false"', 1)
+    return svg.replace(' width="240" height="240"', ' width="96" height="96" aria-hidden="true" focusable="false"', 1)
 
 
 def bel(name: str, x: float = 0, y: float = 0, w: int = 96, drift: float = .2, spin: float = 10, rot: float = 0, small: int = 44) -> str:
@@ -173,7 +183,7 @@ def bels(*items: str, flow: bool = False) -> str:
 
 
 INTRO = (
-    '<div class="intro" aria-hidden="true"><i class="intro-bg"></i>'
+    '<div class="intro" aria-hidden="true" hidden><i class="intro-bg"></i>'
     f'<div class="intro-stage"><span class="intro-sig">{"".join(SHAPES.values())}</span><span class="intro-name">Jericho Tinimbang</span></div></div>\n'
 )
 # the intro only plays when the home page is opened at the top, and never for people who ask for less motion
@@ -208,7 +218,7 @@ def head(title: str, desc: str, path: str, og: str = "og-image.png", intro: bool
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="{CSS_URL}">
 <script>document.documentElement.classList.add('js');try{{var t=localStorage.getItem('jt-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}}catch(e){{}}{INTRO_JS if intro else ''}</script>
 </head>
 <body>
@@ -252,7 +262,7 @@ def footer() -> str:
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js" defer></script>
+<script src="{JS_URL}" defer></script>
 </body>
 </html>
 """
@@ -684,7 +694,7 @@ def home() -> str:
 
 def fragment(page: str) -> str:
     """Artifact preview: page content without the document wrapper."""
-    body = page.split("<body>", 1)[1].rsplit("</body>", 1)[0]
+    body = page.split("<body>", 1)[1].rsplit("</body>", 1)[0].replace(JS_URL, "assets/js/site.js")
     return (
         '<title>Jericho Tinimbang Portfolio</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
         f'<link rel="stylesheet" href="{FONTS}">\n<link rel="stylesheet" href="assets/css/site.css">\n'
