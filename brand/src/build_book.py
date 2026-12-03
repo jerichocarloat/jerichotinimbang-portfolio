@@ -880,7 +880,7 @@ def main():
     (ROOT / "design-system/tokens.css").write_text(TOKENS_CSS, encoding="utf-8")
     (ROOT / "design-system/tokens.json").write_text(json.dumps(TOKENS, indent=2) + "\n", encoding="utf-8")
     (ROOT / "book.html").write_text(
-        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{TITLE}</title>{FONTS}<style>{CSS}</style></head><body>{BODY}</body></html>',
+        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>{TITLE}</title>{FONTS}<style>{CSS}</style></head><body>{BODY}</body></html>',
         encoding="utf-8")
     if "--preview" in sys.argv:
         out = Path(sys.argv[sys.argv.index("--preview") + 1])

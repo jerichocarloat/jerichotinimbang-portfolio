@@ -11,10 +11,10 @@ INSTAGRAM = "https://www.instagram.com/jerichocarlo.at/"
 GITHUB = "https://github.com/jerichocarloat"
 RESUME = "RESUME_Jericho_Tinimbang_2026.pdf"
 
-HOME_TITLE = "Jericho Tinimbang, Full-stack Marketer"
+HOME_TITLE = "Jericho Tinimbang, Full-stack Marketer in Budapest"
 HOME_DESC = (
     "Full-stack marketer in Budapest. Brand strategy, identity, websites, paid media, CRM and analytics, "
-    "with case studies for McMurry & Hughes, Windward, Cerca Talent, Amber Studios, COVER, Maya and 33 Bondi."
+    "with case studies for McMurry & Hughes, Maya and 33 Bondi."
 )
 
 PAID = ("paid", "Paid work")
@@ -514,7 +514,7 @@ CASES = [
     # ------------------------------------------------------------------ Maya
     {
         "slug": "maya", "name": "Maya Business",
-        "desc": "Four CRM and growth results at Maya Business: 245 dormant borrowers reactivated, ₱219M in sales value recovered, a 33,500-member community revived and ₱467M in transactions.",
+        "desc": "CRM and growth results at Maya Business: 245 dormant borrowers reactivated, ₱219M in sales value recovered and a 33,500-member community revived.",
         "chips": [("paid", "In-house"), "Fintech", "Nov 2024 to Nov 2025"],
         "h1": ("Maya Business.", "Four problems in the data, four numbers that moved."),
         "lede": "Maya is a fintech app used by millions of small businesses across the Philippines. I ran nationwide campaigns there as Campaign Associate for the MSME segment.",

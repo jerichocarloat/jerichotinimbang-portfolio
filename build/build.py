@@ -194,22 +194,74 @@ INTRO_JS = (
 
 
 # ---------- shared chrome ----------
-def head(title: str, desc: str, path: str, og: str = "og-image.png", intro: bool = False) -> str:
+PERSON_ID = f"{SITE}/#person"
+SKILLS = ["Brand strategy", "Brand identity", "Web design", "Paid media", "CRM and lifecycle marketing", "Marketing analytics", "SQL"]
+
+
+def plain(s: str) -> str:
+    """Page copy (may hold tags and entities) as plain text for metadata."""
+    import re
+
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
+
+
+def jsonld(*nodes: dict) -> str:
+    data = {"@context": "https://schema.org", "@graph": list(nodes)}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>\n"
+
+
+def person_node(full: bool = False) -> dict:
+    node = {"@type": "Person", "@id": PERSON_ID, "name": "Jericho Tinimbang", "url": f"{SITE}/"}
+    if full:
+        node.update({
+            "alternateName": "Jericho Carlo Tinimbang", "jobTitle": "Full-stack Marketer", "description": C.HOME_DESC,
+            "image": f"{SITE}/assets/img/avatar.webp",
+            "address": {"@type": "PostalAddress", "addressLocality": "Budapest", "addressCountry": "HU"},
+            "alumniOf": {"@type": "CollegeOrUniversity", "name": "San Sebastian College Recoletos de Cavite"},
+            "knowsAbout": SKILLS, "knowsLanguage": ["en", "fil"], "sameAs": [C.LINKEDIN, C.INSTAGRAM, C.GITHUB],
+        })
+    return node
+
+
+def article_ld(name: str, headline: str, desc: str, path: str, og: str, about: str) -> str:
+    url = f"{SITE}/{path}"
+    return jsonld(
+        {"@type": "Article", "@id": f"{url}#article", "headline": headline[:110], "name": name, "description": desc, "url": url, "mainEntityOfPage": url,
+         "image": f"{SITE}/{og}", "inLanguage": "en", "about": about, "author": {"@id": PERSON_ID}, "publisher": {"@id": PERSON_ID}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Jericho Tinimbang", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": name, "item": url}]},
+        person_node(),
+    )
+
+
+def head(title: str, desc: str, path: str, og: str = "og-image.png", intro: bool = False, ld: str = "", kind: str = "website", index: bool = True, base: str = "") -> str:
     url = f"{SITE}/{path}" if path != "index.html" else f"{SITE}/"
+    robots = "index, follow, max-image-preview:large, max-snippet:-1" if index else "noindex, follow"
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(title)}</title>
+{base}<title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+<meta name="author" content="Jericho Tinimbang">
+<meta name="robots" content="{robots}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{kind}">
+<meta property="og:site_name" content="Jericho Tinimbang">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(title)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{SITE}/{og}">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -220,7 +272,7 @@ def head(title: str, desc: str, path: str, og: str = "og-image.png", intro: bool
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{CSS_URL}">
 <script>document.documentElement.classList.add('js');try{{var t=localStorage.getItem('jt-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}}catch(e){{}}{INTRO_JS if intro else ''}</script>
-</head>
+{ld}</head>
 <body>
 """
 
@@ -404,7 +456,9 @@ def case_page(c: dict, nxt: dict, prev: dict) -> str:
 </div>
 </main>
 """
-    return head(f"{c['name']} case study | Jericho Tinimbang", c["desc"], f"work-{c['slug']}.html") + nav(False) + body + footer()
+    name, path = plain(c["name"]), f"work-{c['slug']}.html"
+    ld = article_ld(f"{name} case study", plain(f"{grey} {black}"), c["desc"], path, "og-image.png", name)
+    return head(f"{name} case study | Jericho Tinimbang", c["desc"], path, ld=ld, kind="article") + nav(False) + body + footer()
 
 
 
@@ -452,7 +506,8 @@ def teardown_page(t: dict, nxt: dict, prev: dict) -> str:
 </div>
 </main>
 """
-    return head(f"{t['name']} lifecycle teardown | Jericho Tinimbang", m["desc"], t["file"], t["og"]) + nav(False) + body + footer()
+    ld = article_ld(f"{t['name']} lifecycle teardown", plain(m["h1"]), m["desc"], t["file"], t["og"], t["name"])
+    return head(f"{t['name']} lifecycle teardown | Jericho Tinimbang", m["desc"], t["file"], t["og"], ld=ld, kind="article") + nav(False) + body + footer()
 
 
 # ---------- home ----------
@@ -685,11 +740,48 @@ def home() -> str:
 </section>
 </main>
 """
-    ld = (
-        '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jericho Carlo Tinimbang","jobTitle":"Full-stack Marketer",'
-        f'"url":"{SITE}/","address":{{"@type":"PostalAddress","addressLocality":"Budapest","addressCountry":"HU"}},"sameAs":["{C.LINKEDIN}","{C.INSTAGRAM}","{C.GITHUB}"]}}</script>\n'
+    ld = jsonld(
+        {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Jericho Tinimbang", "description": C.HOME_DESC, "inLanguage": "en", "publisher": {"@id": PERSON_ID}},
+        {"@type": "ProfilePage", "@id": f"{SITE}/#profile", "url": f"{SITE}/", "name": C.HOME_TITLE, "isPartOf": {"@id": f"{SITE}/#website"}, "mainEntity": {"@id": PERSON_ID}},
+        person_node(full=True),
     )
-    return head(C.HOME_TITLE, C.HOME_DESC, "index.html", intro=True) + ld + INTRO + nav(True) + body + footer()
+    return head(C.HOME_TITLE, C.HOME_DESC, "index.html", intro=True, ld=ld, kind="profile") + INTRO + nav(True) + body + footer()
+
+
+# ---------- 404, sitemap, robots ----------
+def not_found() -> str:
+    body = f"""<main id="main">
+<section class="wrap" style="padding-block:clamp(110px,18vh,190px) clamp(40px,8vh,90px)">
+  <div class="panel pad-l center">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="h3"><span class="g">This page isn&rsquo;t here.</span><br>The work still is.</h1>
+    <p class="lead">The link may be old or mistyped. Everything lives on the home page.</p>
+    <div class="row" style="justify-content:center"><a class="btn lg dark" href="index.html">Go to the home page</a><a class="btn lg ghost" href="index.html#work" style="background:var(--card)">See the work</a></div>
+  </div>
+</section>
+</main>
+"""
+    # served by the host for any missing address, so asset and link paths are anchored to the site root
+    return head("Page not found | Jericho Tinimbang", "This page does not exist. Go to the home page to see the work.", "404.html", index=False, base='<base href="/">\n') + nav(False) + body + footer()
+
+
+def sitemap(files: list[str]) -> str:
+    import datetime
+
+    day = datetime.date.today().isoformat()
+    rows = "".join(
+        f"  <url><loc>{SITE}/{'' if f == 'index.html' else f}</loc><lastmod>{day}</lastmod><priority>{'1.0' if f == 'index.html' else '0.8'}</priority></url>\n" for f in files
+    )
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n'
+
+
+ROBOTS = f"""User-agent: *
+Allow: /
+Disallow: /build/
+Disallow: /brand/src/
+
+Sitemap: {SITE}/sitemap.xml
+"""
 
 
 def fragment(page: str) -> str:
@@ -708,6 +800,9 @@ def main() -> None:
     for i, pg in enumerate(pages):
         nxt, prev = pages[(i + 1) % len(pages)], pages[i - 1]
         out[pg["file"]] = case_page(pg, nxt, prev) if pg["kind"] == "case" else teardown_page(pg, nxt, prev)
+    out["sitemap.xml"] = sitemap(list(out))
+    out["robots.txt"] = ROBOTS
+    out["404.html"] = not_found()
     for name, text in out.items():
         (ROOT / name).write_text(text, encoding="utf-8")
         print(f"wrote {name} ({len(text) // 1024} KB)")

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /build/
+Disallow: /brand/src/
+
+Sitemap: https://jerichotinimbang.com/sitemap.xml
