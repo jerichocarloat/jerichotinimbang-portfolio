@@ -572,11 +572,14 @@ def home() -> str:
         facts = "".join(f'<div><b class="num">{a}</b><span>{b}</span></div>' for a, b in w["facts"])
         href = f'work-{w["slug"]}.html'
         wd, ht = dims(w["img"])
+        # the same live-site and code links as the case study page, so a visitor can open the real thing from the home page
+        case = next(c for c in C.CASES if c["slug"] == w["slug"])
+        plinks = "".join(f'<a class="link" href="{u}" target="_blank" rel="noopener">{label} {I["ne"]}</a>' for label, u in case.get("links", []))
         previews.append(
             f'<span class="pv-mark"></span><article class="pv{" is-dark" if w.get("dark") else ""}" style="--z:{n + 1}">'
             f'<header class="pv-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><h3 class="pv-title">{w["name"]} {chips(w["chips"])}</h3><a class="btn sm outline" href="{href}">Case study</a></header>'
             f'<a class="pv-shot" href="{href}" aria-label="{e(w["alt"])}, open the case study"><img src="assets/img/work/{w["img"]}" alt="{e(w["alt"])}" width="{wd}" height="{ht}" loading="lazy" decoding="async"></a>'
-            f'<footer class="pv-foot"><p>{w["blurb"]}</p><div class="facts-inline">{facts}</div></footer></article>'
+            f'<footer class="pv-foot"><p>{w["blurb"]}</p><div class="facts-inline">{facts}</div><div class="pv-links">{plinks}</div></footer></article>'
         )
 
     pcards = []
