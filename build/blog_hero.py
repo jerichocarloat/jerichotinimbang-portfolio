@@ -17,6 +17,10 @@ FONTS = "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;6
 COL = {"red": ("#ff0033", "#ffe1e7"), "blue": ("#0449ff", "#dfe7ff"), "green": ("#1fbf5f", "#dcf6e6"), "violet": ("#8a56ff", "#ece4ff")}
 # per post: main icon, two floating icons, a scene for the card
 SCENE = {
+    "ai-slop-word-of-the-year": ("warning", "bot", "cross", "copy"),
+    "guess-ai-models-vogue": ("eye", "users", "warning", "gallery"),
+    "eu-ai-act-labels": ("shield", "check", "bot", "copy"),
+    "google-pomelli": ("bulb", "search", "check", "gallery"),
     "dollar-shave-club": ("megaphone", "cart", "users", "video"),
     "write-the-outcome": ("bulb", "check", "cross", "copy"),
     "ga4-unassigned": ("database", "search", "warning", "chart"),
@@ -29,6 +33,7 @@ SCENE = {
 
 # floating brand tile per post: logo file in build/logos (Simple Icons, CC0) or a drawn stand-in, and its colour
 LOGO = {
+    "google-pomelli": ("google", "#4285F4"),
     "ai-overviews-clicks": ("google", "#4285F4"),
     "ga4-unassigned": ("googleanalytics", "#E37400"),
     "coca-cola-ai-christmas": ("cocacola", "#D00013"),

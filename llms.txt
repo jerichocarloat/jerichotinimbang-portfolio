@@ -37,6 +37,10 @@ Self-initiated, outside-in analyses based on published company figures.
 
 ## Blog
 
+- [“Slop” was the word of the year. Here's what it means for your brand](https://jerichotinimbang.com/blog-ai-slop-word-of-the-year.html): Why Merriam-Webster's 2025 word of the year matters to marketers, and five checks to keep AI-assisted content out of the slop pile.
+- [Guess put AI models in Vogue. Readers noticed](https://jerichotinimbang.com/blog-guess-ai-models-vogue.html): A case study of the Guess AI model ad in Vogue: what happened, why people reacted, what the survey data says about AI in ads, and four questions to ask before you use synthetic people.
+- [The EU AI Act's labelling rules, for marketers](https://jerichotinimbang.com/blog-eu-ai-act-labels.html): A plain-English guide to the EU AI Act's Article 50 transparency rules for marketing teams: chatbots, deepfakes, AI text, the exceptions, and a checklist.
+- [Google's Pomelli builds a brand profile from your website. Should you use it?](https://jerichotinimbang.com/blog-google-pomelli.html): What Google's Pomelli does, where it's available, what reviewers found, and how to use an AI brand tool without letting it decide what your brand is.
 - [Google's AI summaries cut clicks to websites nearly in half. Here's what to change](https://jerichotinimbang.com/blog-ai-overviews-clicks.html): What Pew Research found about Google's AI summaries and clicks, why it matters, and five changes to make to content and reporting.
 - [Heinz asked an AI to draw ketchup. It drew Heinz](https://jerichotinimbang.com/blog-heinz-ai-ketchup.html): A case study of Heinz's A.I. Ketchup campaign: why it worked, what the results were, and how to use AI as proof instead of as a shortcut.
 - [Coca-Cola's AI Christmas ads: what two years of backlash tell the rest of us](https://jerichotinimbang.com/blog-coca-cola-ai-christmas.html): What Coca-Cola's AI-made Christmas ads in 2024 and 2025 say about where AI fits in creative work, and how to test it before launch.

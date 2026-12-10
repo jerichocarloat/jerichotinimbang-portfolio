@@ -1,0 +1,55 @@
+{
+  "title": "Google's Pomelli builds a brand profile from your website. Should you use it?",
+  "h1": "Google's Pomelli reads your website and makes on-brand posts. I'd use it for one thing.",
+  "lead": "Pomelli is a Google Labs experiment, built with Google DeepMind and launched in October 2025. You give it your website, it builds a “Business DNA” profile of your brand, then it suggests campaigns and makes the assets. It's the clearest example yet of a tool that claims to learn a brand on its own.",
+  "desc": "What Google's Pomelli does, where it's available, what reviewers found, and how to use an AI brand tool without letting it decide what your brand is.",
+  "category": "New tools",
+  "colour": "green",
+  "read": "5 minute read",
+  "stats": [
+    [
+      "3 steps",
+      "from website to finished posts"
+    ],
+    [
+      "Oct 28",
+      "2025, launched by Google Labs"
+    ],
+    [
+      "4",
+      "countries in the first public beta"
+    ],
+    [
+      "Labs",
+      "an early Google experiment"
+    ]
+  ],
+  "sources": [
+    [
+      "Google: Create on-brand marketing content for your business with Pomelli (28 October 2025)",
+      "https://blog.google/technology/google-labs/pomelli/"
+    ],
+    [
+      "Search Engine Journal: Google Labs and DeepMind launch Pomelli AI marketing tool (29 October 2025)",
+      "https://www.searchenginejournal.com/google-labs-deepmind-launch-pomelli-ai-marketing-tool/559569/"
+    ],
+    [
+      "TechRadar: Google has a new experimental AI tool to help your SMB scale marketing fast",
+      "https://www.techradar.com/pro/google-has-a-new-experimental-gemini-ai-tool-to-help-your-smb-scale-marketing-fast"
+    ],
+    [
+      "Marketing AI Institute: hands-on with Google's new AI marketing tool",
+      "https://www.marketingaiinstitute.com/blog/new-google-ai-tool"
+    ],
+    [
+      "Social Media Today: Google's Pomelli makes AI-generated ad assets for SMBs",
+      "https://www.socialmediatoday.com/news/google-pomelli-ai-generated-ad-assets-smbs/804030/"
+    ],
+    [
+      "Digital Trends: Google Pomelli can now build your entire brand from scratch",
+      "https://www.digitaltrends.com/computing/google-pomelli-can-now-build-your-entire-brand-from-scratch/"
+    ]
+  ],
+  "note": "Launch details are from Google's announcement. Availability may have changed since: at launch it was an English public beta in the US, Canada, Australia and New Zealand, so it may not be open where you are.",
+  "og": "Pomelli reads your site and makes *posts*."
+}

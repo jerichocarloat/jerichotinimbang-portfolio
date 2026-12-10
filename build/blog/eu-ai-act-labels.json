@@ -1,0 +1,43 @@
+{
+  "title": "The EU AI Act's labelling rules, for marketers",
+  "h1": "Since 2 August 2026, some AI content in Europe needs a label. Here's what marketers need to know.",
+  "lead": "Article 50 of the EU AI Act sets transparency rules for chatbots, deepfakes and AI-generated text. Most of it applies from 2 August 2026. If you run marketing for a brand that reaches people in the EU, some of it is now your job.",
+  "desc": "A plain-English guide to the EU AI Act's Article 50 transparency rules for marketing teams: chatbots, deepfakes, AI text, the exceptions, and a checklist.",
+  "category": "Educational",
+  "colour": "blue",
+  "read": "7 minute read",
+  "stats": [
+    [
+      "2 Aug",
+      "2026, when Article 50 applies"
+    ],
+    [
+      "Art. 50",
+      "the transparency article"
+    ],
+    [
+      "3",
+      "rules marketers meet most often"
+    ],
+    [
+      "2 Dec",
+      "2026, extra time for marking by tools already on sale"
+    ]
+  ],
+  "sources": [
+    [
+      "Future of Life Institute: The EU AI Act's transparency rules, a practical guide to Article 50 (14 May 2026)",
+      "https://artificialintelligenceact.eu/transparency-rules-article-50/"
+    ],
+    [
+      "DLA Piper: The EU's new guidelines on AI transparency (10 August 2026)",
+      "https://www.dlapiper.com/en-gb/insights/publications/2026/08/the-eus-new-guidelines-on-ai-transparency"
+    ],
+    [
+      "CMS: EU AI Act transparency, real-world examples",
+      "https://cms.law/en/gbr/legal-updates/eu-ai-act-transparency-real-world-examples"
+    ]
+  ],
+  "note": "This is a marketer's summary, not legal advice. It follows the Future of Life Institute's guide and law-firm commentary on the Commission's guidelines. Check the regulation text and your own legal team before you change a campaign.",
+  "og": "Some AI content now needs a *label*."
+}
