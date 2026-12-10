@@ -2,7 +2,7 @@
   "title": "Before you cut a channel, check how much of it is hiding in Unassigned",
   "h1": "Before you cut a channel, check how much of it is hiding in GA4's Unassigned row.",
   "lead": "GA4 decides which channel a visit belongs to by reading the tags on the link. When the tags don't match its rules, the visit goes to Unassigned, and the channel that earned it looks weaker than it is.",
-  "desc": "A plain guide for CEOs and heads of marketing to GA4's Unassigned traffic: where it comes from, why it skews budget decisions, and a 30-minute audit to fix it.",
+  "desc": "A plain guide to GA4's Unassigned traffic: where it comes from, why it skews budget decisions, and a 30-minute audit to fix it.",
   "category": "Analytics",
   "colour": "violet",
   "read": "6 minute read",

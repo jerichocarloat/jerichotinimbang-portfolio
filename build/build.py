@@ -579,7 +579,7 @@ def blog_index(posts: list[dict]) -> str:
 <div class="wrap">
   <header class="case-hero">
     <a class="back" href="index.html">{I['left']} Home</a>
-    {chips([("blue", "Blog"), "For CEOs and heads of marketing"])}
+    {chips([("blue", "Blog")])}
     <h1 class="h1 mount"><span class="g">Notes on brand, web, ads and data.</span><br>What works, with the sources.</h1>
     <p class="lead mount" style="--i:1">Case studies of campaigns that worked, what changed in the tools, and methods you can use on Monday. Every number links to where it came from.</p>
   </header>
@@ -587,7 +587,7 @@ def blog_index(posts: list[dict]) -> str:
 </div>
 </main>
 """
-    return head("Blog | Jericho Tinimbang", "Weekly notes for CEOs and heads of marketing on brand, web, ads and data: case studies, tool changes and methods, with sources.", "blog.html") + nav(False) + body + footer()
+    return head("Blog | Jericho Tinimbang", "Weekly notes on brand, web, ads and data: case studies, tool changes and methods, with sources.", "blog.html") + nav(False) + body + footer()
 
 
 # ---------- home ----------
