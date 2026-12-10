@@ -1,27 +1,27 @@
 {
-  "title": "“Slop” was the word of the year. Here's what it means for your brand",
-  "h1": "Merriam-Webster's word of the year was “slop”. That should worry every marketing team.",
-  "lead": "In December 2025 Merriam-Webster picked “slop” as its word of the year, chosen from what people were actually searching. The public now has a name for low-quality AI content, and a name makes it easy to spot, mock and scroll past.",
-  "desc": "Why Merriam-Webster's 2025 word of the year matters to marketers, and five checks to keep AI-assisted content out of the slop pile.",
+  "title": "A year after “slop”, your audience is the quality check",
+  "h1": "A year after “slop”, your audience does the quality control.",
+  "lead": "Merriam-Webster named “slop” its word of the year in December 2025. In 2026 the public put the word to work. LinkedIn added a way to flag AI slop, surveys turned against AI ads, and in November viewers accused Dior of using AI with no proof at all. The audience now checks your work before your team does.",
+  "desc": "What changed in 2026 after “slop” became the word of the year: platforms, surveys and accusations, and five checks to keep AI-assisted content out of the slop pile.",
   "category": "Trending",
   "colour": "red",
   "read": "5 minute read",
   "stats": [
     [
-      "Slop",
-      "word of the year, 2025"
+      "1 year",
+      "since “slop” was the word of the year"
     ],
     [
-      "Dec 15",
-      "2025, the day it was announced"
+      "49%",
+      "of US adults view businesses' AI ads negatively"
     ],
     [
-      "1700s",
-      "first used, to mean soft mud"
+      "74%",
+      "say brands should disclose AI in ads"
     ],
     [
-      "2003",
-      "the first year it picked one word"
+      "19%",
+      "view AI ads positively"
     ]
   ],
   "sources": [
@@ -38,14 +38,22 @@
       "https://techcrunch.com/2025/12/15/merriam-webster-names-slop-the-word-of-the-year/"
     ],
     [
-      "Fortune: The word of the year is 'slop' (15 December 2025)",
-      "https://fortune.com/2025/12/15/the-word-of-the-year-is-slop-merriam-webster-says/"
-    ],
-    [
       "IBTimes: LinkedIn users criticise AI-generated content (2026)",
       "https://www.ibtimes.co.uk/linkedin-users-criticise-ai-generated-content-1832509"
+    ],
+    [
+      "Gallup: Americans aren't sold on businesses using AI in advertising (2026)",
+      "https://news.gallup.com/poll/713222/americans-aren-sold-businesses-using-ai-advertising.aspx"
+    ],
+    [
+      "Cint: 74% of U.S. consumers believe brands should disclose AI use in advertising (20 October 2026)",
+      "https://www.globenewswire.com/news-release/2026/10/20/3384820/0/en/cint-report-finds-74-of-u-s-consumers-believe-brands-should-disclose-ai-use-in-advertising.html"
+    ],
+    [
+      "Creative Bloq via Yahoo: Dior's Christmas ad faces scathing AI allegations (5 November 2026)",
+      "https://www.yahoo.com/entertainment/articles/dior-christmas-ad-faces-scathing-150000497.html"
     ]
   ],
-  "note": "The definition and selection method come from the Associated Press report of Merriam-Webster's announcement. Merriam-Webster didn't publish search figures, only that searches for the word spiked.",
-  "og": "The word of the year was *slop*."
+  "note": "The 2025 definition comes from the Associated Press report of Merriam-Webster's announcement. Survey figures are from Gallup with Bentley University (3,270 US adults, May 2026) and Cint (October 2026). The Dior coverage calls the AI use speculation, and no AI use has been shown.",
+  "og": "A year after slop, *readers* check."
 }
