@@ -35,6 +35,13 @@ Self-initiated, outside-in analyses based on published company figures.
 - [Wise lifecycle teardown](https://jerichotinimbang.com/teardown-wise.html): An outside-in lifecycle case study of Wise. 7 of their 19 million active customers were first-time senders. Where the revenue leaks and what I would test.
 - [Figma lifecycle teardown](https://jerichotinimbang.com/teardown-figma.html): Figma has 690,000 paid customers and only 15,218 above 10,000 dollars a year. An outside-in lifecycle case study of the long tail nobody in sales can afford to call.
 
+## Blog
+
+- [Dollar Shave Club's $4,500 video, and the part nobody copies](https://jerichotinimbang.com/blog-dollar-shave-club.html): A case study of the 2012 Dollar Shave Club launch video for CEOs and heads of marketing: why it worked, why the site crashed, and the launch checks it teaches.
+- [1,000 songs in your pocket: write the outcome, not the spec](https://jerichotinimbang.com/blog-write-the-outcome.html): Why Apple's iPod launch headline still teaches copy better than any framework, and a four-step method leaders can use to turn product specs into outcomes customers repeat.
+- [Before you cut a channel, check how much of it is hiding in Unassigned](https://jerichotinimbang.com/blog-ga4-unassigned.html): A plain guide for CEOs and heads of marketing to GA4's Unassigned traffic: where it comes from, why it skews budget decisions, and a 30-minute audit to fix it.
+- [Positioning starts with what customers would do without you](https://jerichotinimbang.com/blog-positioning-alternatives.html): A leader's guide to positioning using April Dunford's five components, starting with competitive alternatives, plus a one-sentence test for any team.
+
 ## Contact
 
 - [Website](https://jerichotinimbang.com/)

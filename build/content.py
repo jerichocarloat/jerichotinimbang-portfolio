@@ -640,3 +640,12 @@ TEARDOWNS = [
      "meter": (2.2, "15,218 paying more than $10K a year, 2.2% of paid customers", "690,000 paid customers"),
      "cap": "All figures from Figma Inc Q1 FY2026 published results, as of 31 March 2026. The blue segment is drawn to scale, which is the point: it is almost invisible against the base."},
 ]
+
+
+# Blog: one entry per post, newest first. Article text lives in build/blog/<slug>.json and .html.
+BLOG = [
+    {"slug": "dollar-shave-club", "date": "2026-12-10"},
+    {"slug": "write-the-outcome", "date": "2026-12-10"},
+    {"slug": "ga4-unassigned", "date": "2026-12-10"},
+    {"slug": "positioning-alternatives", "date": "2026-12-10"},
+]

@@ -9,6 +9,7 @@ Static portfolio site. No framework and no runtime dependencies: plain HTML, one
 | `index.html` | Home: hero, profile grid, selected work, capabilities, results, craft, case studies, résumé, contact |
 | `work-*.html` | Case studies: McMurry & Hughes, Windward, Cerca Talent, Amber Studios, COVER, Maya Business, 33 Bondi |
 | `teardown-wise.html`, `teardown-figma.html` | Self-initiated lifecycle teardowns |
+| `blog.html`, `blog-*.html` | Blog: articles live in `build/blog/<slug>.json` and `.html`, listed in `BLOG` in `build/content.py`. Run `python3 build/blog_og.py` for the link-preview images |
 | `RESUME_Jericho_Tinimbang_2026.pdf` | One-page résumé |
 
 ## Editing

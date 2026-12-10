@@ -285,6 +285,7 @@ def nav(home: bool) -> str:
     <a class="nav-brand" href="{p or '#top'}"><img src="assets/img/portrait-card.webp" alt="" width="60" height="60"><span>Jericho Tinimbang</span></a>
     <div class="nav-links">
       <a href="{p}#work">Work</a>
+      <a href="blog.html">Blog</a>
       <a class="opt" href="{p}#about">About</a>
       <a class="opt" href="{p}#craft">Craft</a>
       <a href="{p}#experience">R&eacute;sum&eacute;</a>
@@ -508,6 +509,84 @@ def teardown_page(t: dict, nxt: dict, prev: dict) -> str:
 """
     ld = article_ld(f"{t['name']} lifecycle teardown", plain(m["h1"]), m["desc"], t["file"], t["og"], t["name"])
     return head(f"{t['name']} lifecycle teardown | Jericho Tinimbang", m["desc"], t["file"], t["og"], ld=ld, kind="article") + nav(False) + body + footer()
+
+
+
+# ---------- blog: article text lives in build/blog/ ----------
+BLOG_COLOURS = {"red": "#ff0033", "blue": "#0449ff", "green": "#1fbf5f", "violet": "#8a56ff"}
+
+
+def blog_meta(b: dict) -> dict:
+    m = json.loads((ROOT / "build" / "blog" / f"{b['slug']}.json").read_text(encoding="utf-8"))
+    return dict(m, slug=b["slug"], date=b["date"], file=f"blog-{b['slug']}.html", og=f"og-blog-{b['slug']}.png")
+
+
+def nice_date(d: str) -> str:
+    import datetime
+
+    return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
+
+
+def blog_page(m: dict, nxt: dict) -> str:
+    article = (ROOT / "build" / "blog" / f"{m['slug']}.html").read_text(encoding="utf-8").replace("{{info}}", I["info"])
+    facts = "".join(f'<div class="fact rv"><b class="num">{e(n)}</b><span>{e(label)}</span></div>' for n, label in m.get("stats", []))
+    srcs = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in m["sources"])
+    dot = f'<span style="width:8px;height:8px;border-radius:50%;background:{BLOG_COLOURS[m["colour"]]}"></span>'
+    body = f"""<main id="main">
+<div class="wrap">
+  <header class="case-hero">
+    <a class="back" href="blog.html">{I['left']} All posts</a>
+    {chips([("", dot + e(m["category"])), e(nice_date(m["date"])), e(m["read"])])}
+    <h1 class="h1 long mount">{e(m['h1'])}</h1>
+    <p class="lead mount" style="--i:1">{m['lead']}</p>
+    <p class="byline mount" style="--i:1"><img src="assets/img/avatar.webp" alt="" width="56" height="56">By Jericho Tinimbang &#183; Full-stack Marketer</p>
+  </header>
+  {f'<div class="facts" data-stagger>{facts}</div>' if facts else ''}
+  {article}
+  {note(e(m['note']))}
+  <section class="sec">
+    <div class="chapter"><div class="chapter-h"><p class="eyebrow">Sources</p></div><div class="chapter-b"><ul class="rv">{srcs}</ul></div></div>
+  </section>
+  <section class="sec">
+    <div class="panel pad-l center bel-zone">
+      {bels(bel("Megaphone", 6, 14, 100, .22, 12, -8), bel("Spark trio", 86, 12, 80, .28, -10, 8), bel("Paper plane", 82, 66, 72, .12, 10, -4, small=0))}
+      <h2 class="h3">One post a week, for people who run marketing.</h2>
+      <p class="lead" style="max-width:56ch">I write about brand, web, ads and data, with the sources. Follow along on LinkedIn, or get in touch if your team needs someone who does all four.</p>
+      <div class="row" style="justify-content:center"><a class="btn lg dark" href="{C.LINKEDIN}" target="_blank" rel="noopener">Follow on LinkedIn {I['ne']}</a><a class="btn lg ghost" href="index.html#contact" style="background:var(--card)">Get in touch</a></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="next" data-stagger>
+      <a class="rv" href="blog.html"><span class="eyebrow">Blog</span><span class="h3">All posts</span></a>
+      <a class="go rv" href="{nxt['file']}"><span class="eyebrow">Next post</span><span class="h3">{e(nxt['title'])}</span></a>
+    </div>
+  </section>
+</div>
+</main>
+"""
+    ld = article_ld(m["title"], m["h1"], m["desc"], m["file"], m["og"], m["category"]).replace('"inLanguage"', f'"datePublished":"{m["date"]}","inLanguage"', 1)
+    return head(f"{m['title']} | Jericho Tinimbang", m["desc"], m["file"], m["og"], ld=ld, kind="article") + nav(False) + body + footer()
+
+
+def blog_index(posts: list[dict]) -> str:
+    cards = "".join(
+        f'<a class="tcard rv blog-card" href="{p["file"]}"><div class="chips"><span class="chip"><span style="width:8px;height:8px;border-radius:50%;background:{BLOG_COLOURS[p["colour"]]}"></span>{e(p["category"])}</span><span class="chip line">{e(nice_date(p["date"]))}</span><span class="chip line">{e(p["read"])}</span></div>'
+        f'<h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p><span class="tiny">Read the post {I["right"]}</span></a>'
+        for p in posts
+    )
+    body = f"""<main id="main">
+<div class="wrap">
+  <header class="case-hero">
+    <a class="back" href="index.html">{I['left']} Home</a>
+    {chips([("blue", "Blog"), "For CEOs and heads of marketing"])}
+    <h1 class="h1 mount"><span class="g">Notes on brand, web, ads and data.</span><br>What works, with the sources.</h1>
+    <p class="lead mount" style="--i:1">Case studies of campaigns that worked, what changed in the tools, and methods you can use on Monday. Every number links to where it came from.</p>
+  </header>
+  <div class="grid-2 blog-grid" data-stagger>{cards}</div>
+</div>
+</main>
+"""
+    return head("Blog | Jericho Tinimbang", "Weekly notes for CEOs and heads of marketing on brand, web, ads and data: case studies, tool changes and methods, with sources.", "blog.html") + nav(False) + body + footer()
 
 
 # ---------- home ----------
@@ -787,6 +866,7 @@ def llms() -> str:
     tears = "\n".join(
         f"- [{t['name']} lifecycle teardown]({SITE}/{t['file']}): " + json.loads((ROOT / "build" / "teardowns" / f"{t['slug']}.json").read_text(encoding="utf-8"))["desc"] for t in C.TEARDOWNS
     )
+    blog = "\n".join(f"- [{m['title']}]({SITE}/{m['file']}): {m['desc']}" for m in (blog_meta(b) for b in C.BLOG))
     loc, edu, lang = C.NOTES[0], C.NOTES[1], C.NOTES[2]
     facts = f"- Role: Full-stack Marketer.\n- Location: {plain(loc[1])}. {plain(loc[2])}\n- Education: {plain(edu[1])}. {plain(edu[2])}\n- Languages: {plain(lang[1])}."
     return f"""# Jericho Tinimbang
@@ -815,6 +895,10 @@ Self-initiated concepts made to show the full process. They were not commissione
 Self-initiated, outside-in analyses based on published company figures.
 
 {tears}
+
+## Blog
+
+{blog}
 
 ## Contact
 
@@ -851,6 +935,10 @@ def main() -> None:
     for i, pg in enumerate(pages):
         nxt, prev = pages[(i + 1) % len(pages)], pages[i - 1]
         out[pg["file"]] = case_page(pg, nxt, prev) if pg["kind"] == "case" else teardown_page(pg, nxt, prev)
+    posts = [blog_meta(b) for b in C.BLOG]
+    out["blog.html"] = blog_index(posts)
+    for i, m in enumerate(posts):
+        out[m["file"]] = blog_page(m, posts[(i + 1) % len(posts)])
     out["sitemap.xml"] = sitemap(list(out))
     out["robots.txt"] = ROBOTS
     out["llms.txt"] = llms()
