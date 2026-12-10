@@ -644,6 +644,10 @@ TEARDOWNS = [
 
 # Blog: one entry per post, newest first. Article text lives in build/blog/<slug>.json and .html.
 BLOG = [
+    {"slug": "cyber-week-ai-shoppers", "date": "2026-12-10"},
+    {"slug": "search-console-ai-report", "date": "2026-12-10"},
+    {"slug": "chatgpt-ads-first-year", "date": "2026-12-10"},
+    {"slug": "dior-ai-accusation", "date": "2026-12-10"},
     {"slug": "ai-slop-word-of-the-year", "date": "2026-12-10"},
     {"slug": "guess-ai-models-vogue", "date": "2026-12-10"},
     {"slug": "eu-ai-act-labels", "date": "2026-12-10"},

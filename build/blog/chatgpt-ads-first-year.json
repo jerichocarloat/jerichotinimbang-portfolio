@@ -1,0 +1,51 @@
+{
+  "title": "ChatGPT ads, ten months in",
+  "h1": "ChatGPT ads, ten months in: what the numbers actually show.",
+  "lead": "OpenAI started testing ads in ChatGPT on 9 February 2026. Ten months later there are self-serve tools, launches in more countries and a handful of case studies. The results so far range from a 75% lower cost per sign-up to a test with no sales at all.",
+  "desc": "A review of ChatGPT ads after ten months: who sees them, what OpenAI's case studies show, what independent tests found, and how to run a fair first test.",
+  "category": "New tools",
+  "colour": "green",
+  "read": "6 minute read",
+  "stats": [
+    [
+      "~75%",
+      "lower cost per sign-up in an OpenAI case study"
+    ],
+    [
+      "0.6%",
+      "click-through in one agency test, no sales"
+    ],
+    [
+      "93%",
+      "of one brand's ad visitors were new"
+    ],
+    [
+      "9 Feb",
+      "2026: the first US test"
+    ]
+  ],
+  "sources": [
+    [
+      "OpenAI: Testing ads in ChatGPT (9 February 2026, with updates on 26 March and 11 August 2026)",
+      "https://openai.com/index/testing-ads-in-chatgpt/"
+    ],
+    [
+      "OpenAI: New ways to buy ChatGPT ads (5 May 2026)",
+      "https://openai.com/index/new-ways-to-buy-chatgpt-ads/"
+    ],
+    [
+      "OpenAI: Flipsnack customer story (5 November 2026)",
+      "https://openai.com/ads/customers/flipsnack/"
+    ],
+    [
+      "PPC.io: ChatGPT Ads, early results and what a click costs (2026)",
+      "https://ppc.io/blog/chatgpt-ads"
+    ],
+    [
+      "Similarweb: ChatGPT ad stats in 2026 (15 June 2026)",
+      "https://www.similarweb.com/blog/marketing/advertising/chatgpt-ad-stats/"
+    ]
+  ],
+  "note": "Flipsnack's results are OpenAI's own customer story, comparing one week before with one week after a change in both objective and bidding. The Choice OMG test is as reported by PPC.io, citing MediaPost. The Portland Leather figure was measured by Triple Whale and quoted by OpenAI, as reported by PPC.io.",
+  "og": "ChatGPT ads, *ten months* in."
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Google now shows your clicks from AI Overviews",
+  "h1": "Google now shows your clicks from AI Overviews. Here's how to read them.",
+  "lead": "Since 1 December 2026, Search Console's generative AI report shows clicks and click-through rate from AI Overviews and AI Mode, not only impressions. For the first time, you can see what Google's AI answers do to your own traffic.",
+  "desc": "A guide to Google Search Console's Generative AI performance report: what it covers, what changed on 1 December 2026, and four questions to answer with it this week.",
+  "category": "Educational",
+  "colour": "blue",
+  "read": "5 minute read",
+  "stats": [
+    [
+      "1 Dec",
+      "clicks and CTR added to the AI report"
+    ],
+    [
+      "2",
+      "features covered: AI Overviews and AI Mode"
+    ],
+    [
+      "18 May",
+      "earliest AI data in the API"
+    ],
+    [
+      "8% vs 15%",
+      "click rate with and without an AI summary (Pew)"
+    ]
+  ],
+  "sources": [
+    [
+      "Google Search Central: Introducing Search Generative AI performance reports in Search Console (3 June 2026)",
+      "https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports"
+    ],
+    [
+      "Google Search Central: Deeper insights into your Search generative AI and property group performance (1 December 2026)",
+      "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights"
+    ],
+    [
+      "Google Search Central: Generative AI performance data in the Search Console API (9 December 2026)",
+      "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms"
+    ],
+    [
+      "Search Console Help: Generative AI performance report (Search)",
+      "https://support.google.com/webmasters/answer/16984139"
+    ],
+    [
+      "Pew Research Center: Google users are less likely to click on links when an AI summary appears (22 July 2025)",
+      "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/"
+    ]
+  ],
+  "note": "Report details from Google's own blog posts and help page. Google says the AI query groups card is rolling out gradually. Search Labs experiments and the Gemini app aren't included in the report.",
+  "og": "See your clicks from *AI Overviews*."
+}

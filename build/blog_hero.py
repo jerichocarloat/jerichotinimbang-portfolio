@@ -17,6 +17,10 @@ FONTS = "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;6
 COL = {"red": ("#ff0033", "#ffe1e7"), "blue": ("#0449ff", "#dfe7ff"), "green": ("#1fbf5f", "#dcf6e6"), "violet": ("#8a56ff", "#ece4ff")}
 # per post: main icon, two floating icons, a scene for the card
 SCENE = {
+    "cyber-week-ai-shoppers": ("cart", "bot", "users", "chart"),
+    "search-console-ai-report": ("search", "eye", "up", "serp"),
+    "chatgpt-ads-first-year": ("megaphone", "bot", "coin", "chat"),
+    "dior-ai-accusation": ("eye", "warning", "shield", "video"),
     "ai-slop-word-of-the-year": ("warning", "bot", "cross", "copy"),
     "guess-ai-models-vogue": ("eye", "users", "warning", "gallery"),
     "eu-ai-act-labels": ("shield", "check", "bot", "copy"),
@@ -33,6 +37,7 @@ SCENE = {
 
 # floating brand tile per post: logo file in build/logos (Simple Icons, CC0) or a drawn stand-in, and its colour
 LOGO = {
+    "search-console-ai-report": ("google", "#4285F4"),
     "google-pomelli": ("google", "#4285F4"),
     "ai-overviews-clicks": ("google", "#4285F4"),
     "ga4-unassigned": ("googleanalytics", "#E37400"),

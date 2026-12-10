@@ -1,0 +1,39 @@
+{
+  "title": "A third of Cyber Week website visits weren't human",
+  "h1": "Cyber Week 2026: a third of your website visitors weren't people.",
+  "lead": "Salesforce's Cyber Week numbers came out on 3 December. AI and agents influenced $77.5 billion of global online sales, and nearly one in three visits to brand websites came from non-human traffic. Your website now has two audiences.",
+  "desc": "What Salesforce and Shopify's Cyber Week 2026 data says about AI shoppers and agents visiting brand websites, and five checks to make your site readable by both people and machines.",
+  "category": "Trending",
+  "colour": "red",
+  "read": "5 minute read",
+  "stats": [
+    [
+      "$77.5B",
+      "of Cyber Week sales influenced by AI and agents"
+    ],
+    [
+      "~1 in 3",
+      "brand site visits were non-human traffic"
+    ],
+    [
+      "6.6x",
+      "more orders from AI channels on Shopify"
+    ],
+    [
+      "$352.4B",
+      "global Cyber Week online sales"
+    ]
+  ],
+  "sources": [
+    [
+      "Salesforce: The First Agentic Holiday Season (3 December 2026)",
+      "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/"
+    ],
+    [
+      "Shopify: Shopify merchants power $18.1 billion in sales over Black Friday Cyber Monday (1 December 2026)",
+      "https://www.shopify.com/news/bfcm-data-2026"
+    ]
+  ],
+  "note": "Salesforce's figures come from its own research using first- and third-party data and market assumptions, across 1.5 billion shoppers in 89 countries, 24 to 30 November 2026. Salesforce doesn't define \"influenced\". Shopify's figures are approximate and unaudited, and Shopify doesn't publish absolute AI traffic numbers.",
+  "og": "A third of your visitors *weren't human*."
+}
