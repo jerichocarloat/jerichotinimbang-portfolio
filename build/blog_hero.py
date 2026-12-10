@@ -27,6 +27,34 @@ SCENE = {
     "coca-cola-ai-christmas": ("megaphone", "calendar", "eye", "video"),
 }
 
+# floating brand tile per post: logo file in build/logos (Simple Icons, CC0) or a drawn stand-in, and its colour
+LOGO = {
+    "ai-overviews-clicks": ("google", "#4285F4"),
+    "ga4-unassigned": ("googleanalytics", "#E37400"),
+    "coca-cola-ai-christmas": ("cocacola", "#D00013"),
+    "klarna-ai-assistant": ("klarna", "#0B051D"),
+    "write-the-outcome": ("apple", "#1a1a1a"),
+    "heinz-ai-ketchup": ("@bottle", "#ff0033"),
+    "dollar-shave-club": ("@razor", "#0449ff"),
+}
+DRAWN = {
+    "@bottle": '<path d="M9.2 1h5.6v3.2l1.6 2.6c.7 1.1 1 2.3 1 3.6V21a2 2 0 0 1-2 2H8.6a2 2 0 0 1-2-2V10.4c0-1.3.3-2.5 1-3.6l1.6-2.6z" fill="C"/><rect x="8.6" y="11" width="6.8" height="6" rx="1.2" fill="#fff"/><rect x="9" y="0" width="6" height="2.2" rx=".8" fill="#1a1a1a"/>',
+    "@razor": '<rect x="3" y="2" width="18" height="6" rx="2" fill="C"/><rect x="5" y="4" width="14" height="1.4" rx=".7" fill="#fff"/><rect x="10.5" y="8" width="3" height="14" rx="1.5" fill="#1a1a1a"/>',
+}
+
+
+def logo(slug, size):
+    if slug not in LOGO:
+        return ""
+    name, col = LOGO[slug]
+    if name.startswith("@"):
+        inner = DRAWN[name].replace('"C"', f'"{col}"')
+    else:
+        import re
+        svg = (ROOT / "build" / "logos" / f"{name}.svg").read_text(encoding="utf-8")
+        inner = "".join(f'<path d="{d}" fill="{col}"/>' for d in re.findall(r'<path d="([^"]+)"', svg))
+    return f'<svg aria-hidden="true" width="{size}" height="{size}" viewBox="0 0 24 24">{inner}</svg>'
+
 
 def ic(name, size):
     return f'<svg aria-hidden="true" width="{size}" height="{size}" viewBox="0 0 240 240">{I[name]}</svg>'
@@ -35,7 +63,7 @@ def ic(name, size):
 def card(kind, c):
     line = lambda w, col="#e6e6e6", h=16: f'<div style="height:{h}px;width:{w}%;border-radius:99px;background:{col}"></div>'
     if kind == "serp":
-        return (f'<div class="box" style="background:{COL["blue"][1]}"><div class="tag">AI summary</div>{line(92, "#9fb6ff")}{line(80, "#9fb6ff")}{line(64, "#9fb6ff")}</div>'
+        return (f'<div class="box" style="background:{COL["blue"][1]}"><div class="tag" style="align-self:end">AI summary</div>{line(92, "#9fb6ff")}{line(80, "#9fb6ff")}{line(64, "#9fb6ff")}</div>'
                 + "".join(f'<div class="res">{line(40, c, 14)}{line(86)}{line(70)}</div>' for _ in range(2)))
     if kind == "chat":
         b = lambda me, w: f'<div style="align-self:{"end" if me else "start"};width:{w}%;padding:18px;border-radius:22px;background:{c if me else "#f2f2f2"}">{line(90, "#ffffff" if me else "#d6d6d6", 12)}<div style="height:10px"></div>{line(60, "#ffffff" if me else "#d6d6d6", 12)}</div>'
@@ -80,6 +108,7 @@ body{{margin:0;width:1600px;height:900px;background:{soft};font-family:'Instrume
 <div class="tile" style="right:700px;top:520px;transform:rotate(-8deg)">{ic(main, 130)}</div>
 <div class="tile" style="right:90px;top:560px;transform:rotate(7deg)">{ic(f1, 120)}</div>
 <div class="tile" style="right:380px;top:640px;width:150px;height:150px;border-radius:36px;transform:rotate(-4deg)">{ic(f2, 92)}</div>
+{f'<div class="tile logo" style="right:735px;top:150px;width:176px;height:176px;border-radius:42px;transform:rotate(7deg)">{logo(b["slug"], 140 if b["slug"] == "coca-cola-ai-christmas" else 104)}</div>' if b["slug"] in LOGO else ""}
 </body></html>"""
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
         f.write(page)
