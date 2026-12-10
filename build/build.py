@@ -673,8 +673,8 @@ def home() -> str:
 <section class="wrap" id="work">
   <div class="center bel-zone" style="padding-block:clamp(56px,9vw,120px) 0">
     {bels(bel("Pen nib", 5, 12, 118, .22, 14, -10), bel("Browser", 84.5, 6, 128, .3, -10, 8), bel("Megaphone", 4, 88, 80, .08, 12, -6, small=0), bel("Line chart", 89, 87, 76, .08, -8, 4, small=0))}
-    <h2 class="h2"><span class="g">Five brands.</span><br>Strategy to working site.</h2>
-    <p class="lead">One paid engagement and four pitch concepts. Each one starts with the positioning and ends with a site you can click through.</p>
+    <h2 class="h2"><span class="g">Six brands.</span><br>Strategy to working site.</h2>
+    <p class="lead">One paid engagement, one paid trial and four pitch concepts. Each one starts with the positioning and ends with a site you can click through.</p>
   </div>
   <div class="previews">{''.join(previews)}</div>
 </section>
@@ -780,7 +780,7 @@ def sitemap(files: list[str]) -> str:
 
 def llms() -> str:
     """Plain-text summary for AI tools (llmstxt.org layout). Every line restates something already on the pages."""
-    roles = {"mcmurry-hughes": "paid client engagement, 2026", "maya": "in-house role, 2024 to 2025", "33-bondi": "agency role, 2025 to 2026"}
+    roles = {"mcmurry-hughes": "paid client engagement, 2026", "cs-septic": "paid trial, 2026", "maya": "in-house role, 2024 to 2025", "33-bondi": "agency role, 2025 to 2026"}
     line = lambda c: f"- [{plain(c['name'])}]({SITE}/work-{c['slug']}.html): {c['desc']}"  # noqa: E731
     work = "\n".join(f"- [{plain(c['name'])}]({SITE}/work-{c['slug']}.html) ({roles[c['slug']]}): {c['desc']}" for c in C.CASES if c["slug"] in roles)
     pitches = "\n".join(line(c) for c in C.CASES if c["slug"] not in roles)

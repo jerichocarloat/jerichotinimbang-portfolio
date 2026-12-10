@@ -19,6 +19,7 @@ HOME_DESC = (
 
 PAID = ("paid", "Paid work")
 PITCH = ("blue", "Pitch concept")
+TRIAL = ("paid", "Paid trial")
 
 # ---------- home: selected work ----------
 WORK = [
@@ -27,6 +28,12 @@ WORK = [
         "blurb": "Brand strategy, a 92-page brand book and the website, now live at mcmurry-hughes.com, for an outside recruiting desk in San Jos&eacute;, Costa Rica.",
         "facts": [("92", "brand book pages"), ("Live", "website"), ("0", "external dependencies")],
         "img": "mh-site-d0.webp", "alt": "McMurry & Hughes home page", "url": "mcmurry-hughes.com",
+    },
+    {
+        "slug": "cs-septic", "name": "CS Septic &amp; Services", "chips": [TRIAL, "Home services", "2026"],
+        "blurb": "A paid trial: a one-page site for a South Carolina septic contractor, built so a worried homeowner can understand the problem and call in under a minute.",
+        "facts": [("9", "sections"), ("6", "services on one diagram"), ("1", "action: call")],
+        "img": "cs-site-d0.webp", "alt": "CS Septic & Services home page", "url": "cs septic · home",
     },
     {
         "slug": "windward", "name": "Windward Recruiting", "chips": [PITCH, "Executive search", "2026"],
@@ -340,6 +347,41 @@ CASES = [
         ],
     },
     # ------------------------------------------------------------------ Windward
+    {
+        "slug": "cs-septic", "name": "CS Septic &amp; Services",
+        "desc": "Paid trial: a one-page website for CS Septic & Services, a septic repair and installation contractor in South Carolina, built around one action: call.",
+        "chips": [TRIAL, "Home services", "2026"],
+        "h1": ("CS Septic &amp; Services.", "A straight answer, one call away."),
+        "lede": "A paid trial: the home page for a South Carolina septic contractor. Nobody browses a septic site for fun. People land on it with a backup, a smell or an alarm going off, so every section is there to explain the problem plainly and get them on the phone.",
+        "links": [("Open the live preview", "https://jerichocarloat.github.io/cs-septic-demo/"), ("View the code", "https://github.com/jerichocarloat/cs-septic-demo")],
+        "hero": ("cs-site-d0.webp", "CS Septic & Services home page", "cs septic · home"),
+        "meta": [("Role", "Strategy, copy, design, build"), ("Scope", "Home page"), ("Type", "Paid trial"), ("Stack", "Static HTML, CSS and one script")],
+        "facts": [("9", "sections"), ("6", "services, one diagram"), ("5", "warning signs"), ("4", "steps from call to fixed")],
+        "chapters": [
+            {"eyebrow": "The strategy", "title": "Worried people <span class=\"g\">want a straight answer.</span>", "blocks": [
+                ("p", "A septic problem is stressful, smelly and hidden underground. The homeowner does not know what is wrong, what it will cost or whether the contractor will be honest about either. So the page leads with trust and plain English, not with jargon or a price list.",
+                 "There is one action, and it repeats: call. The phone number sits in the header, the hero, after the services and in the footer, and a short estimate form is there for anyone who would rather type than talk. Proof comes first: licensed and insured, a local crew and fast response, said in the first screen."),
+                ("gallery", [("cs-site-x3.webp", "Five signs it is time to call"), ("cs-site-d1.webp", "Four steps from first call to fixed")]),
+            ]},
+            {"eyebrow": "The idea", "title": "Show what&rsquo;s <span class=\"g\">under the lawn.</span>", "blocks": [
+                ("p", "Most homeowners have never seen their septic system. The centre of the page is a cross-section of one, from the house to the tank to the drain field. Pick any of the six services and the diagram lights up the part of the system that service works on, so &ldquo;drain field&rdquo; or &ldquo;lift station&rdquo; stops being a word and becomes a place in your yard."),
+                ("gallery", [("cs-site-x1.webp", "Interactive septic system cross-section, drain fields selected"), ("cs-site-x2.webp", "Six services, lid to drain field")]),
+            ]},
+            {"eyebrow": "The website", "title": "One page, <span class=\"g\">built to be called from.</span>", "blocks": [
+                ("p", "Nine sections in the order a worried homeowner asks their questions: who are you, what is happening in my yard, can you fix it, how do I know it is serious, what happens next, can I trust you, and how do I reach you."),
+                ("ul", [
+                    "Plain HTML, CSS and one script, with no build step. The look uses an off-white page, near-black ink and one lime accent, General Sans headlines and Inter for text.",
+                    "The system diagram, icons and floating hero cards were drawn for this site.",
+                    "Smooth scrolling and scroll reveals, all switched off for visitors who prefer reduced motion.",
+                    "A one-minute estimate form that checks for a name and a phone number before it sends.",
+                ]),
+                ("swatches", [("Lime", "#DDF247", "#111311"), ("Ink", "#111311", "#fff"), ("Paper", "#F3F3EF", "#111311"), ("Panel", "#1B1E1A", "#fff"), ("Green", "#2F5D2B", "#fff")]),
+                ("gallery", [("cs-site-d2.webp", "Estimate form and call button")]),
+                ("phone", "cs-site-ph.webp", "CS Septic & Services home page on a phone", "#f3f3ef"),
+                ("note", "<b>Paid trial.</b> I was paid to make this home page as a trial project for CS Septic &amp; Services. The phone number is a placeholder, and the ratings and reviews are sample content for the business to replace with its own, so no results are claimed for it. The layout follows a template I used as the visual reference."),
+            ]},
+        ],
+    },
     {
         "slug": "windward", "name": "Windward Recruiting",
         "desc": "Pitch concept: brand strategy, an 80-page brand book and a 58-page website for Windward Recruiting, an executive search firm in wealth management.",
