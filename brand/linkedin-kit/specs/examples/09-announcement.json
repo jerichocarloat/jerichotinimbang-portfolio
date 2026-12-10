@@ -1,0 +1,21 @@
+{
+  "slug": "09-announcement",
+  "pillar": "Update",
+  "caption": "I'm open to marketing roles, in Budapest or remote.\n\nWhat I do: brand, web, paid media, CRM and analytics. I plan the work, make it and measure it myself.\n\nRecent work: a brand and website for a recruiting firm, paid media for Australian clients at 33 Bondi, and CRM at Maya Business.\n\nIf you're hiring, or know someone who is, my work is at jerichotinimbang.com",
+  "slides": [
+    {
+      "template": "announcement",
+      "headline": "Open to\nmarketing\n*roles.*",
+      "body": "Budapest or remote. Brand, web, paid media,\nCRM and analytics. Residence permit to 2030.",
+      "elements": [
+        "Open to work",
+        "Globe",
+        {
+          "name": "Hello",
+          "rot": 8
+        }
+      ],
+      "alt": "Open to marketing roles. Budapest or remote. Brand, web, paid media, CRM and analytics."
+    }
+  ]
+}

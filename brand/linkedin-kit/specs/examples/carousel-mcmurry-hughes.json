@@ -1,0 +1,61 @@
+{
+  "slug": "carousel-mcmurry-hughes",
+  "pillar": "Case study",
+  "caption": "I built a brand and a website for a recruiting firm in Costa Rica. Here is the whole job in six slides.\n\nMcMurry & Hughes is an outside recruiting desk in San José. They hire for employers in Europe and North America.\n\nThe brief was a brand that could win trust before the first call. So the strategy came first, and everything else was built to prove one sentence.\n\nSwipe through for the strategy, the brand book and the site.\n\nFull case study: jerichotinimbang.com",
+  "slides": [
+    {
+      "template": "carousel-cover",
+      "tag": "Paid work",
+      "kicker": "McMurry & Hughes.",
+      "headline": "A brand that shows\nthe market before\nit asks for *anything*.",
+      "alt": "Case study cover: McMurry and Hughes. A brand that shows the market before it asks for anything."
+    },
+    {
+      "template": "carousel-slide",
+      "accent": "red",
+      "headline": "The strategy fits\nin *one line*.",
+      "body": "We work outside the market our clients\nalready search. Everything else in the brand\nbook follows from that sentence.",
+      "quote": "The people you’re looking for\naren’t always where you look.",
+      "alt": "Slide 2: The strategy fits in one line. We work outside the market our clients already search."
+    },
+    {
+      "template": "carousel-slide",
+      "accent": "blue",
+      "headline": "One book holds\n*every* decision.",
+      "body": "92 pages: positioning, a six-step offer ladder, tone of voice, a logo system in eight variants, colour, type and four graphic devices.",
+      "elements": [
+        "Layers",
+        "Swatches"
+      ],
+      "alt": "Slide 3: One book holds every decision. A 92-page brand book."
+    },
+    {
+      "template": "carousel-slide",
+      "accent": "green",
+      "headline": "The site does the\n*selling*.",
+      "body": "Hand-written HTML, CSS and JavaScript, no framework. It has a services builder and a cost-of-an-open-role calculator.",
+      "elements": [
+        "Browser",
+        "Cursor"
+      ],
+      "alt": "Slide 4: The site does the selling. Hand-written code with a services builder and a calculator."
+    },
+    {
+      "template": "carousel-slide",
+      "accent": "violet",
+      "headline": "It holds\n*everywhere*.",
+      "body": "Templates for proposals, client documents, presentations, LinkedIn and stationery, so the identity survives the day after launch.",
+      "elements": [
+        "Window stack",
+        "Spark"
+      ],
+      "alt": "Slide 5: It holds everywhere. Templates for proposals, documents, presentations, LinkedIn and stationery."
+    },
+    {
+      "template": "end-card",
+      "question": "Hiring a\nmarketer?",
+      "ask": "Let’s talk\nabout the role.",
+      "alt": "Hiring a marketer? Let's talk about the role. jerichotinimbang.com"
+    }
+  ]
+}

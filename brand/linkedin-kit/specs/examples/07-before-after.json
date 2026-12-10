@@ -1,0 +1,15 @@
+{
+  "slug": "07-before-after",
+  "pillar": "Teardown",
+  "caption": "Same offer. Clearer ask.\n\nThe first line could belong to any company in any industry. The second tells one reader what they get, what it costs and when.\n\nA quick test for your own headline: cover the logo. Could a competitor run it unchanged? If yes, it isn't finished.",
+  "slides": [
+    {
+      "template": "before-after",
+      "headline": "Same offer. *Clearer* ask.",
+      "accent": "blue",
+      "before": "Unlock seamless synergies\nwith our best-in-class\nend-to-end solution.",
+      "after": "See who you could hire\noutside your usual search.\nOne page, free, this week.",
+      "alt": "Before: Unlock seamless synergies with our best-in-class end-to-end solution. After: See who you could hire outside your usual search. One page, free, this week."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+:root {
+  --jt-red: #ff0033;
+  --jt-blue: #0449ff;
+  --jt-green: #1fbf5f;
+  --jt-violet: #8a56ff;
+  --jt-yellow: #ffc233;
+  --jt-orange: #ff7a00;
+  --jt-pink: #ff7ab8;
+  --jt-sky: #35c2ff;
+  --jt-ink: #1a1a1a;
+  --jt-paper: #ffffff;
+  --jt-panel: #f5f5f5;
+  --jt-copy: #4d4d4d;
+  --jt-grey: #808080;
+  --jt-tint-red: #ffd6de;
+  --jt-tint-blue: #d6e0ff;
+  --jt-tint-green: #d3f4e0;
+  --jt-tint-violet: #e6dcff;
+  --jt-tint-yellow: #fff0c7;
+  --jt-sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --jt-serif: 'Instrument Serif', Georgia, serif;
+  --jt-post-w: 1080px;
+  --jt-post-h: 1350px;
+  --jt-margin: 72px;
+  --jt-radius-card: 36px;
+  --jt-radius-button: 24px;
+  --jt-track-display: -0.04em;
+}
+[data-ground="paper"] { --bg: #ffffff; --fg: #1a1a1a; --copy: #4d4d4d; --mute: #808080; --card: #f5f5f5; --accent: #ff0033; }
+[data-ground="panel"] { --bg: #f5f5f5; --fg: #1a1a1a; --copy: #4d4d4d; --mute: #808080; --card: #ffffff; --accent: #8a56ff; }
+[data-ground="ink"] { --bg: #1a1a1a; --fg: #ffffff; --copy: #b3b3b3; --mute: #909090; --card: #2b2b2b; --accent: #ffc233; }
+[data-ground="blue"] { --bg: #0449ff; --fg: #ffffff; --copy: #ffffff; --mute: #b9c8ff; --card: #033ad0; --accent: #ffc233; }
+[data-ground="red"] { --bg: #ff0033; --fg: #ffffff; --copy: #ffffff; --mute: #ffc2cc; --card: #d6002b; --accent: #ffc233; }
+[data-ground="violet"] { --bg: #8a56ff; --fg: #ffffff; --copy: #ffffff; --mute: #e3d6ff; --card: #7343e6; --accent: #ffc233; }
+[data-ground="green"] { --bg: #1fbf5f; --fg: #1a1a1a; --copy: #1a1a1a; --mute: #0b5c2b; --card: #48d483; --accent: #ffffff; }
+[data-ground="yellow"] { --bg: #ffc233; --fg: #1a1a1a; --copy: #1a1a1a; --mute: #6b5200; --card: #ffd670; --accent: #ff0033; }
+[data-ground="tint-violet"] { --bg: #e6dcff; --fg: #1a1a1a; --copy: #4d4d4d; --mute: #6f55b5; --card: #ffffff; --accent: #8a56ff; }
+[data-ground="tint-blue"] { --bg: #d6e0ff; --fg: #1a1a1a; --copy: #4d4d4d; --mute: #3f5cc0; --card: #ffffff; --accent: #0449ff; }
+[data-ground="tint-green"] { --bg: #d3f4e0; --fg: #1a1a1a; --copy: #4d4d4d; --mute: #1f7a45; --card: #ffffff; --accent: #0449ff; }
+[data-ground="tint-red"] { --bg: #ffd6de; --fg: #1a1a1a; --copy: #4d4d4d; --mute: #b3324d; --card: #ffffff; --accent: #ff0033; }
+[data-ground="tint-yellow"] { --bg: #fff0c7; --fg: #1a1a1a; --copy: #4d4d4d; --mute: #7a5f00; --card: #ffffff; --accent: #ff0033; }

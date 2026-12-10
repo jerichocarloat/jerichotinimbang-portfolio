@@ -1,0 +1,21 @@
+{
+  "slug": "02-number",
+  "pillar": "Proof",
+  "caption": "38% more qualified leads. 34% lower cost for each one. Same budget.\n\nAt 33 Bondi I restructured Google Search and Performance Max for a client spending USD 16K a month. Leads went from 104 to 144 a month and cost per acquisition fell from USD 168 to USD 111.\n\nNothing clever. The account was paying for searches that were never going to buy, so I stopped paying for them.\n\nThe full write-up is on my site: jerichotinimbang.com",
+  "slides": [
+    {
+      "template": "number",
+      "figure": "+38%",
+      "statement": "more qualified leads,\nwhile the cost of each\none fell 34%.",
+      "source": "33 Bondi, 2026",
+      "elements": [
+        "Growth arrow",
+        {
+          "name": "Burst 12",
+          "rot": 12
+        }
+      ],
+      "alt": "Plus 38 percent more qualified leads, while the cost of each one fell 34 percent. 33 Bondi, 2026."
+    }
+  ]
+}

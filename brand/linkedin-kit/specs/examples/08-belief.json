@@ -1,0 +1,12 @@
+{
+  "slug": "08-belief",
+  "pillar": "How I work",
+  "caption": "A campaign is not done when it ships. It is done when you know if it worked.\n\nAt Maya I measured a win-back journey against a randomized control group, because a before-and-after chart would have given me credit for people who were coming back anyway.\n\nShipping is the easy half.",
+  "slides": [
+    {
+      "template": "belief",
+      "quote": "A campaign is not\ndone when it ships.\nIt is done when\nyou know if it\nworked.",
+      "alt": "Quote: A campaign is not done when it ships. It is done when you know if it worked."
+    }
+  ]
+}

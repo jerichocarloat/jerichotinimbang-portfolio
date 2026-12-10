@@ -1,0 +1,25 @@
+{
+  "slug": "01-statement",
+  "pillar": "How I work",
+  "caption": "Most campaigns don't fail in the idea. They fail in the hand-off.\n\nThe strategist writes a brief. The designer reads half of it. The media buyer gets a file name. By launch, three people are running three different campaigns.\n\nI do the planning, the making and the measuring myself. It is slower on day one and faster every day after, because nothing has to be explained twice.\n\nWhere does the hand-off cost you the most?",
+  "slides": [
+    {
+      "template": "statement",
+      "headline": "Most campaigns\nfail in the\n*hand-off*.",
+      "body": "I plan it, make it and measure it myself,\nso nothing gets lost between three people.",
+      "elements": [
+        {
+          "name": "Megaphone",
+          "rot": -8
+        },
+        "Spark trio",
+        "Wave",
+        {
+          "name": "Brand pill",
+          "rot": 6
+        }
+      ],
+      "alt": "Text: Most campaigns fail in the hand-off. I plan it, make it and measure it myself, so nothing gets lost between three people."
+    }
+  ]
+}

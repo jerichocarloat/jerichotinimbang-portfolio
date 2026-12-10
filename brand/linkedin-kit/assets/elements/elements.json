@@ -1,0 +1,2676 @@
+[
+ {
+  "id": 1,
+  "name": "Pinwheel",
+  "cat": "Geometry",
+  "file": "001-pinwheel.svg",
+  "colours": {
+   "#ffc233": 0.25,
+   "#1fbf5f": 0.25,
+   "#ff0033": 0.25,
+   "#0449ff": 0.25
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 2,
+  "name": "Clover",
+  "cat": "Geometry",
+  "file": "002-clover.svg",
+  "colours": {
+   "#ff7ab8": 0.25,
+   "#8a56ff": 0.25,
+   "#ffc233": 0.25,
+   "#35c2ff": 0.25
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 3,
+  "name": "Two and two",
+  "cat": "Geometry",
+  "file": "003-two-and-two.svg",
+  "colours": {
+   "#ff0033": 0.28,
+   "#ffc233": 0.28,
+   "#0449ff": 0.22,
+   "#1fbf5f": 0.22
+  },
+  "cover": 0.56
+ },
+ {
+  "id": 4,
+  "name": "Leaf pair",
+  "cat": "Geometry",
+  "file": "004-leaf-pair.svg",
+  "colours": {
+   "#1fbf5f": 0.5,
+   "#0449ff": 0.25,
+   "#ffc233": 0.25
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 5,
+  "name": "Wave tile",
+  "cat": "Geometry",
+  "file": "005-wave-tile.svg",
+  "colours": {
+   "#35c2ff": 0.25,
+   "#8a56ff": 0.25,
+   "#0449ff": 0.25,
+   "#ff7ab8": 0.25
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 6,
+  "name": "Sunrise tile",
+  "cat": "Geometry",
+  "file": "006-sunrise-tile.svg",
+  "colours": {
+   "#ff0033": 0.36,
+   "#0449ff": 0.36,
+   "#ff7a00": 0.14,
+   "#ffc233": 0.14
+  },
+  "cover": 0.44
+ },
+ {
+  "id": 7,
+  "name": "Arch tile",
+  "cat": "Geometry",
+  "file": "007-arch-tile.svg",
+  "colours": {
+   "#8a56ff": 0.72,
+   "#ff7ab8": 0.28
+  },
+  "cover": 0.57
+ },
+ {
+  "id": 8,
+  "name": "Corner dots",
+  "cat": "Geometry",
+  "file": "008-corner-dots.svg",
+  "colours": {
+   "#1fbf5f": 0.4,
+   "#0449ff": 0.4,
+   "#ff0033": 0.1,
+   "#ffc233": 0.1
+  },
+  "cover": 0.31
+ },
+ {
+  "id": 9,
+  "name": "Diamond set",
+  "cat": "Geometry",
+  "file": "009-diamond-set.svg",
+  "colours": {
+   "#ffc233": 0.31,
+   "#35c2ff": 0.31,
+   "#ff0033": 0.19,
+   "#8a56ff": 0.19
+  },
+  "cover": 0.4
+ },
+ {
+  "id": 10,
+  "name": "Triangles",
+  "cat": "Geometry",
+  "file": "010-triangles.svg",
+  "colours": {
+   "#0449ff": 0.25,
+   "#1fbf5f": 0.25,
+   "#ffc233": 0.25,
+   "#ff0033": 0.25
+  },
+  "cover": 0.31
+ },
+ {
+  "id": 11,
+  "name": "Arrow tile",
+  "cat": "Geometry",
+  "file": "011-arrow-tile.svg",
+  "colours": {
+   "#1a1a1a": 0.36,
+   "#ff7a00": 0.36,
+   "#ff7ab8": 0.28
+  },
+  "cover": 0.44
+ },
+ {
+  "id": 12,
+  "name": "Rings and blocks",
+  "cat": "Geometry",
+  "file": "012-rings-and-blocks.svg",
+  "colours": {
+   "#ffc233": 0.31,
+   "#1fbf5f": 0.31,
+   "#0449ff": 0.19,
+   "#ff0033": 0.19
+  },
+  "cover": 0.52
+ },
+ {
+  "id": 13,
+  "name": "Fish scale",
+  "cat": "Geometry",
+  "file": "013-fish-scale.svg",
+  "colours": {
+   "#35c2ff": 0.25,
+   "#0449ff": 0.25,
+   "#8a56ff": 0.25,
+   "#ff7ab8": 0.25
+  },
+  "cover": 0.24
+ },
+ {
+  "id": 14,
+  "name": "Stair tile",
+  "cat": "Geometry",
+  "file": "014-stair-tile.svg",
+  "colours": {
+   "#ff0033": 0.33,
+   "#ff7a00": 0.33,
+   "#ffc233": 0.33
+  },
+  "cover": 0.48
+ },
+ {
+  "id": 15,
+  "name": "Eye tile",
+  "cat": "Geometry",
+  "file": "015-eye-tile.svg",
+  "colours": {
+   "#1a1a1a": 0.82,
+   "#ffffff": 0.11,
+   "#0449ff": 0.05
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 16,
+  "name": "Moon tile",
+  "cat": "Geometry",
+  "file": "016-moon-tile.svg",
+  "colours": {
+   "#0449ff": 0.25,
+   "#ff7a00": 0.25,
+   "#ffc233": 0.25,
+   "#35c2ff": 0.25
+  },
+  "cover": 0.49
+ },
+ {
+  "id": 17,
+  "name": "Petal tile",
+  "cat": "Geometry",
+  "file": "017-petal-tile.svg",
+  "colours": {
+   "#ff7ab8": 0.25,
+   "#ffc233": 0.25,
+   "#ff0033": 0.25,
+   "#ff7a00": 0.25
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 18,
+  "name": "Checker",
+  "cat": "Geometry",
+  "file": "018-checker.svg",
+  "colours": {
+   "#0449ff": 0.5,
+   "#1fbf5f": 0.5
+  },
+  "cover": 0.56
+ },
+ {
+  "id": 19,
+  "name": "Flag tile",
+  "cat": "Geometry",
+  "file": "019-flag-tile.svg",
+  "colours": {
+   "#ff0033": 0.25,
+   "#0449ff": 0.25,
+   "#8a56ff": 0.25,
+   "#1fbf5f": 0.25
+  },
+  "cover": 0.31
+ },
+ {
+  "id": 20,
+  "name": "Keyhole tile",
+  "cat": "Geometry",
+  "file": "020-keyhole-tile.svg",
+  "colours": {
+   "#1fbf5f": 0.62,
+   "#ffc233": 0.19,
+   "#ff7a00": 0.19
+  },
+  "cover": 0.4
+ },
+ {
+  "id": 21,
+  "name": "Arch",
+  "cat": "Geometry",
+  "file": "021-arch.svg",
+  "colours": {
+   "#0449ff": 0.93,
+   "#ffc233": 0.07
+  },
+  "cover": 0.36
+ },
+ {
+  "id": 22,
+  "name": "Double arch",
+  "cat": "Geometry",
+  "file": "022-double-arch.svg",
+  "colours": {
+   "#ff0033": 0.44,
+   "#ff7ab8": 0.44,
+   "#1a1a1a": 0.11
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 23,
+  "name": "Stairs",
+  "cat": "Geometry",
+  "file": "023-stairs.svg",
+  "colours": {
+   "#8a56ff": 0.4,
+   "#0449ff": 0.3,
+   "#35c2ff": 0.2,
+   "#1fbf5f": 0.1
+  },
+  "cover": 0.4
+ },
+ {
+  "id": 24,
+  "name": "Totem",
+  "cat": "Geometry",
+  "file": "024-totem.svg",
+  "colours": {
+   "#ffc233": 0.39,
+   "#ff0033": 0.36,
+   "#0449ff": 0.25
+  },
+  "cover": 0.19
+ },
+ {
+  "id": 25,
+  "name": "Totem two",
+  "cat": "Geometry",
+  "file": "025-totem-two.svg",
+  "colours": {
+   "#ff7a00": 0.36,
+   "#1a1a1a": 0.24,
+   "#ff7ab8": 0.22,
+   "#1fbf5f": 0.18
+  },
+  "cover": 0.34
+ },
+ {
+  "id": 26,
+  "name": "Eclipse",
+  "cat": "Geometry",
+  "file": "026-eclipse.svg",
+  "colours": {
+   "#8a56ff": 0.66,
+   "#ffc233": 0.34
+  },
+  "cover": 0.4
+ },
+ {
+  "id": 27,
+  "name": "Overlap",
+  "cat": "Geometry",
+  "file": "027-overlap.svg",
+  "colours": {
+   "#ffc233": 0.46,
+   "#0449ff": 0.28,
+   "#ff0033": 0.19,
+   "#1a1a1a": 0.06
+  },
+  "cover": 0.42
+ },
+ {
+  "id": 28,
+  "name": "Target block",
+  "cat": "Geometry",
+  "file": "028-target-block.svg",
+  "colours": {
+   "#0449ff": 0.55,
+   "#ffffff": 0.23,
+   "#ff0033": 0.16
+  },
+  "cover": 0.63
+ },
+ {
+  "id": 29,
+  "name": "Pills",
+  "cat": "Geometry",
+  "file": "029-pills.svg",
+  "colours": {
+   "#1fbf5f": 0.37,
+   "#ffc233": 0.24,
+   "#8a56ff": 0.24,
+   "#ff0033": 0.07,
+   "#35c2ff": 0.07
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 30,
+  "name": "Capsule cross",
+  "cat": "Geometry",
+  "file": "030-capsule-cross.svg",
+  "colours": {
+   "#ff7ab8": 0.54,
+   "#ff7a00": 0.37,
+   "#1a1a1a": 0.09
+  },
+  "cover": 0.35
+ },
+ {
+  "id": 31,
+  "name": "Plus",
+  "cat": "Geometry",
+  "file": "031-plus.svg",
+  "colours": {
+   "#ff0033": 1
+  },
+  "cover": 0.36
+ },
+ {
+  "id": 32,
+  "name": "Soft plus",
+  "cat": "Geometry",
+  "file": "032-soft-plus.svg",
+  "colours": {
+   "#0449ff": 0.94,
+   "#ffc233": 0.06
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 33,
+  "name": "Hexagon",
+  "cat": "Geometry",
+  "file": "033-hexagon.svg",
+  "colours": {
+   "#1fbf5f": 0.65,
+   "#ffc233": 0.31
+  },
+  "cover": 0.45
+ },
+ {
+  "id": 34,
+  "name": "Diamond",
+  "cat": "Geometry",
+  "file": "034-diamond.svg",
+  "colours": {
+   "#8a56ff": 0.74,
+   "#ff7ab8": 0.26
+  },
+  "cover": 0.37
+ },
+ {
+  "id": 35,
+  "name": "Cube",
+  "cat": "Geometry",
+  "file": "035-cube.svg",
+  "colours": {
+   "#0449ff": 0.34,
+   "#8a56ff": 0.34,
+   "#35c2ff": 0.32
+  },
+  "cover": 0.37
+ },
+ {
+  "id": 36,
+  "name": "Slice",
+  "cat": "Geometry",
+  "file": "036-slice.svg",
+  "colours": {
+   "#ffc233": 0.78,
+   "#ff0033": 0.22
+  },
+  "cover": 0.45
+ },
+ {
+  "id": 37,
+  "name": "Heart",
+  "cat": "Geometry",
+  "file": "037-heart.svg",
+  "colours": {
+   "#ff0033": 0.97
+  },
+  "cover": 0.4
+ },
+ {
+  "id": 38,
+  "name": "Scallop",
+  "cat": "Geometry",
+  "file": "038-scallop.svg",
+  "colours": {
+   "#ff7ab8": 0.86,
+   "#ff0033": 0.14
+  },
+  "cover": 0.46
+ },
+ {
+  "id": 39,
+  "name": "Half stack",
+  "cat": "Geometry",
+  "file": "039-half-stack.svg",
+  "colours": {
+   "#1fbf5f": 0.35,
+   "#35c2ff": 0.32,
+   "#0449ff": 0.32
+  },
+  "cover": 0.4
+ },
+ {
+  "id": 40,
+  "name": "Quarter fan",
+  "cat": "Geometry",
+  "file": "040-quarter-fan.svg",
+  "colours": {
+   "#ff0033": 0.43,
+   "#ff7a00": 0.31,
+   "#ffc233": 0.19,
+   "#ffffff": 0.06
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 41,
+  "name": "Rings linked",
+  "cat": "Geometry",
+  "file": "041-rings-linked.svg",
+  "colours": {
+   "#ff0033": 0.5,
+   "#0449ff": 0.49
+  },
+  "cover": 0.23
+ },
+ {
+  "id": 42,
+  "name": "Semicircle pair",
+  "cat": "Geometry",
+  "file": "042-semicircle-pair.svg",
+  "colours": {
+   "#8a56ff": 0.5,
+   "#ffc233": 0.5
+  },
+  "cover": 0.44
+ },
+ {
+  "id": 43,
+  "name": "Split circle",
+  "cat": "Geometry",
+  "file": "043-split-circle.svg",
+  "colours": {
+   "#8a56ff": 0.22,
+   "#1fbf5f": 0.22,
+   "#0449ff": 0.21,
+   "#ff0033": 0.21,
+   "#ffffff": 0.13
+  },
+  "cover": 0.46
+ },
+ {
+  "id": 44,
+  "name": "Triangle stack",
+  "cat": "Geometry",
+  "file": "044-triangle-stack.svg",
+  "colours": {
+   "#ff0033": 0.47,
+   "#ff7a00": 0.31,
+   "#ffc233": 0.23
+  },
+  "cover": 0.36
+ },
+ {
+  "id": 45,
+  "name": "Burst 8",
+  "cat": "Bursts",
+  "file": "045-burst-8.svg",
+  "colours": {
+   "#ff0033": 1
+  },
+  "cover": 0.31
+ },
+ {
+  "id": 46,
+  "name": "Burst 12",
+  "cat": "Bursts",
+  "file": "046-burst-12.svg",
+  "colours": {
+   "#ffc233": 0.86,
+   "#1a1a1a": 0.13
+  },
+  "cover": 0.37
+ },
+ {
+  "id": 47,
+  "name": "Burst 16",
+  "cat": "Bursts",
+  "file": "047-burst-16.svg",
+  "colours": {
+   "#ff7a00": 0.79,
+   "#ffc233": 0.18
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 48,
+  "name": "Burst 24",
+  "cat": "Bursts",
+  "file": "048-burst-24.svg",
+  "colours": {
+   "#ff7ab8": 0.89,
+   "#ffffff": 0.1
+  },
+  "cover": 0.45
+ },
+ {
+  "id": 49,
+  "name": "Star 5",
+  "cat": "Bursts",
+  "file": "049-star-5.svg",
+  "colours": {
+   "#ffc233": 1
+  },
+  "cover": 0.25
+ },
+ {
+  "id": 50,
+  "name": "Star 6",
+  "cat": "Bursts",
+  "file": "050-star-6.svg",
+  "colours": {
+   "#0449ff": 1
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 51,
+  "name": "Star 4",
+  "cat": "Bursts",
+  "file": "051-star-4.svg",
+  "colours": {
+   "#8a56ff": 1
+  },
+  "cover": 0.2
+ },
+ {
+  "id": 52,
+  "name": "Star 10",
+  "cat": "Bursts",
+  "file": "052-star-10.svg",
+  "colours": {
+   "#1fbf5f": 1
+  },
+  "cover": 0.34
+ },
+ {
+  "id": 53,
+  "name": "Burst 32",
+  "cat": "Bursts",
+  "file": "053-burst-32.svg",
+  "colours": {
+   "#35c2ff": 0.69,
+   "#0449ff": 0.31
+  },
+  "cover": 0.48
+ },
+ {
+  "id": 54,
+  "name": "Spark",
+  "cat": "Bursts",
+  "file": "054-spark.svg",
+  "colours": {
+   "#0449ff": 1
+  },
+  "cover": 0.17
+ },
+ {
+  "id": 55,
+  "name": "Spark trio",
+  "cat": "Bursts",
+  "file": "055-spark-trio.svg",
+  "colours": {
+   "#ffc233": 0.7,
+   "#ff0033": 0.21,
+   "#8a56ff": 0.09
+  },
+  "cover": 0.14
+ },
+ {
+  "id": 56,
+  "name": "Asterisk",
+  "cat": "Bursts",
+  "file": "056-asterisk.svg",
+  "colours": {
+   "#ff0033": 1
+  },
+  "cover": 0.26
+ },
+ {
+  "id": 57,
+  "name": "Asterisk eight",
+  "cat": "Bursts",
+  "file": "057-asterisk-eight.svg",
+  "colours": {
+   "#8a56ff": 0.9,
+   "#ffc233": 0.09
+  },
+  "cover": 0.28
+ },
+ {
+  "id": 58,
+  "name": "Rays",
+  "cat": "Bursts",
+  "file": "058-rays.svg",
+  "colours": {
+   "#ff7a00": 0.6,
+   "#ffc233": 0.4
+  },
+  "cover": 0.21
+ },
+ {
+  "id": 59,
+  "name": "Pop",
+  "cat": "Bursts",
+  "file": "059-pop.svg",
+  "colours": {
+   "#35c2ff": 0.13,
+   "#ff7a00": 0.13,
+   "#8a56ff": 0.13,
+   "#0449ff": 0.13,
+   "#ff0033": 0.12,
+   "#ff7ab8": 0.12,
+   "#1fbf5f": 0.12,
+   "#ffc233": 0.12
+  },
+  "cover": 0.1
+ },
+ {
+  "id": 60,
+  "name": "Seal",
+  "cat": "Bursts",
+  "file": "060-seal.svg",
+  "colours": {
+   "#1fbf5f": 0.86,
+   "#ffffff": 0.1
+  },
+  "cover": 0.46
+ },
+ {
+  "id": 61,
+  "name": "Daisy",
+  "cat": "Blooms",
+  "file": "061-daisy.svg",
+  "colours": {
+   "#ff7ab8": 0.85,
+   "#ffc233": 0.15
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 62,
+  "name": "Clover bloom",
+  "cat": "Blooms",
+  "file": "062-clover-bloom.svg",
+  "colours": {
+   "#1fbf5f": 0.93,
+   "#ffc233": 0.07
+  },
+  "cover": 0.39
+ },
+ {
+  "id": 63,
+  "name": "Five petal",
+  "cat": "Blooms",
+  "file": "063-five-petal.svg",
+  "colours": {
+   "#8a56ff": 0.91,
+   "#ffc233": 0.09
+  },
+  "cover": 0.4
+ },
+ {
+  "id": 64,
+  "name": "Six petal",
+  "cat": "Blooms",
+  "file": "064-six-petal.svg",
+  "colours": {
+   "#ff0033": 0.9,
+   "#ff7ab8": 0.1
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 65,
+  "name": "Sunflower",
+  "cat": "Blooms",
+  "file": "065-sunflower.svg",
+  "colours": {
+   "#ffc233": 0.75,
+   "#ff7a00": 0.18,
+   "#1a1a1a": 0.06
+  },
+  "cover": 0.43
+ },
+ {
+  "id": 66,
+  "name": "Tulip",
+  "cat": "Blooms",
+  "file": "066-tulip.svg",
+  "colours": {
+   "#ff0033": 0.84,
+   "#1fbf5f": 0.16
+  },
+  "cover": 0.22
+ },
+ {
+  "id": 67,
+  "name": "Pinwheel bloom",
+  "cat": "Blooms",
+  "file": "067-pinwheel-bloom.svg",
+  "colours": {
+   "#1fbf5f": 0.24,
+   "#ff0033": 0.24,
+   "#0449ff": 0.24,
+   "#ffc233": 0.24
+  },
+  "cover": 0.23
+ },
+ {
+  "id": 68,
+  "name": "Petal ring",
+  "cat": "Blooms",
+  "file": "068-petal-ring.svg",
+  "colours": {
+   "#ff7ab8": 0.45,
+   "#8a56ff": 0.45,
+   "#ffc233": 0.11
+  },
+  "cover": 0.34
+ },
+ {
+  "id": 69,
+  "name": "Leaf sprig",
+  "cat": "Blooms",
+  "file": "069-leaf-sprig.svg",
+  "colours": {
+   "#1fbf5f": 0.74,
+   "#ff0033": 0.26
+  },
+  "cover": 0.11
+ },
+ {
+  "id": 70,
+  "name": "Rosette",
+  "cat": "Blooms",
+  "file": "070-rosette.svg",
+  "colours": {
+   "#8a56ff": 0.17,
+   "#ffc233": 0.15,
+   "#1fbf5f": 0.15,
+   "#0449ff": 0.15,
+   "#ff7a00": 0.15,
+   "#ff0033": 0.12,
+   "#ffffff": 0.11
+  },
+  "cover": 0.43
+ },
+ {
+  "id": 71,
+  "name": "Blob one",
+  "cat": "Blobs",
+  "file": "071-blob-one.svg",
+  "colours": {
+   "#ff0033": 0.96
+  },
+  "cover": 0.36
+ },
+ {
+  "id": 72,
+  "name": "Blob two",
+  "cat": "Blobs",
+  "file": "072-blob-two.svg",
+  "colours": {
+   "#0449ff": 0.96
+  },
+  "cover": 0.36
+ },
+ {
+  "id": 73,
+  "name": "Blob three",
+  "cat": "Blobs",
+  "file": "073-blob-three.svg",
+  "colours": {
+   "#1fbf5f": 0.88,
+   "#ffffff": 0.1
+  },
+  "cover": 0.34
+ },
+ {
+  "id": 74,
+  "name": "Blob four",
+  "cat": "Blobs",
+  "file": "074-blob-four.svg",
+  "colours": {
+   "#8a56ff": 0.96
+  },
+  "cover": 0.35
+ },
+ {
+  "id": 75,
+  "name": "Blob five",
+  "cat": "Blobs",
+  "file": "075-blob-five.svg",
+  "colours": {
+   "#ffc233": 0.95
+  },
+  "cover": 0.36
+ },
+ {
+  "id": 76,
+  "name": "Blob six",
+  "cat": "Blobs",
+  "file": "076-blob-six.svg",
+  "colours": {
+   "#ff7ab8": 0.91,
+   "#ffffff": 0.08
+  },
+  "cover": 0.35
+ },
+ {
+  "id": 77,
+  "name": "Bean",
+  "cat": "Blobs",
+  "file": "077-bean.svg",
+  "colours": {
+   "#ff7a00": 0.97
+  },
+  "cover": 0.34
+ },
+ {
+  "id": 78,
+  "name": "Puddle",
+  "cat": "Blobs",
+  "file": "078-puddle.svg",
+  "colours": {
+   "#35c2ff": 0.93,
+   "#ffffff": 0.06
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 79,
+  "name": "Wave",
+  "cat": "Lines",
+  "file": "079-wave.svg",
+  "colours": {
+   "#0449ff": 0.33,
+   "#35c2ff": 0.33,
+   "#8a56ff": 0.33
+  },
+  "cover": 0.19
+ },
+ {
+  "id": 80,
+  "name": "Zigzag",
+  "cat": "Lines",
+  "file": "080-zigzag.svg",
+  "colours": {
+   "#ff0033": 0.5,
+   "#ffc233": 0.5
+  },
+  "cover": 0.16
+ },
+ {
+  "id": 81,
+  "name": "Spiral",
+  "cat": "Lines",
+  "file": "081-spiral.svg",
+  "colours": {
+   "#8a56ff": 1
+  },
+  "cover": 0.14
+ },
+ {
+  "id": 82,
+  "name": "Loop",
+  "cat": "Lines",
+  "file": "082-loop.svg",
+  "colours": {
+   "#ff7a00": 1
+  },
+  "cover": 0.1
+ },
+ {
+  "id": 83,
+  "name": "Spring",
+  "cat": "Lines",
+  "file": "083-spring.svg",
+  "colours": {
+   "#1fbf5f": 1
+  },
+  "cover": 0.27
+ },
+ {
+  "id": 84,
+  "name": "Scribble",
+  "cat": "Lines",
+  "file": "084-scribble.svg",
+  "colours": {
+   "#ff7ab8": 1
+  },
+  "cover": 0.18
+ },
+ {
+  "id": 85,
+  "name": "Underline",
+  "cat": "Lines",
+  "file": "085-underline.svg",
+  "colours": {
+   "#1a1a1a": 0.4,
+   "#ff0033": 0.35,
+   "#ffc233": 0.26
+  },
+  "cover": 0.11
+ },
+ {
+  "id": 86,
+  "name": "Circle mark",
+  "cat": "Lines",
+  "file": "086-circle-mark.svg",
+  "colours": {
+   "#0449ff": 1
+  },
+  "cover": 0.11
+ },
+ {
+  "id": 87,
+  "name": "Arcs",
+  "cat": "Lines",
+  "file": "087-arcs.svg",
+  "colours": {
+   "#ff0033": 0.35,
+   "#ff7a00": 0.3,
+   "#ffc233": 0.23,
+   "#1a1a1a": 0.12
+  },
+  "cover": 0.14
+ },
+ {
+  "id": 88,
+  "name": "Dash ring",
+  "cat": "Lines",
+  "file": "088-dash-ring.svg",
+  "colours": {
+   "#1fbf5f": 0.61,
+   "#ffc233": 0.39
+  },
+  "cover": 0.12
+ },
+ {
+  "id": 89,
+  "name": "Cross hatch",
+  "cat": "Lines",
+  "file": "089-cross-hatch.svg",
+  "colours": {
+   "#0449ff": 0.53,
+   "#35c2ff": 0.47
+  },
+  "cover": 0.27
+ },
+ {
+  "id": 90,
+  "name": "Dotted route",
+  "cat": "Lines",
+  "file": "090-dotted-route.svg",
+  "colours": {
+   "#ff0033": 0.4,
+   "#8a56ff": 0.39,
+   "#1a1a1a": 0.21
+  },
+  "cover": 0.04
+ },
+ {
+  "id": 91,
+  "name": "Bolt line",
+  "cat": "Lines",
+  "file": "091-bolt-line.svg",
+  "colours": {
+   "#ffc233": 0.73,
+   "#1a1a1a": 0.24
+  },
+  "cover": 0.1
+ },
+ {
+  "id": 92,
+  "name": "Knot",
+  "cat": "Lines",
+  "file": "092-knot.svg",
+  "colours": {
+   "#ff0033": 0.85,
+   "#1a1a1a": 0.15
+  },
+  "cover": 0.13
+ },
+ {
+  "id": 93,
+  "name": "Arrow up",
+  "cat": "Arrows",
+  "file": "093-arrow-up.svg",
+  "colours": {
+   "#1fbf5f": 1
+  },
+  "cover": 0.28
+ },
+ {
+  "id": 94,
+  "name": "Arrow up right",
+  "cat": "Arrows",
+  "file": "094-arrow-up-right.svg",
+  "colours": {
+   "#ff0033": 1
+  },
+  "cover": 0.26
+ },
+ {
+  "id": 95,
+  "name": "Arrow right pill",
+  "cat": "Arrows",
+  "file": "095-arrow-right-pill.svg",
+  "colours": {
+   "#0449ff": 0.78,
+   "#ffffff": 0.18
+  },
+  "cover": 0.22
+ },
+ {
+  "id": 96,
+  "name": "Chevrons",
+  "cat": "Arrows",
+  "file": "096-chevrons.svg",
+  "colours": {
+   "#ffc233": 0.33,
+   "#ff7a00": 0.33,
+   "#ff0033": 0.33
+  },
+  "cover": 0.18
+ },
+ {
+  "id": 97,
+  "name": "U turn",
+  "cat": "Arrows",
+  "file": "097-u-turn.svg",
+  "colours": {
+   "#8a56ff": 1
+  },
+  "cover": 0.16
+ },
+ {
+  "id": 98,
+  "name": "Swoop",
+  "cat": "Arrows",
+  "file": "098-swoop.svg",
+  "colours": {
+   "#ff7ab8": 1
+  },
+  "cover": 0.09
+ },
+ {
+  "id": 99,
+  "name": "Both ways",
+  "cat": "Arrows",
+  "file": "099-both-ways.svg",
+  "colours": {
+   "#0449ff": 0.5,
+   "#1fbf5f": 0.5
+  },
+  "cover": 0.15
+ },
+ {
+  "id": 100,
+  "name": "Cursor",
+  "cat": "Arrows",
+  "file": "100-cursor.svg",
+  "colours": {
+   "#1a1a1a": 0.69,
+   "#ffffff": 0.29
+  },
+  "cover": 0.27
+ },
+ {
+  "id": 101,
+  "name": "Cursor colour",
+  "cat": "Arrows",
+  "file": "101-cursor-colour.svg",
+  "colours": {
+   "#0449ff": 0.94,
+   "#ffc233": 0.06
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 102,
+  "name": "Growth arrow",
+  "cat": "Arrows",
+  "file": "102-growth-arrow.svg",
+  "colours": {
+   "#1fbf5f": 1
+  },
+  "cover": 0.12
+ },
+ {
+  "id": 103,
+  "name": "Down arrow badge",
+  "cat": "Arrows",
+  "file": "103-down-arrow-badge.svg",
+  "colours": {
+   "#ff7a00": 0.85,
+   "#ffffff": 0.12
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 104,
+  "name": "Refresh",
+  "cat": "Arrows",
+  "file": "104-refresh.svg",
+  "colours": {
+   "#35c2ff": 1
+  },
+  "cover": 0.17
+ },
+ {
+  "id": 105,
+  "name": "Dots",
+  "cat": "Patterns",
+  "file": "105-dots.svg",
+  "colours": {
+   "#ffc233": 0.72,
+   "#1a1a1a": 0.24
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 106,
+  "name": "Stripes",
+  "cat": "Patterns",
+  "file": "106-stripes.svg",
+  "colours": {
+   "#ff0033": 0.59,
+   "#ffffff": 0.33
+  },
+  "cover": 0.63
+ },
+ {
+  "id": 107,
+  "name": "Checkerboard",
+  "cat": "Patterns",
+  "file": "107-checkerboard.svg",
+  "colours": {
+   "#35c2ff": 0.5,
+   "#0449ff": 0.5
+  },
+  "cover": 0.63
+ },
+ {
+  "id": 108,
+  "name": "Concentric",
+  "cat": "Patterns",
+  "file": "108-concentric.svg",
+  "colours": {
+   "#8a56ff": 0.59,
+   "#ff7ab8": 0.4
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 109,
+  "name": "Waves",
+  "cat": "Patterns",
+  "file": "109-waves.svg",
+  "colours": {
+   "#1fbf5f": 0.68,
+   "#ffffff": 0.23,
+   "#f5f5f5": 0.08
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 110,
+  "name": "Grid",
+  "cat": "Patterns",
+  "file": "110-grid.svg",
+  "colours": {
+   "#ff7a00": 0.57,
+   "#ffffff": 0.23,
+   "#ffc233": 0.2
+  },
+  "cover": 0.63
+ },
+ {
+  "id": 111,
+  "name": "Halftone",
+  "cat": "Patterns",
+  "file": "111-halftone.svg",
+  "colours": {
+   "#ff7ab8": 0.72,
+   "#ff0033": 0.28
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 112,
+  "name": "Chevron field",
+  "cat": "Patterns",
+  "file": "112-chevron-field.svg",
+  "colours": {
+   "#ffc233": 0.7,
+   "#1a1a1a": 0.29
+  },
+  "cover": 0.63
+ },
+ {
+  "id": 113,
+  "name": "Quarter field",
+  "cat": "Patterns",
+  "file": "113-quarter-field.svg",
+  "colours": {
+   "#0449ff": 0.78,
+   "#35c2ff": 0.22
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 114,
+  "name": "Spark field",
+  "cat": "Patterns",
+  "file": "114-spark-field.svg",
+  "colours": {
+   "#8a56ff": 0.87,
+   "#ffc233": 0.06
+  },
+  "cover": 0.63
+ },
+ {
+  "id": 115,
+  "name": "Sun",
+  "cat": "Sky",
+  "file": "115-sun.svg",
+  "colours": {
+   "#ffc233": 0.64,
+   "#ff7a00": 0.36
+  },
+  "cover": 0.23
+ },
+ {
+  "id": 116,
+  "name": "Moon",
+  "cat": "Sky",
+  "file": "116-moon.svg",
+  "colours": {
+   "#8a56ff": 0.96
+  },
+  "cover": 0.25
+ },
+ {
+  "id": 117,
+  "name": "Cloud",
+  "cat": "Sky",
+  "file": "117-cloud.svg",
+  "colours": {
+   "#35c2ff": 1
+  },
+  "cover": 0.28
+ },
+ {
+  "id": 118,
+  "name": "Rainbow",
+  "cat": "Sky",
+  "file": "118-rainbow.svg",
+  "colours": {
+   "#ff0033": 0.4,
+   "#ffc233": 0.3,
+   "#1fbf5f": 0.2,
+   "#0449ff": 0.1
+  },
+  "cover": 0.25
+ },
+ {
+  "id": 119,
+  "name": "Planet",
+  "cat": "Sky",
+  "file": "119-planet.svg",
+  "colours": {
+   "#ff7a00": 0.57,
+   "#8a56ff": 0.39
+  },
+  "cover": 0.24
+ },
+ {
+  "id": 120,
+  "name": "Drop",
+  "cat": "Sky",
+  "file": "120-drop.svg",
+  "colours": {
+   "#0449ff": 0.97
+  },
+  "cover": 0.27
+ },
+ {
+  "id": 121,
+  "name": "Flame",
+  "cat": "Sky",
+  "file": "121-flame.svg",
+  "colours": {
+   "#ff7a00": 0.71,
+   "#ffc233": 0.29
+  },
+  "cover": 0.25
+ },
+ {
+  "id": 122,
+  "name": "Bolt",
+  "cat": "Sky",
+  "file": "122-bolt.svg",
+  "colours": {
+   "#ffc233": 1
+  },
+  "cover": 0.18
+ },
+ {
+  "id": 123,
+  "name": "Mountain",
+  "cat": "Sky",
+  "file": "123-mountain.svg",
+  "colours": {
+   "#8a56ff": 0.45,
+   "#0449ff": 0.45,
+   "#ffc233": 0.1
+  },
+  "cover": 0.31
+ },
+ {
+  "id": 124,
+  "name": "Globe",
+  "cat": "Sky",
+  "file": "124-globe.svg",
+  "colours": {
+   "#0449ff": 0.56,
+   "#35c2ff": 0.23,
+   "#ffffff": 0.16
+  },
+  "cover": 0.46
+ },
+ {
+  "id": 125,
+  "name": "Leaf",
+  "cat": "Sky",
+  "file": "125-leaf.svg",
+  "colours": {
+   "#1fbf5f": 0.94,
+   "#ffffff": 0.06
+  },
+  "cover": 0.27
+ },
+ {
+  "id": 126,
+  "name": "Shooting star",
+  "cat": "Sky",
+  "file": "126-shooting-star.svg",
+  "colours": {
+   "#ffc233": 0.68,
+   "#35c2ff": 0.2,
+   "#ff7ab8": 0.12
+  },
+  "cover": 0.14
+ },
+ {
+  "id": 127,
+  "name": "Megaphone",
+  "cat": "Marketing",
+  "file": "127-megaphone.svg",
+  "colours": {
+   "#ff0033": 0.73,
+   "#0449ff": 0.13,
+   "#ff7a00": 0.05,
+   "#1a1a1a": 0.05
+  },
+  "cover": 0.3
+ },
+ {
+  "id": 128,
+  "name": "Funnel",
+  "cat": "Marketing",
+  "file": "128-funnel.svg",
+  "colours": {
+   "#0449ff": 0.54,
+   "#8a56ff": 0.29,
+   "#ff7ab8": 0.17
+  },
+  "cover": 0.28
+ },
+ {
+  "id": 129,
+  "name": "Target",
+  "cat": "Marketing",
+  "file": "129-target.svg",
+  "colours": {
+   "#ff0033": 0.58,
+   "#ffffff": 0.29
+  },
+  "cover": 0.44
+ },
+ {
+  "id": 130,
+  "name": "Magnet",
+  "cat": "Marketing",
+  "file": "130-magnet.svg",
+  "colours": {
+   "#ff0033": 0.75,
+   "#1a1a1a": 0.22
+  },
+  "cover": 0.28
+ },
+ {
+  "id": 131,
+  "name": "Envelope",
+  "cat": "Marketing",
+  "file": "131-envelope.svg",
+  "colours": {
+   "#0449ff": 0.82,
+   "#ffffff": 0.08,
+   "#ff0033": 0.07
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 132,
+  "name": "Bell",
+  "cat": "Marketing",
+  "file": "132-bell.svg",
+  "colours": {
+   "#ffc233": 0.85,
+   "#1a1a1a": 0.08,
+   "#ff0033": 0.07
+  },
+  "cover": 0.3
+ },
+ {
+  "id": 133,
+  "name": "Speech bubble",
+  "cat": "Marketing",
+  "file": "133-speech-bubble.svg",
+  "colours": {
+   "#1fbf5f": 0.94
+  },
+  "cover": 0.4
+ },
+ {
+  "id": 134,
+  "name": "Conversation",
+  "cat": "Marketing",
+  "file": "134-conversation.svg",
+  "colours": {
+   "#0449ff": 0.51,
+   "#ff7ab8": 0.42
+  },
+  "cover": 0.43
+ },
+ {
+  "id": 135,
+  "name": "Quote",
+  "cat": "Marketing",
+  "file": "135-quote.svg",
+  "colours": {
+   "#8a56ff": 0.5,
+   "#ff7ab8": 0.5
+  },
+  "cover": 0.21
+ },
+ {
+  "id": 136,
+  "name": "Like",
+  "cat": "Marketing",
+  "file": "136-like.svg",
+  "colours": {
+   "#ff0033": 0.72,
+   "#ffffff": 0.27
+  },
+  "cover": 0.51
+ },
+ {
+  "id": 137,
+  "name": "Five stars",
+  "cat": "Marketing",
+  "file": "137-five-stars.svg",
+  "colours": {
+   "#1a1a1a": 0.76,
+   "#ffc233": 0.22
+  },
+  "cover": 0.23
+ },
+ {
+  "id": 138,
+  "name": "Price tag",
+  "cat": "Marketing",
+  "file": "138-price-tag.svg",
+  "colours": {
+   "#ff7a00": 0.9,
+   "#ffffff": 0.07
+  },
+  "cover": 0.39
+ },
+ {
+  "id": 139,
+  "name": "Coin",
+  "cat": "Marketing",
+  "file": "139-coin.svg",
+  "colours": {
+   "#ffc233": 0.53,
+   "#ff7a00": 0.47
+  },
+  "cover": 0.48
+ },
+ {
+  "id": 140,
+  "name": "Coin stack",
+  "cat": "Marketing",
+  "file": "140-coin-stack.svg",
+  "colours": {
+   "#ffc233": 0.77,
+   "#ff7a00": 0.21
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 141,
+  "name": "Calendar",
+  "cat": "Marketing",
+  "file": "141-calendar.svg",
+  "colours": {
+   "#ff0033": 0.47,
+   "#ffffff": 0.4,
+   "#1a1a1a": 0.09
+  },
+  "cover": 0.53
+ },
+ {
+  "id": 142,
+  "name": "Search",
+  "cat": "Marketing",
+  "file": "142-search.svg",
+  "colours": {
+   "#1a1a1a": 0.56,
+   "#35c2ff": 0.4
+  },
+  "cover": 0.32
+ },
+ {
+  "id": 143,
+  "name": "Rocket",
+  "cat": "Marketing",
+  "file": "143-rocket.svg",
+  "colours": {
+   "#0449ff": 0.69,
+   "#ff0033": 0.13,
+   "#ffffff": 0.06,
+   "#ffc233": 0.05
+  },
+  "cover": 0.23
+ },
+ {
+  "id": 144,
+  "name": "Flag",
+  "cat": "Marketing",
+  "file": "144-flag.svg",
+  "colours": {
+   "#ff0033": 0.77,
+   "#1a1a1a": 0.2
+  },
+  "cover": 0.24
+ },
+ {
+  "id": 145,
+  "name": "Key",
+  "cat": "Marketing",
+  "file": "145-key.svg",
+  "colours": {
+   "#ffc233": 1
+  },
+  "cover": 0.16
+ },
+ {
+  "id": 146,
+  "name": "Lock",
+  "cat": "Marketing",
+  "file": "146-lock.svg",
+  "colours": {
+   "#8a56ff": 0.75,
+   "#1a1a1a": 0.18,
+   "#ffc233": 0.06
+  },
+  "cover": 0.35
+ },
+ {
+  "id": 147,
+  "name": "Link",
+  "cat": "Marketing",
+  "file": "147-link.svg",
+  "colours": {
+   "#0449ff": 0.5,
+   "#1fbf5f": 0.5
+  },
+  "cover": 0.15
+ },
+ {
+  "id": 148,
+  "name": "Location pin",
+  "cat": "Marketing",
+  "file": "148-location-pin.svg",
+  "colours": {
+   "#ff0033": 0.85,
+   "#ffffff": 0.13
+  },
+  "cover": 0.3
+ },
+ {
+  "id": 149,
+  "name": "Paper plane",
+  "cat": "Marketing",
+  "file": "149-paper-plane.svg",
+  "colours": {
+   "#35c2ff": 0.5,
+   "#0449ff": 0.41,
+   "#1a1a1a": 0.08
+  },
+  "cover": 0.27
+ },
+ {
+  "id": 150,
+  "name": "Gift",
+  "cat": "Marketing",
+  "file": "150-gift.svg",
+  "colours": {
+   "#ff0033": 0.48,
+   "#ff7ab8": 0.27,
+   "#ffc233": 0.26
+  },
+  "cover": 0.48
+ },
+ {
+  "id": 151,
+  "name": "Trophy",
+  "cat": "Marketing",
+  "file": "151-trophy.svg",
+  "colours": {
+   "#ffc233": 0.56,
+   "#1a1a1a": 0.2,
+   "#ff7a00": 0.18,
+   "#ffffff": 0.05
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 152,
+  "name": "Crown",
+  "cat": "Marketing",
+  "file": "152-crown.svg",
+  "colours": {
+   "#ffc233": 0.72,
+   "#ff7a00": 0.25
+  },
+  "cover": 0.39
+ },
+ {
+  "id": 153,
+  "name": "Gem",
+  "cat": "Marketing",
+  "file": "153-gem.svg",
+  "colours": {
+   "#0449ff": 0.38,
+   "#35c2ff": 0.3,
+   "#8a56ff": 0.21,
+   "#ffffff": 0.1
+  },
+  "cover": 0.39
+ },
+ {
+  "id": 154,
+  "name": "Idea",
+  "cat": "Marketing",
+  "file": "154-idea.svg",
+  "colours": {
+   "#ffc233": 0.79,
+   "#ff7a00": 0.12,
+   "#1a1a1a": 0.09
+  },
+  "cover": 0.26
+ },
+ {
+  "id": 155,
+  "name": "Shopping bag",
+  "cat": "Marketing",
+  "file": "155-shopping-bag.svg",
+  "colours": {
+   "#1fbf5f": 0.86,
+   "#1a1a1a": 0.1
+  },
+  "cover": 0.37
+ },
+ {
+  "id": 156,
+  "name": "Card",
+  "cat": "Marketing",
+  "file": "156-card.svg",
+  "colours": {
+   "#0449ff": 0.66,
+   "#1a1a1a": 0.23,
+   "#ffc233": 0.05
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 157,
+  "name": "Ticket",
+  "cat": "Marketing",
+  "file": "157-ticket.svg",
+  "colours": {
+   "#ff7a00": 0.91,
+   "#ffffff": 0.07
+  },
+  "cover": 0.33
+ },
+ {
+  "id": 158,
+  "name": "Eye",
+  "cat": "Marketing",
+  "file": "158-eye.svg",
+  "colours": {
+   "#1a1a1a": 0.66,
+   "#ffffff": 0.19,
+   "#0449ff": 0.11
+  },
+  "cover": 0.35
+ },
+ {
+  "id": 159,
+  "name": "Clock",
+  "cat": "Marketing",
+  "file": "159-clock.svg",
+  "colours": {
+   "#ffffff": 0.53,
+   "#8a56ff": 0.41
+  },
+  "cover": 0.48
+ },
+ {
+  "id": 160,
+  "name": "New burst",
+  "cat": "Marketing",
+  "file": "160-new-burst.svg",
+  "colours": {
+   "#ffc233": 0.89,
+   "#1a1a1a": 0.09
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 161,
+  "name": "Bar chart",
+  "cat": "Data",
+  "file": "161-bar-chart.svg",
+  "colours": {
+   "#ff0033": 0.4,
+   "#8a56ff": 0.29,
+   "#0449ff": 0.17,
+   "#1a1a1a": 0.14
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 162,
+  "name": "Bars across",
+  "cat": "Data",
+  "file": "162-bars-across.svg",
+  "colours": {
+   "#1fbf5f": 0.34,
+   "#ff7a00": 0.28,
+   "#ffc233": 0.24,
+   "#ff0033": 0.14
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 163,
+  "name": "Line chart",
+  "cat": "Data",
+  "file": "163-line-chart.svg",
+  "colours": {
+   "#1a1a1a": 0.47,
+   "#0449ff": 0.44,
+   "#ff0033": 0.09
+  },
+  "cover": 0.11
+ },
+ {
+  "id": 164,
+  "name": "Pie chart",
+  "cat": "Data",
+  "file": "164-pie-chart.svg",
+  "colours": {
+   "#0449ff": 0.44,
+   "#ffc233": 0.36,
+   "#ff0033": 0.19
+  },
+  "cover": 0.46
+ },
+ {
+  "id": 165,
+  "name": "Donut chart",
+  "cat": "Data",
+  "file": "165-donut-chart.svg",
+  "colours": {
+   "#1fbf5f": 0.38,
+   "#ff7ab8": 0.28,
+   "#8a56ff": 0.26,
+   "#1a1a1a": 0.08
+  },
+  "cover": 0.31
+ },
+ {
+  "id": 166,
+  "name": "Area chart",
+  "cat": "Data",
+  "file": "166-area-chart.svg",
+  "colours": {
+   "#35c2ff": 0.83,
+   "#0449ff": 0.16
+  },
+  "cover": 0.35
+ },
+ {
+  "id": 167,
+  "name": "Scatter",
+  "cat": "Data",
+  "file": "167-scatter.svg",
+  "colours": {
+   "#1a1a1a": 0.46,
+   "#8a56ff": 0.15,
+   "#0449ff": 0.12,
+   "#ffc233": 0.09,
+   "#ff0033": 0.06
+  },
+  "cover": 0.11
+ },
+ {
+  "id": 168,
+  "name": "Table",
+  "cat": "Data",
+  "file": "168-table.svg",
+  "colours": {
+   "#0449ff": 0.49,
+   "#ffffff": 0.37,
+   "#ffc233": 0.07,
+   "#35c2ff": 0.06
+  },
+  "cover": 0.53
+ },
+ {
+  "id": 169,
+  "name": "Database",
+  "cat": "Data",
+  "file": "169-database.svg",
+  "colours": {
+   "#0449ff": 0.53,
+   "#8a56ff": 0.27,
+   "#35c2ff": 0.2
+  },
+  "cover": 0.45
+ },
+ {
+  "id": 170,
+  "name": "Gauge",
+  "cat": "Data",
+  "file": "170-gauge.svg",
+  "colours": {
+   "#ff0033": 0.28,
+   "#ffc233": 0.28,
+   "#1fbf5f": 0.27,
+   "#1a1a1a": 0.17
+  },
+  "cover": 0.15
+ },
+ {
+  "id": 171,
+  "name": "Percent",
+  "cat": "Data",
+  "file": "171-percent.svg",
+  "colours": {
+   "#1a1a1a": 0.36,
+   "#ff0033": 0.32,
+   "#0449ff": 0.32
+  },
+  "cover": 0.22
+ },
+ {
+  "id": 172,
+  "name": "A B test",
+  "cat": "Data",
+  "file": "172-a-b-test.svg",
+  "colours": {
+   "#0449ff": 0.44,
+   "#ff7ab8": 0.43,
+   "#1a1a1a": 0.07
+  },
+  "cover": 0.47
+ },
+ {
+  "id": 173,
+  "name": "Up card",
+  "cat": "Data",
+  "file": "173-up-card.svg",
+  "colours": {
+   "#1a1a1a": 0.87,
+   "#1fbf5f": 0.13
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 174,
+  "name": "Sum",
+  "cat": "Data",
+  "file": "174-sum.svg",
+  "colours": {
+   "#8a56ff": 0.84,
+   "#ffffff": 0.14
+  },
+  "cover": 0.56
+ },
+ {
+  "id": 175,
+  "name": "Funnel bars",
+  "cat": "Data",
+  "file": "175-funnel-bars.svg",
+  "colours": {
+   "#8a56ff": 0.42,
+   "#0449ff": 0.3,
+   "#35c2ff": 0.19,
+   "#1fbf5f": 0.09
+  },
+  "cover": 0.26
+ },
+ {
+  "id": 176,
+  "name": "Stack bars",
+  "cat": "Data",
+  "file": "176-stack-bars.svg",
+  "colours": {
+   "#0449ff": 0.67,
+   "#35c2ff": 0.21,
+   "#ffc233": 0.12
+  },
+  "cover": 0.3
+ },
+ {
+  "id": 177,
+  "name": "Pen nib",
+  "cat": "Design",
+  "file": "177-pen-nib.svg",
+  "colours": {
+   "#1a1a1a": 0.67,
+   "#0449ff": 0.23,
+   "#ffffff": 0.06
+  },
+  "cover": 0.23
+ },
+ {
+  "id": 178,
+  "name": "Bezier",
+  "cat": "Design",
+  "file": "178-bezier.svg",
+  "colours": {
+   "#0449ff": 0.42,
+   "#1a1a1a": 0.4,
+   "#ff0033": 0.18
+  },
+  "cover": 0.09
+ },
+ {
+  "id": 179,
+  "name": "Layers",
+  "cat": "Design",
+  "file": "179-layers.svg",
+  "colours": {
+   "#ffc233": 0.44,
+   "#ff7ab8": 0.28,
+   "#0449ff": 0.27
+  },
+  "cover": 0.38
+ },
+ {
+  "id": 180,
+  "name": "Palette",
+  "cat": "Design",
+  "file": "180-palette.svg",
+  "colours": {
+   "#ff7a00": 0.87
+  },
+  "cover": 0.44
+ },
+ {
+  "id": 181,
+  "name": "Colour wheel",
+  "cat": "Design",
+  "file": "181-colour-wheel.svg",
+  "colours": {
+   "#ffffff": 0.14,
+   "#ff7ab8": 0.11,
+   "#ff7a00": 0.11,
+   "#1fbf5f": 0.11,
+   "#0449ff": 0.11,
+   "#8a56ff": 0.11,
+   "#ffc233": 0.11,
+   "#35c2ff": 0.11,
+   "#ff0033": 0.1
+  },
+  "cover": 0.48
+ },
+ {
+  "id": 182,
+  "name": "Swatches",
+  "cat": "Design",
+  "file": "182-swatches.svg",
+  "colours": {
+   "#0449ff": 0.51,
+   "#1fbf5f": 0.16,
+   "#ffc233": 0.16,
+   "#ff0033": 0.15
+  },
+  "cover": 0.35
+ },
+ {
+  "id": 183,
+  "name": "Aperture",
+  "cat": "Design",
+  "file": "183-aperture.svg",
+  "colours": {
+   "#1a1a1a": 0.53,
+   "#ffffff": 0.08,
+   "#ff7a00": 0.07,
+   "#8a56ff": 0.06,
+   "#0449ff": 0.06,
+   "#1fbf5f": 0.06,
+   "#ff0033": 0.06,
+   "#ffc233": 0.06
+  },
+  "cover": 0.48
+ },
+ {
+  "id": 184,
+  "name": "Camera",
+  "cat": "Design",
+  "file": "184-camera.svg",
+  "colours": {
+   "#0449ff": 0.62,
+   "#1a1a1a": 0.19,
+   "#ffffff": 0.14
+  },
+  "cover": 0.49
+ },
+ {
+  "id": 185,
+  "name": "Picture",
+  "cat": "Design",
+  "file": "185-picture.svg",
+  "colours": {
+   "#35c2ff": 0.66,
+   "#1fbf5f": 0.3
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 186,
+  "name": "Crop",
+  "cat": "Design",
+  "file": "186-crop.svg",
+  "colours": {
+   "#1a1a1a": 0.62,
+   "#ff7ab8": 0.38
+  },
+  "cover": 0.19
+ },
+ {
+  "id": 187,
+  "name": "Ruler",
+  "cat": "Design",
+  "file": "187-ruler.svg",
+  "colours": {
+   "#ffc233": 0.88,
+   "#1a1a1a": 0.11
+  },
+  "cover": 0.27
+ },
+ {
+  "id": 188,
+  "name": "Pencil",
+  "cat": "Design",
+  "file": "188-pencil.svg",
+  "colours": {
+   "#ff7a00": 0.62,
+   "#ff7ab8": 0.15,
+   "#1a1a1a": 0.14,
+   "#ffc233": 0.09
+  },
+  "cover": 0.19
+ },
+ {
+  "id": 189,
+  "name": "Eyedropper",
+  "cat": "Design",
+  "file": "189-eyedropper.svg",
+  "colours": {
+   "#1a1a1a": 0.57,
+   "#35c2ff": 0.35,
+   "#0449ff": 0.08
+  },
+  "cover": 0.12
+ },
+ {
+  "id": 190,
+  "name": "Type",
+  "cat": "Design",
+  "file": "190-type.svg",
+  "colours": {
+   "#ff0033": 0.92
+  },
+  "cover": 0.56
+ },
+ {
+  "id": 191,
+  "name": "Artboard",
+  "cat": "Design",
+  "file": "191-artboard.svg",
+  "colours": {
+   "#0449ff": 0.83,
+   "#35c2ff": 0.08,
+   "#1a1a1a": 0.05
+  },
+  "cover": 0.33
+ },
+ {
+  "id": 192,
+  "name": "Brush",
+  "cat": "Design",
+  "file": "192-brush.svg",
+  "colours": {
+   "#ffc233": 0.51,
+   "#8a56ff": 0.35,
+   "#1a1a1a": 0.13
+  },
+  "cover": 0.17
+ },
+ {
+  "id": 193,
+  "name": "Browser",
+  "cat": "Web",
+  "file": "193-browser.svg",
+  "colours": {
+   "#ffffff": 0.45,
+   "#0449ff": 0.38,
+   "#35c2ff": 0.08
+  },
+  "cover": 0.54
+ },
+ {
+  "id": 194,
+  "name": "Code",
+  "cat": "Web",
+  "file": "194-code.svg",
+  "colours": {
+   "#0449ff": 0.71,
+   "#ff7ab8": 0.29
+  },
+  "cover": 0.15
+ },
+ {
+  "id": 195,
+  "name": "Braces",
+  "cat": "Web",
+  "file": "195-braces.svg",
+  "colours": {
+   "#1a1a1a": 0.86,
+   "#ffc233": 0.12
+  },
+  "cover": 0.61
+ },
+ {
+  "id": 196,
+  "name": "Phone",
+  "cat": "Web",
+  "file": "196-phone.svg",
+  "colours": {
+   "#35c2ff": 0.44,
+   "#1a1a1a": 0.3,
+   "#ffffff": 0.13,
+   "#ff0033": 0.06,
+   "#0449ff": 0.06
+  },
+  "cover": 0.38
+ },
+ {
+  "id": 197,
+  "name": "Toggle",
+  "cat": "Web",
+  "file": "197-toggle.svg",
+  "colours": {
+   "#1fbf5f": 0.82,
+   "#ffffff": 0.16
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 198,
+  "name": "Slider",
+  "cat": "Web",
+  "file": "198-slider.svg",
+  "colours": {
+   "#0449ff": 0.34,
+   "#f5f5f5": 0.33,
+   "#ff0033": 0.24,
+   "#ffffff": 0.07
+  },
+  "cover": 0.11
+ },
+ {
+  "id": 199,
+  "name": "Button",
+  "cat": "Web",
+  "file": "199-button.svg",
+  "colours": {
+   "#0449ff": 0.7,
+   "#1a1a1a": 0.22,
+   "#ffffff": 0.07
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 200,
+  "name": "Search bar",
+  "cat": "Web",
+  "file": "200-search-bar.svg",
+  "colours": {
+   "#1a1a1a": 0.86,
+   "#1fbf5f": 0.07
+  },
+  "cover": 0.25
+ },
+ {
+  "id": 201,
+  "name": "Loading",
+  "cat": "Web",
+  "file": "201-loading.svg",
+  "colours": {
+   "#f5f5f5": 0.5,
+   "#0449ff": 0.25,
+   "#35c2ff": 0.25
+  },
+  "cover": 0.12
+ },
+ {
+  "id": 202,
+  "name": "Upload",
+  "cat": "Web",
+  "file": "202-upload.svg",
+  "colours": {
+   "#8a56ff": 0.87,
+   "#ffc233": 0.11
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 203,
+  "name": "Hashtag",
+  "cat": "Web",
+  "file": "203-hashtag.svg",
+  "colours": {
+   "#1fbf5f": 1
+  },
+  "cover": 0.23
+ },
+ {
+  "id": 204,
+  "name": "At",
+  "cat": "Web",
+  "file": "204-at.svg",
+  "colours": {
+   "#ff7a00": 0.79,
+   "#ffffff": 0.17
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 205,
+  "name": "QR",
+  "cat": "Web",
+  "file": "205-qr.svg",
+  "colours": {
+   "#1a1a1a": 0.71,
+   "#ffffff": 0.23
+  },
+  "cover": 0.63
+ },
+ {
+  "id": 206,
+  "name": "Terminal",
+  "cat": "Web",
+  "file": "206-terminal.svg",
+  "colours": {
+   "#1a1a1a": 0.94
+  },
+  "cover": 0.54
+ },
+ {
+  "id": 207,
+  "name": "Window stack",
+  "cat": "Web",
+  "file": "207-window-stack.svg",
+  "colours": {
+   "#ffffff": 0.31,
+   "#0449ff": 0.27,
+   "#ffc233": 0.21,
+   "#ff7ab8": 0.2
+  },
+  "cover": 0.54
+ },
+ {
+  "id": 208,
+  "name": "Wireframe",
+  "cat": "Web",
+  "file": "208-wireframe.svg",
+  "colours": {
+   "#f5f5f5": 0.43,
+   "#ff7ab8": 0.22,
+   "#8a56ff": 0.15,
+   "#0449ff": 0.1,
+   "#ffc233": 0.1
+  },
+  "cover": 0.61
+ },
+ {
+  "id": 209,
+  "name": "Smile",
+  "cat": "Faces",
+  "file": "209-smile.svg",
+  "colours": {
+   "#ffc233": 0.92,
+   "#1a1a1a": 0.07
+  },
+  "cover": 0.48
+ },
+ {
+  "id": 210,
+  "name": "Wink",
+  "cat": "Faces",
+  "file": "210-wink.svg",
+  "colours": {
+   "#ff7ab8": 0.9,
+   "#1a1a1a": 0.07
+  },
+  "cover": 0.48
+ },
+ {
+  "id": 211,
+  "name": "Square face",
+  "cat": "Faces",
+  "file": "211-square-face.svg",
+  "colours": {
+   "#0449ff": 0.87,
+   "#ffffff": 0.09
+  },
+  "cover": 0.56
+ },
+ {
+  "id": 212,
+  "name": "Star face",
+  "cat": "Faces",
+  "file": "212-star-face.svg",
+  "colours": {
+   "#ffc233": 0.95
+  },
+  "cover": 0.37
+ },
+ {
+  "id": 213,
+  "name": "Blob face",
+  "cat": "Faces",
+  "file": "213-blob-face.svg",
+  "colours": {
+   "#1fbf5f": 0.91,
+   "#1a1a1a": 0.06
+  },
+  "cover": 0.36
+ },
+ {
+  "id": 214,
+  "name": "Heart eyes",
+  "cat": "Faces",
+  "file": "214-heart-eyes.svg",
+  "colours": {
+   "#ff7a00": 0.78,
+   "#ff0033": 0.15,
+   "#1a1a1a": 0.07
+  },
+  "cover": 0.48
+ },
+ {
+  "id": 215,
+  "name": "Cool",
+  "cat": "Faces",
+  "file": "215-cool.svg",
+  "colours": {
+   "#35c2ff": 0.77,
+   "#1a1a1a": 0.23
+  },
+  "cover": 0.48
+ },
+ {
+  "id": 216,
+  "name": "Flower face",
+  "cat": "Faces",
+  "file": "216-flower-face.svg",
+  "colours": {
+   "#8a56ff": 0.56,
+   "#ffc233": 0.39
+  },
+  "cover": 0.45
+ },
+ {
+  "id": 217,
+  "name": "Brand pill",
+  "cat": "Badges",
+  "file": "217-brand-pill.svg",
+  "colours": {
+   "#ff0033": 0.77,
+   "#ffffff": 0.15
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 218,
+  "name": "Web pill",
+  "cat": "Badges",
+  "file": "218-web-pill.svg",
+  "colours": {
+   "#0449ff": 0.77,
+   "#ffffff": 0.15
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 219,
+  "name": "Ads pill",
+  "cat": "Badges",
+  "file": "219-ads-pill.svg",
+  "colours": {
+   "#1fbf5f": 0.83,
+   "#1a1a1a": 0.17
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 220,
+  "name": "Data pill",
+  "cat": "Badges",
+  "file": "220-data-pill.svg",
+  "colours": {
+   "#8a56ff": 0.79,
+   "#ffffff": 0.16
+  },
+  "cover": 0.29
+ },
+ {
+  "id": 221,
+  "name": "Monogram",
+  "cat": "Badges",
+  "file": "221-monogram.svg",
+  "colours": {
+   "#1a1a1a": 0.86,
+   "#ffffff": 0.11
+  },
+  "cover": 0.6
+ },
+ {
+  "id": 222,
+  "name": "Monogram serif",
+  "cat": "Badges",
+  "file": "222-monogram-serif.svg",
+  "colours": {
+   "#ffc233": 0.9,
+   "#1a1a1a": 0.08
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 223,
+  "name": "Ampersand",
+  "cat": "Badges",
+  "file": "223-ampersand.svg",
+  "colours": {
+   "#ff7ab8": 0.88,
+   "#ff0033": 0.12
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 224,
+  "name": "Hundred",
+  "cat": "Badges",
+  "file": "224-hundred.svg",
+  "colours": {
+   "#ff0033": 0.91,
+   "#ffffff": 0.06
+  },
+  "cover": 0.47
+ },
+ {
+  "id": 225,
+  "name": "Hello",
+  "cat": "Badges",
+  "file": "225-hello.svg",
+  "colours": {
+   "#0449ff": 0.93
+  },
+  "cover": 0.41
+ },
+ {
+  "id": 226,
+  "name": "Open to work",
+  "cat": "Badges",
+  "file": "226-open-to-work.svg",
+  "colours": {
+   "#1a1a1a": 0.52,
+   "#1fbf5f": 0.44
+  },
+  "cover": 0.44
+ },
+ {
+  "id": 227,
+  "name": "Number one",
+  "cat": "Badges",
+  "file": "227-number-one.svg",
+  "colours": {
+   "#8a56ff": 0.97
+  },
+  "cover": 0.51
+ },
+ {
+  "id": 228,
+  "name": "Question",
+  "cat": "Badges",
+  "file": "228-question.svg",
+  "colours": {
+   "#35c2ff": 0.88,
+   "#1a1a1a": 0.11
+  },
+  "cover": 0.5
+ },
+ {
+  "id": 229,
+  "name": "Exclaim",
+  "cat": "Badges",
+  "file": "229-exclaim.svg",
+  "colours": {
+   "#ffc233": 0.93,
+   "#1a1a1a": 0.07
+  },
+  "cover": 0.4
+ },
+ {
+  "id": 230,
+  "name": "Plus one",
+  "cat": "Badges",
+  "file": "230-plus-one.svg",
+  "colours": {
+   "#1fbf5f": 0.92,
+   "#ffffff": 0.06
+  },
+  "cover": 0.33
+ },
+ {
+  "id": 231,
+  "name": "Yes",
+  "cat": "Badges",
+  "file": "231-yes.svg",
+  "colours": {
+   "#ffc233": 0.78,
+   "#1a1a1a": 0.2
+  },
+  "cover": 0.36
+ },
+ {
+  "id": 232,
+  "name": "Full stack",
+  "cat": "Badges",
+  "file": "232-full-stack.svg",
+  "colours": {
+   "#8a56ff": 0.24,
+   "#1fbf5f": 0.24,
+   "#0449ff": 0.23,
+   "#ff0033": 0.22
+  },
+  "cover": 0.44
+ }
+]

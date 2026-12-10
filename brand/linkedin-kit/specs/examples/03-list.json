@@ -1,0 +1,27 @@
+{
+  "slug": "03-list",
+  "pillar": "Playbook",
+  "caption": "Three questions I answer before I build anything.\n\n1. Who is it for? One audience. If the answer is everyone, I start again.\n2. What should they do? One action per page, ad or email.\n3. How will I know? The number is agreed before anything goes live.\n\nIf I can't answer all three in a sentence each, the brief isn't ready and neither am I.\n\nSave this for your next brief.",
+  "slides": [
+    {
+      "template": "list",
+      "headline": "Three questions\nbefore I *build* anything",
+      "rows": [
+        {
+          "title": "Who is it for?",
+          "text": "One audience. If the answer is everyone, start again."
+        },
+        {
+          "title": "What should they do?",
+          "text": "One action per page, ad or email."
+        },
+        {
+          "title": "How will I know?",
+          "text": "The number is agreed before anything goes live."
+        }
+      ],
+      "footer_right": "Save this for later",
+      "alt": "Three questions before I build anything. 1, Who is it for? 2, What should they do? 3, How will I know?"
+    }
+  ]
+}
