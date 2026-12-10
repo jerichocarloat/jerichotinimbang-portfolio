@@ -1,0 +1,39 @@
+{
+  "title": "Google's AI summaries cut clicks to websites nearly in half. Here's what to change",
+  "h1": "When Google shows an AI summary, people click a result about half as often.",
+  "lead": "Pew Research Center tracked the real browsing of 900 US adults. With an AI summary on the page, 8% of visits ended in a click on a search result. Without one, 15% did. For any team that relies on search, the report is going to change before the rankings do.",
+  "desc": "What Pew Research found about Google's AI summaries and clicks, why it matters to CEOs and heads of marketing, and five changes to make to content and reporting.",
+  "category": "AI search",
+  "colour": "blue",
+  "read": "6 minute read",
+  "stats": [
+    [
+      "8%",
+      "of visits with an AI summary ended in a click"
+    ],
+    [
+      "15%",
+      "of visits without one did"
+    ],
+    [
+      "1%",
+      "clicked a link inside the summary"
+    ],
+    [
+      "68,879",
+      "real searches analysed"
+    ]
+  ],
+  "sources": [
+    [
+      "Pew Research Center: Google users are less likely to click on links when an AI summary appears in the results (22 July 2025)",
+      "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/"
+    ],
+    [
+      "Google Search Central: AI features and your website",
+      "https://developers.google.com/search/docs/appearance/ai-features"
+    ]
+  ],
+  "note": "Pew's data covers Google searches by US adults in March 2025. AI features change often, so treat the exact rates as a snapshot and the direction as the finding.",
+  "og": "AI summaries cut the *clicks* in half."
+}

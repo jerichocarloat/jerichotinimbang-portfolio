@@ -37,6 +37,10 @@ Self-initiated, outside-in analyses based on published company figures.
 
 ## Blog
 
+- [Google's AI summaries cut clicks to websites nearly in half. Here's what to change](https://jerichotinimbang.com/blog-ai-overviews-clicks.html): What Pew Research found about Google's AI summaries and clicks, why it matters to CEOs and heads of marketing, and five changes to make to content and reporting.
+- [Heinz asked an AI to draw ketchup. It drew Heinz](https://jerichotinimbang.com/blog-heinz-ai-ketchup.html): A case study of Heinz's A.I. Ketchup campaign for CEOs and heads of marketing: why it worked, what the results were, and how to use AI as proof instead of as a shortcut.
+- [Coca-Cola's AI Christmas ads: what two years of backlash tell the rest of us](https://jerichotinimbang.com/blog-coca-cola-ai-christmas.html): What Coca-Cola's AI-made Christmas ads in 2024 and 2025 teach CEOs and heads of marketing about where AI fits in creative work, and how to test it before launch.
+- [Klarna's AI assistant did the work of 700 agents. Then Klarna hired people again](https://jerichotinimbang.com/blog-klarna-ai-assistant.html): A case study of Klarna's AI customer service assistant for CEOs and heads of marketing: the launch numbers, the reversal, and how to measure AI on outcomes instead of volume.
 - [Dollar Shave Club's $4,500 video, and the part nobody copies](https://jerichotinimbang.com/blog-dollar-shave-club.html): A case study of the 2012 Dollar Shave Club launch video for CEOs and heads of marketing: why it worked, why the site crashed, and the launch checks it teaches.
 - [1,000 songs in your pocket: write the outcome, not the spec](https://jerichotinimbang.com/blog-write-the-outcome.html): Why Apple's iPod launch headline still teaches copy better than any framework, and a four-step method leaders can use to turn product specs into outcomes customers repeat.
 - [Before you cut a channel, check how much of it is hiding in Unassigned](https://jerichotinimbang.com/blog-ga4-unassigned.html): A plain guide for CEOs and heads of marketing to GA4's Unassigned traffic: where it comes from, why it skews budget decisions, and a 30-minute audit to fix it.

@@ -285,10 +285,10 @@ def nav(home: bool) -> str:
     <a class="nav-brand" href="{p or '#top'}"><img src="assets/img/portrait-card.webp" alt="" width="60" height="60"><span>Jericho Tinimbang</span></a>
     <div class="nav-links">
       <a href="{p}#work">Work</a>
-      <a href="blog.html">Blog</a>
       <a class="opt" href="{p}#about">About</a>
       <a class="opt" href="{p}#craft">Craft</a>
       <a href="{p}#experience">R&eacute;sum&eacute;</a>
+      <a href="blog.html">Blog</a>
       <a href="{p}#contact">Contact</a>
     </div>
     <button class="theme" type="button" aria-label="Switch between light and dark">{I['sun']}{I['moon']}</button>
@@ -541,6 +541,7 @@ def blog_page(m: dict, nxt: dict) -> str:
     <p class="lead mount" style="--i:1">{m['lead']}</p>
     <p class="byline mount" style="--i:1"><img src="assets/img/avatar.webp" alt="" width="56" height="56">By Jericho Tinimbang &#183; Full-stack Marketer</p>
   </header>
+  <figure class="blog-hero mount" style="--i:2"><img src="assets/img/blog/{m['slug']}.jpg" alt="{e(m['category'])}: {e(m['stats'][0][0])} {e(m['stats'][0][1])}" width="1600" height="900" fetchpriority="high"></figure>
   {f'<div class="facts" data-stagger>{facts}</div>' if facts else ''}
   {article}
   {note(e(m['note']))}
@@ -570,7 +571,7 @@ def blog_page(m: dict, nxt: dict) -> str:
 
 def blog_index(posts: list[dict]) -> str:
     cards = "".join(
-        f'<a class="tcard rv blog-card" href="{p["file"]}"><div class="chips"><span class="chip"><span style="width:8px;height:8px;border-radius:50%;background:{BLOG_COLOURS[p["colour"]]}"></span>{e(p["category"])}</span><span class="chip line">{e(nice_date(p["date"]))}</span><span class="chip line">{e(p["read"])}</span></div>'
+        f'<a class="tcard rv blog-card" href="{p["file"]}"><img class="blog-thumb" src="assets/img/blog/{p["slug"]}.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"><div class="chips"><span class="chip"><span style="width:8px;height:8px;border-radius:50%;background:{BLOG_COLOURS[p["colour"]]}"></span>{e(p["category"])}</span><span class="chip line">{e(nice_date(p["date"]))}</span><span class="chip line">{e(p["read"])}</span></div>'
         f'<h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p><span class="tiny">Read the post {I["right"]}</span></a>'
         for p in posts
     )

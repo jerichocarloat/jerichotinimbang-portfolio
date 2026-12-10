@@ -1,0 +1,47 @@
+{
+  "title": "Klarna's AI assistant did the work of 700 agents. Then Klarna hired people again",
+  "h1": "Klarna's AI assistant did “the work of 700 agents”. A year later, Klarna was hiring people again.",
+  "lead": "In February 2024 Klarna published some of the most quoted AI numbers in business. In 2025 its CEO said cost had weighed too heavily in the decision. Both halves of the story are useful to anyone putting AI in front of customers.",
+  "desc": "A case study of Klarna's AI customer service assistant for CEOs and heads of marketing: the launch numbers, the reversal, and how to measure AI on outcomes instead of volume.",
+  "category": "AI tools",
+  "colour": "violet",
+  "read": "6 minute read",
+  "stats": [
+    [
+      "2.3M",
+      "conversations in the first month"
+    ],
+    [
+      "2/3",
+      "of all customer service chats"
+    ],
+    [
+      "11 → 2 min",
+      "time to resolve, Klarna said"
+    ],
+    [
+      "700",
+      "agents' worth of work, Klarna said"
+    ]
+  ],
+  "sources": [
+    [
+      "Klarna: AI assistant handles two-thirds of customer service chats in its first month (27 February 2024)",
+      "https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/"
+    ],
+    [
+      "Fortune: Klarna's AI assistant is doing the work of 700 full-time staff (28 February 2024)",
+      "https://fortune.com/europe/2024/02/28/klarna-ai-altered-hiring-chatbot-700-full-time-staff-openai/"
+    ],
+    [
+      "CMSWire: Klarna CEO on giving AI more customer service work",
+      "https://www.cmswire.com/contact-center/klarna-ceo-were-giving-ai-more-customer-service-work-not-less/"
+    ],
+    [
+      "eMarketer: Klarna backtracks on AI customer service plans",
+      "https://www.emarketer.com/content/klarna-backtracks-ai-customer-service-plans"
+    ]
+  ],
+  "note": "Outside-in case study from Klarna's own announcement and press coverage. The launch numbers are Klarna's; nobody outside the company has audited them.",
+  "og": "The work of 700 agents, then a *rehire*."
+}
